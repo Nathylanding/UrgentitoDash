@@ -20,17 +20,17 @@
       {
         "brand": "Urgentito Talleres",
         "account_id": "1394825968565785",
-        "error": "Error /insights act_1394825968565785 (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Friday, 27-Nov-26 10:00:00 PST. The current time is Saturday, 28-Nov-26 12:29:09 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"A3BE3gQTP430y-h_ohhRLt5\"}}"
+        "error": "Error /insights act_1394825968565785 (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Friday, 27-Nov-26 10:00:00 PST. The current time is Saturday, 28-Nov-26 13:52:35 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"A9uCTdH-9RWaGdH9UhN79Q_\"}}"
       },
       {
         "brand": "Urgentito Ambato",
         "account_id": "428965856955069",
-        "error": "Error /insights act_428965856955069 (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Friday, 27-Nov-26 10:00:00 PST. The current time is Saturday, 28-Nov-26 12:29:09 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"Anfbatcl0GynTQQpq2P2w7J\"}}"
+        "error": "Error /insights act_428965856955069 (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Friday, 27-Nov-26 10:00:00 PST. The current time is Saturday, 28-Nov-26 13:52:35 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"Afpkjgo7FyYwz7PbZ-aAFAq\"}}"
       },
       {
         "brand": "Urgentito Ibarra",
         "account_id": "2879403735555269",
-        "error": "Error /insights act_2879403735555269 (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Friday, 27-Nov-26 10:00:00 PST. The current time is Saturday, 28-Nov-26 12:29:09 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"AuGRLO5lSni_Zg5TiC3eP6p\"}}"
+        "error": "Error /insights act_2879403735555269 (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Friday, 27-Nov-26 10:00:00 PST. The current time is Saturday, 28-Nov-26 13:52:35 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"AFR8CMh8ssBM5CZq4hrIgUT\"}}"
       }
     ]
   },
