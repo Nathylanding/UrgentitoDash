@@ -1,9 +1,9 @@
 {
   "metadata": {
     "since": "2026-08-01",
-    "until": "2026-11-28",
-    "fecha_referencia": "2026-11-28",
-    "generated_at": "2026-11-28",
+    "until": "2026-11-29",
+    "fecha_referencia": "2026-11-29",
+    "generated_at": "2026-11-29",
     "meses_disponibles": [
       "2026-09",
       "2026-10",
@@ -20,17 +20,17 @@
       {
         "brand": "Urgentito Talleres",
         "account_id": "1394825968565785",
-        "error": "Error /insights act_1394825968565785 (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Friday, 27-Nov-26 10:00:00 PST. The current time is Saturday, 28-Nov-26 19:45:39 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"Ah8XgI7gZolUrEyO_BvS-Tc\"}}"
+        "error": "Error /insights act_1394825968565785 (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Friday, 27-Nov-26 10:00:00 PST. The current time is Sunday, 29-Nov-26 12:48:13 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"Absc6TUJwKmEHJ2Ym101vE5\"}}"
       },
       {
         "brand": "Urgentito Ambato",
         "account_id": "428965856955069",
-        "error": "Error /insights act_428965856955069 (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Friday, 27-Nov-26 10:00:00 PST. The current time is Saturday, 28-Nov-26 19:45:40 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"AFwtHDO5aFd3iL1OFDNXi9w\"}}"
+        "error": "Error /insights act_428965856955069 (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Friday, 27-Nov-26 10:00:00 PST. The current time is Sunday, 29-Nov-26 12:48:13 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"Ab-c_CSE20o1SwnSKvJuic2\"}}"
       },
       {
         "brand": "Urgentito Ibarra",
         "account_id": "2879403735555269",
-        "error": "Error /insights act_2879403735555269 (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Friday, 27-Nov-26 10:00:00 PST. The current time is Saturday, 28-Nov-26 19:45:40 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"AVvwkL7Xnw9oqBXNvXta20d\"}}"
+        "error": "Error /insights act_2879403735555269 (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Friday, 27-Nov-26 10:00:00 PST. The current time is Sunday, 29-Nov-26 12:48:13 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"AuNZIVmP_HDMwAisXBw8WlZ\"}}"
       }
     ]
   },
@@ -227,7 +227,7 @@
       "Juntos": {
         "mes": "2026-11",
         "mes_anterior": "2026-10",
-        "dias_comparados": 28,
+        "dias_comparados": 29,
         "gasto_actual": 0.0,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
@@ -250,7 +250,7 @@
       "Urgentito Talleres": {
         "mes": "2026-11",
         "mes_anterior": "2026-10",
-        "dias_comparados": 28,
+        "dias_comparados": 29,
         "gasto_actual": 0.0,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
@@ -273,7 +273,7 @@
       "Urgentito Ambato": {
         "mes": "2026-11",
         "mes_anterior": "2026-10",
-        "dias_comparados": 28,
+        "dias_comparados": 29,
         "gasto_actual": 0.0,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
@@ -296,7 +296,7 @@
       "Urgentito Ibarra": {
         "mes": "2026-11",
         "mes_anterior": "2026-10",
-        "dias_comparados": 28,
+        "dias_comparados": 29,
         "gasto_actual": 0.0,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
@@ -2840,6 +2840,27 @@
       }
     },
     {
+      "fecha": "2026-11-29",
+      "scope": "Juntos",
+      "leads": 0,
+      "spend": 0.0,
+      "cpl_diario": 0.0,
+      "promedio_movil_7d": 0.0,
+      "impressions": 0,
+      "clicks": 0,
+      "fecha_mes_pasado": "2026-10-29",
+      "leads_mes_pasado": 0,
+      "var_leads_vs_mes_pasado": {
+        "abs": 0,
+        "pct": null
+      },
+      "spend_mes_pasado": 0.0,
+      "var_spend_vs_mes_pasado": {
+        "abs": 0.0,
+        "pct": null
+      }
+    },
+    {
       "fecha": "2026-08-01",
       "scope": "Urgentito Talleres",
       "leads": 0,
@@ -5360,6 +5381,27 @@
       }
     },
     {
+      "fecha": "2026-11-29",
+      "scope": "Urgentito Talleres",
+      "leads": 0,
+      "spend": 0.0,
+      "cpl_diario": 0.0,
+      "promedio_movil_7d": 0.0,
+      "impressions": 0,
+      "clicks": 0,
+      "fecha_mes_pasado": "2026-10-29",
+      "leads_mes_pasado": 0,
+      "var_leads_vs_mes_pasado": {
+        "abs": 0,
+        "pct": null
+      },
+      "spend_mes_pasado": 0.0,
+      "var_spend_vs_mes_pasado": {
+        "abs": 0.0,
+        "pct": null
+      }
+    },
+    {
       "fecha": "2026-08-01",
       "scope": "Urgentito Ambato",
       "leads": 0,
@@ -7880,6 +7922,27 @@
       }
     },
     {
+      "fecha": "2026-11-29",
+      "scope": "Urgentito Ambato",
+      "leads": 0,
+      "spend": 0.0,
+      "cpl_diario": 0.0,
+      "promedio_movil_7d": 0.0,
+      "impressions": 0,
+      "clicks": 0,
+      "fecha_mes_pasado": "2026-10-29",
+      "leads_mes_pasado": 0,
+      "var_leads_vs_mes_pasado": {
+        "abs": 0,
+        "pct": null
+      },
+      "spend_mes_pasado": 0.0,
+      "var_spend_vs_mes_pasado": {
+        "abs": 0.0,
+        "pct": null
+      }
+    },
+    {
       "fecha": "2026-08-01",
       "scope": "Urgentito Ibarra",
       "leads": 0,
@@ -10388,6 +10451,27 @@
       "impressions": 0,
       "clicks": 0,
       "fecha_mes_pasado": "2026-10-28",
+      "leads_mes_pasado": 0,
+      "var_leads_vs_mes_pasado": {
+        "abs": 0,
+        "pct": null
+      },
+      "spend_mes_pasado": 0.0,
+      "var_spend_vs_mes_pasado": {
+        "abs": 0.0,
+        "pct": null
+      }
+    },
+    {
+      "fecha": "2026-11-29",
+      "scope": "Urgentito Ibarra",
+      "leads": 0,
+      "spend": 0.0,
+      "cpl_diario": 0.0,
+      "promedio_movil_7d": 0.0,
+      "impressions": 0,
+      "clicks": 0,
+      "fecha_mes_pasado": "2026-10-29",
       "leads_mes_pasado": 0,
       "var_leads_vs_mes_pasado": {
         "abs": 0,
