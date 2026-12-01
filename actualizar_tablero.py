@@ -2,6 +2,7 @@ import calendar
 import datetime as dt
 import json
 import os
+import unicodedata
 import pandas as pd
 import requests
 
@@ -24,6 +25,11 @@ ACCOUNTS = [
         "id_env": "URGENTITO_IBARRA_ACCOUNT_ID",
         "token_env": "URGENTITO_IBARRA_ACCESS_TOKEN",
     },
+    {
+        "brand": "Urgentito Matriz",
+        "id_env": "URGENTITO_MATRIZ_ACCOUNT_ID",
+        "token_env": "URGENTITO_MATRIZ_ACCESS_TOKEN",
+    },
 ]
 
 LEAD_TYPES = (
@@ -39,6 +45,23 @@ MSG_TYPES = (
     "messaging_conversation_started_7d",
     "messaging_conversation_started",
 )
+
+
+def normalize_text(raw: str) -> str:
+    txt = unicodedata.normalize("NFD", raw or "")
+    txt = "".join(ch for ch in txt if unicodedata.category(ch) != "Mn")
+    return txt.upper()
+
+
+def classify_campaign_line(campaign_name: str) -> str:
+    norm = normalize_text(campaign_name)
+    if "INTERMEDIACION" in norm or "[INTER]" in norm:
+        return "Intermediación"
+    if "CREDITO" in norm:
+        return "Crédito"
+    if "VENTA" in norm or "VENTAS" in norm:
+        return "Venta"
+    return "Otros"
 
 
 def clean_id(raw: str) -> str:
@@ -61,7 +84,7 @@ def extract_leads(actions, campaign_name: str = "") -> int:
             val = 0.0
         by_type[atype] = max(by_type.get(atype, 0.0), val)
 
-    name_upper = (campaign_name or "").upper()
+    name_upper = normalize_text(campaign_name)
     is_msg_campaign = (
         "[SMS]" in name_upper
         or "MENSAJE" in name_upper
@@ -183,6 +206,7 @@ def main():
             for row in insights:
                 cid = row.get("campaign_id", "")
                 cname = row.get("campaign_name", "Sin nombre")
+                linea = classify_campaign_line(cname)
                 b = budgets.get(cid, {})
                 raw_records.append(
                     {
@@ -190,6 +214,7 @@ def main():
                         "ym": (row.get("date_start", ""))[:7],
                         "day": int((row.get("date_start", "0000-00-01"))[8:10]),
                         "brand": brand,
+                        "linea": linea,
                         "campaign_id": cid,
                         "campaign_name": cname,
                         "status": b.get("status", "ACTIVE"),
@@ -204,14 +229,20 @@ def main():
             print(f"Error en {brand} ({acc_id}): {exc}")
             accounts_failed.append({"brand": brand, "account_id": acc_id, "error": str(exc)})
 
-    scopes = ["Juntos", "Urgentito Talleres", "Urgentito Ambato", "Urgentito Ibarra"]
+    scopes = [
+        "Juntos",
+        "Urgentito Talleres",
+        "Urgentito Ambato",
+        "Urgentito Ibarra",
+        "Urgentito Matriz",
+    ]
     all_dates = pd.date_range(since_str, until_str, freq="D").strftime("%Y-%m-%d").tolist()
     all_months = sorted({d[:7] for d in all_dates})
     meses_disponibles = [m for m in all_months if m > "2026-08"]
 
     df = pd.DataFrame(raw_records) if raw_records else pd.DataFrame(
         columns=[
-            "fecha", "ym", "day", "brand", "campaign_id", "campaign_name",
+            "fecha", "ym", "day", "brand", "linea", "campaign_id", "campaign_name",
             "status", "daily_budget", "spend", "leads", "impressions", "clicks"
         ]
     )
@@ -347,6 +378,7 @@ def main():
                 rows_camp.append(
                     {
                         "brand": br,
+                        "linea": classify_campaign_line(cname),
                         "campaign_name": cname,
                         "status": status,
                         "daily_budget": round(budget, 2),
@@ -368,6 +400,7 @@ def main():
             "ym": rec["ym"],
             "day": rec["day"],
             "brand": rec["brand"],
+            "linea": rec["linea"],
             "campaign_name": rec["campaign_name"],
             "status": rec["status"],
             "daily_budget": rec["daily_budget"],
@@ -385,6 +418,7 @@ def main():
             "generated_at": until_str,
             "meses_disponibles": meses_disponibles,
             "scopes": scopes,
+            "lineas": ["Intermediación", "Crédito", "Venta", "Otros"],
             "accounts_ok": accounts_ok,
             "accounts_failed": accounts_failed,
         },
