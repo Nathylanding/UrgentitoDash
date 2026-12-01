@@ -133,6 +133,86 @@
       margin-bottom: 18px;
     }
     @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    .pie-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 680px) { .pie-layout { grid-template-columns: 1fr; justify-items: center; } }
+    #type-pie-canvas {
+      width: 250px;
+      height: 250px;
+      display: block;
+      cursor: pointer;
+    }
+    .pie-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+    .pie-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      font-size: 0.86rem;
+    }
+    .pie-legend-item:hover, .pie-legend-item.selected {
+      border-color: var(--urgentito);
+      background: rgba(240, 83, 28, 0.12);
+    }
+    .pie-dot-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .pie-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .pie-stats {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .pie-pct {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-left: 6px;
+    }
+    .mini-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mini-toggle button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mini-toggle button.active {
+      background: var(--urgentito);
+      color: #ffffff;
+    }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -143,7 +223,8 @@
     .panel-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 10px;
     }
@@ -177,7 +258,7 @@
       position: relative;
       width: 100%;
     }
-    canvas {
+    canvas.line-canvas {
       width: 100%;
       height: 300px;
       display: block;
@@ -353,7 +434,7 @@
           <span class="legend-item"><span class="swatch-prev"></span> <span id="legend-prev-leads">Mes pasado</span></span>
         </div>
         <div class="chart-wrap">
-          <canvas id="leads-chart" width="640" height="300"></canvas>
+          <canvas id="leads-chart" class="line-canvas" width="640" height="300"></canvas>
         </div>
       </section>
 
@@ -367,7 +448,26 @@
           <span class="legend-item"><span class="swatch-prev"></span> <span id="legend-prev-spend">Mes pasado</span></span>
         </div>
         <div class="chart-wrap">
-          <canvas id="spend-chart" width="640" height="300"></canvas>
+          <canvas id="spend-chart" class="line-canvas" width="640" height="300"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid-2" style="grid-template-columns: minmax(0, 1fr);">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Distribución por Tipo (Intermediación, Crédito y Venta)</h2>
+            <span class="panel-sub">Haz clic en un sector o en su fila para filtrar el tablero</span>
+          </div>
+          <div class="mini-toggle" id="pie-metric-toggle">
+            <button type="button" class="active" data-metric="leads">Leads</button>
+            <button type="button" data-metric="spend">Gasto ($)</button>
+          </div>
+        </div>
+        <div class="pie-layout">
+          <canvas id="type-pie-canvas" width="250" height="250"></canvas>
+          <div class="pie-legend" id="type-pie-legend"></div>
         </div>
       </section>
     </div>
@@ -403,7 +503,16 @@
   <script>
     let RAW = {};
     let currentScope = "Juntos";
+    let pieMetric = "leads";
+    let pieSlices = [];
     const chartStates = {};
+
+    const LINE_COLORS = {
+      "Intermediación": "#f0531c",
+      "Crédito": "#38bdf8",
+      "Venta": "#22c55e",
+      "Otros": "#a78bfa",
+    };
 
     const fmtMoney = (v) =>
       "$" + Number(v || 0).toLocaleString("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -429,6 +538,14 @@
       if (norm.includes("CREDITO")) return "Crédito";
       if (norm.includes("VENTA") || norm.includes("VENTAS")) return "Venta";
       return storedLine || "Otros";
+    }
+
+    function setLineFilter(nextLine) {
+      const sel = document.getElementById("line-filter");
+      if (!sel) return;
+      sel.value = sel.value === nextLine && nextLine !== "ALL" ? "ALL" : nextLine;
+      populateCampaignFilter();
+      renderAll();
     }
 
     function prevMonthKey(ym) {
@@ -707,6 +824,205 @@
           <div class="kpi-sub">Mes ant. (${prevYm}): ${fmtMoney(cplAnt)} · <span class="${vc.cls}">${vc.text}</span></div>
         </div>
       `;
+    }
+
+    function renderTypePie(ym) {
+      const canvas = document.getElementById("type-pie-canvas");
+      const legendEl = document.getElementById("type-pie-legend");
+      if (!canvas || !legendEl) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const campVal = document.getElementById("campaign-filter")?.value || "ALL";
+      const searchVal = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const week = document.getElementById("week-filter")?.value || "ALL";
+      const daySel = document.getElementById("day-filter")?.value || "ALL";
+      const activeLine = document.getElementById("line-filter")?.value || "ALL";
+      const hasCustomDayFilter = week !== "ALL" || daySel !== "ALL";
+      const { allowed } = getAllowedDays(ym);
+
+      const totals = {
+        "Intermediación": { leads: 0, spend: 0 },
+        "Crédito": { leads: 0, spend: 0 },
+        "Venta": { leads: 0, spend: 0 },
+        "Otros": { leads: 0, spend: 0 },
+      };
+
+      if (!hasCustomDayFilter || !Array.isArray(RAW.detalle_diario)) {
+        (RAW.campanas_por_mes?.[ym] || []).forEach((c) => {
+          const okScope = currentScope === "Juntos" || c.brand === currentScope;
+          const okCamp = campVal === "ALL" || c.campaign_name === campVal;
+          const okSearch = !searchVal || (c.campaign_name || "").toLowerCase().includes(searchVal);
+          if (!okScope || !okCamp || !okSearch) return;
+          const ln = detectLine(c.campaign_name, c.linea);
+          if (!totals[ln]) totals[ln] = { leads: 0, spend: 0 };
+          totals[ln].leads += Number(c.leads_actual || 0);
+          totals[ln].spend = Number((totals[ln].spend + Number(c.gasto_actual || 0)).toFixed(2));
+        });
+      } else {
+        RAW.detalle_diario.forEach((row) => {
+          if (!row || row.ym !== ym || !allowed.has(Number(row.day))) return;
+          const okScope = currentScope === "Juntos" || row.brand === currentScope;
+          const okCamp = campVal === "ALL" || row.campaign_name === campVal;
+          const okSearch = !searchVal || (row.campaign_name || "").toLowerCase().includes(searchVal);
+          if (!okScope || !okCamp || !okSearch) return;
+          const ln = detectLine(row.campaign_name, row.linea);
+          if (!totals[ln]) totals[ln] = { leads: 0, spend: 0 };
+          totals[ln].leads += Number(row.leads || 0);
+          totals[ln].spend = Number((totals[ln].spend + Number(row.spend || 0)).toFixed(2));
+        });
+      }
+
+      const entries = Object.entries(totals)
+        .map(([line, vals]) => ({
+          line,
+          value: pieMetric === "spend" ? vals.spend : vals.leads,
+          leads: vals.leads,
+          spend: vals.spend,
+          color: LINE_COLORS[line] || "#f0531c",
+        }))
+        .filter((e) => e.value > 0 || e.line !== "Otros");
+
+      const sumVal = entries.reduce((acc, item) => acc + item.value, 0);
+      const cx = w / 2;
+      const cy = h / 2;
+      const outerR = Math.min(w, h) * 0.42;
+      const innerR = outerR * 0.52;
+
+      pieSlices = [];
+
+      if (sumVal <= 0) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+        ctx.fillStyle = "#222228";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+        ctx.fillStyle = "#141416";
+        ctx.fill();
+        ctx.fillStyle = "#b0b0b8";
+        ctx.font = "12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Sin datos", cx, cy + 4);
+      } else {
+        let startAngle = -Math.PI / 2;
+        entries.forEach((item) => {
+          const sliceAngle = (item.value / sumVal) * Math.PI * 2;
+          const endAngle = startAngle + sliceAngle;
+          const isDimmed = activeLine !== "ALL" && activeLine !== item.line;
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, outerR, startAngle, endAngle);
+          ctx.closePath();
+          ctx.fillStyle = item.color;
+          ctx.globalAlpha = isDimmed ? 0.35 : 1;
+          ctx.fill();
+
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#141416";
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          pieSlices.push({
+            line: item.line,
+            startAngle,
+            endAngle,
+            value: item.value,
+            leads: item.leads,
+            spend: item.spend,
+            pct: ((item.value / sumVal) * 100).toFixed(1),
+          });
+          startAngle = endAngle;
+        });
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+        ctx.fillStyle = "#141416";
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 14px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(pieMetric === "spend" ? fmtMoney(sumVal) : fmtInt(sumVal), cx, cy - 2);
+        ctx.fillStyle = "#b0b0b8";
+        ctx.font = "11px system-ui, sans-serif";
+        ctx.fillText(pieMetric === "spend" ? "Gasto total" : "Leads total", cx, cy + 15);
+      }
+
+      legendEl.innerHTML = entries
+        .map((item) => {
+          const pct = sumVal > 0 ? ((item.value / sumVal) * 100).toFixed(1) : "0.0";
+          const valStr = pieMetric === "spend" ? fmtMoney(item.spend) : `${fmtInt(item.leads)} leads`;
+          const isSelected = activeLine === item.line;
+          return `
+            <div class="pie-legend-item ${isSelected ? "selected" : ""}" data-line="${item.line}">
+              <span class="pie-dot-name">
+                <span class="pie-dot" style="background:${item.color}"></span>
+                ${item.line}
+              </span>
+              <span class="pie-stats">
+                <strong>${valStr}</strong>
+                <span class="pie-pct">(${pct}%)</span>
+              </span>
+            </div>
+          `;
+        })
+        .join("");
+
+      legendEl.querySelectorAll(".pie-legend-item").forEach((el) => {
+        el.addEventListener("click", () => setLineFilter(el.dataset.line));
+      });
+    }
+
+    function bindPieEvents() {
+      const canvas = document.getElementById("type-pie-canvas");
+      if (!canvas) return;
+
+      const hitTestSlice = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const x = (e.clientX - rect.left) * scaleX - canvas.width / 2;
+        const y = (e.clientY - rect.top) * scaleY - canvas.height / 2;
+        const dist = Math.hypot(x, y);
+        const outerR = Math.min(canvas.width, canvas.height) * 0.42;
+        const innerR = outerR * 0.52;
+        if (dist < innerR || dist > outerR) return null;
+
+        let angle = Math.atan2(y, x);
+        if (angle < -Math.PI / 2) angle += Math.PI * 2;
+        return pieSlices.find((s) => angle >= s.startAngle && angle <= s.endAngle) || null;
+      };
+
+      canvas.addEventListener("mousemove", (e) => {
+        const slice = hitTestSlice(e);
+        const tt = document.getElementById("hover-tooltip");
+        if (!slice || !tt) {
+          hideTooltip();
+          return;
+        }
+        tt.innerHTML = `
+          <div class="tt-day">${slice.line}</div>
+          <div class="tt-row"><span>Leads:</span><span class="tt-val">${fmtInt(slice.leads)}</span></div>
+          <div class="tt-row"><span>Gasto:</span><span class="tt-val">${fmtMoney(slice.spend)}</span></div>
+          <div class="tt-diff">Participación: <strong>${slice.pct}%</strong> · Clic para filtrar</div>
+        `;
+        tt.style.display = "block";
+        const maxX = window.innerWidth - tt.offsetWidth - 12;
+        const maxY = window.innerHeight - tt.offsetHeight - 12;
+        tt.style.left = `${Math.min(maxX, Math.max(12, e.clientX + 14))}px`;
+        tt.style.top = `${Math.min(maxY, Math.max(12, e.clientY + 14))}px`;
+      });
+
+      canvas.addEventListener("mouseleave", hideTooltip);
+
+      canvas.addEventListener("click", (e) => {
+        const slice = hitTestSlice(e);
+        if (slice) setLineFilter(slice.line);
+      });
     }
 
     function drawInteractiveChart(canvasId, items, isCurrency, ym, hoverDay = null) {
@@ -1056,6 +1372,7 @@
       const ym = document.getElementById("month-filter")?.value || "";
       renderKpis(ym);
       renderCharts(ym);
+      renderTypePie(ym);
       renderTable(ym);
     }
 
@@ -1074,6 +1391,18 @@
 
       bindChartHover("leads-chart");
       bindChartHover("spend-chart");
+      bindPieEvents();
+
+      document.querySelectorAll("#pie-metric-toggle button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pieMetric = btn.dataset.metric;
+          document.querySelectorAll("#pie-metric-toggle button").forEach((b) => {
+            b.classList.toggle("active", b.dataset.metric === pieMetric);
+          });
+          const ym = document.getElementById("month-filter")?.value || "";
+          renderTypePie(ym);
+        });
+      });
 
       document.querySelectorAll(".scope-btn").forEach((btn) => {
         btn.addEventListener("click", () => setScope(btn.dataset.scope));
