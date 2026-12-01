@@ -30,6 +30,16 @@ ACCOUNTS = [
         "id_env": "URGENTITO_MATRIZ_ACCOUNT_ID",
         "token_env": "URGENTITO_MATRIZ_ACCESS_TOKEN",
     },
+    {
+        "brand": "Urgentito Soluciona",
+        "id_env": "URGENTITO_SOLUCIONA_ACCOUNT_ID",
+        "token_env": "URGENTITO_SOLUCIONA_ACCESS_TOKEN",
+    },
+    {
+        "brand": "Urgentito Manta",
+        "id_env": "URGENTITO_MANTA_ACCOUNT_ID",
+        "token_env": "URGENTITO_MANTA_ACCESS_TOKEN",
+    },
 ]
 
 LEAD_TYPES = (
@@ -235,6 +245,8 @@ def main():
         "Urgentito Ambato",
         "Urgentito Ibarra",
         "Urgentito Matriz",
+        "Urgentito Soluciona",
+        "Urgentito Manta",
     ]
     all_dates = pd.date_range(since_str, until_str, freq="D").strftime("%Y-%m-%d").tolist()
     all_months = sorted({d[:7] for d in all_dates})
