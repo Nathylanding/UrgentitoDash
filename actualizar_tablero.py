@@ -40,6 +40,11 @@ ACCOUNTS = [
         "id_env": "URGENTITO_MANTA_ACCOUNT_ID",
         "token_env": "URGENTITO_MANTA_ACCESS_TOKEN",
     },
+    {
+        "brand": "Urgentito Tumbaco",
+        "id_env": "URGENTITO_TUMBACO_ACCOUNT_ID",
+        "token_env": "URGENTITO_TUMBACO_ACCESS_TOKEN",
+    },
 ]
 
 LEAD_TYPES = (
@@ -56,6 +61,13 @@ MSG_TYPES = (
     "messaging_conversation_started",
 )
 
+APPOINTMENT_TYPES = (
+    "schedule",
+    "onsite_conversion.schedule",
+    "offsite_conversion.fb_pixel_schedule",
+    "omni_schedule",
+)
+
 
 def normalize_text(raw: str) -> str:
     txt = unicodedata.normalize("NFD", raw or "")
@@ -65,6 +77,10 @@ def normalize_text(raw: str) -> str:
 
 def classify_campaign_line(campaign_name: str) -> str:
     norm = normalize_text(campaign_name)
+    if "TAPICERIA" in norm:
+        return "Tapicería"
+    if "PINTURA" in norm:
+        return "Pintura"
     if "INTERMEDIACION" in norm or "[INTER]" in norm:
         return "Intermediación"
     if "CREDITO" in norm:
@@ -79,11 +95,10 @@ def clean_id(raw: str) -> str:
     return val[4:] if val.startswith("act_") else val
 
 
-def extract_leads(actions, campaign_name: str = "") -> int:
-    if not isinstance(actions, list):
-        return 0
-
+def actions_to_map(actions) -> dict:
     by_type = {}
+    if not isinstance(actions, list):
+        return by_type
     for item in actions:
         atype = item.get("action_type")
         if not atype:
@@ -93,6 +108,13 @@ def extract_leads(actions, campaign_name: str = "") -> int:
         except (ValueError, TypeError):
             val = 0.0
         by_type[atype] = max(by_type.get(atype, 0.0), val)
+    return by_type
+
+
+def extract_leads(actions, campaign_name: str = "") -> int:
+    by_type = actions_to_map(actions)
+    if not by_type:
+        return 0
 
     name_upper = normalize_text(campaign_name)
     is_msg_campaign = (
@@ -115,6 +137,27 @@ def extract_leads(actions, campaign_name: str = "") -> int:
             return int(round(by_type[mtype]))
 
     return 0
+
+
+def extract_appointments(actions) -> int:
+    by_type = actions_to_map(actions)
+    for atype in APPOINTMENT_TYPES:
+        if atype in by_type and by_type[atype] > 0:
+            return int(round(by_type[atype]))
+    return 0
+
+
+def extract_roas(purchase_roas) -> float:
+    if not isinstance(purchase_roas, list):
+        return 0.0
+    for item in purchase_roas:
+        try:
+            val = float(item.get("value", 0) or 0)
+            if val > 0:
+                return round(val, 2)
+        except (ValueError, TypeError):
+            continue
+    return 0.0
 
 
 def calc_var(curr: float, prev: float, decimals: int = 2) -> dict:
@@ -175,7 +218,7 @@ def fetch_daily_insights(act_id: str, token: str, since_str: str, until_str: str
         "level": "campaign",
         "time_increment": 1,
         "time_range": json.dumps({"since": since_str, "until": until_str}),
-        "fields": "campaign_id,campaign_name,date_start,spend,impressions,clicks,actions",
+        "fields": "campaign_id,campaign_name,date_start,spend,impressions,clicks,actions,purchase_roas",
         "limit": 500,
         "access_token": token,
     }
@@ -218,6 +261,9 @@ def main():
                 cname = row.get("campaign_name", "Sin nombre")
                 linea = classify_campaign_line(cname)
                 b = budgets.get(cid, {})
+                spend_val = round(float(row.get("spend", 0) or 0), 2)
+                roas_val = extract_roas(row.get("purchase_roas"))
+                citas_val = extract_appointments(row.get("actions"))
                 raw_records.append(
                     {
                         "fecha": row.get("date_start", ""),
@@ -229,8 +275,10 @@ def main():
                         "campaign_name": cname,
                         "status": b.get("status", "ACTIVE"),
                         "daily_budget": b.get("daily_budget", 0.0),
-                        "spend": round(float(row.get("spend", 0) or 0), 2),
+                        "spend": spend_val,
                         "leads": extract_leads(row.get("actions"), cname),
+                        "citas": citas_val,
+                        "roas": roas_val,
                         "impressions": int(row.get("impressions", 0) or 0),
                         "clicks": int(row.get("clicks", 0) or 0),
                     }
@@ -247,6 +295,7 @@ def main():
         "Urgentito Matriz",
         "Urgentito Soluciona",
         "Urgentito Manta",
+        "Urgentito Tumbaco",
     ]
     all_dates = pd.date_range(since_str, until_str, freq="D").strftime("%Y-%m-%d").tolist()
     all_months = sorted({d[:7] for d in all_dates})
@@ -255,7 +304,7 @@ def main():
     df = pd.DataFrame(raw_records) if raw_records else pd.DataFrame(
         columns=[
             "fecha", "ym", "day", "brand", "linea", "campaign_id", "campaign_name",
-            "status", "daily_budget", "spend", "leads", "impressions", "clicks"
+            "status", "daily_budget", "spend", "leads", "citas", "roas", "impressions", "clicks"
         ]
     )
 
@@ -265,16 +314,17 @@ def main():
     for sc in scopes:
         sub = df if sc == "Juntos" else df[df["brand"] == sc]
         grp = (
-            sub.groupby("fecha", as_index=False)[["leads", "spend", "impressions", "clicks"]].sum()
+            sub.groupby("fecha", as_index=False)[["leads", "citas", "spend", "impressions", "clicks"]].sum()
             if not sub.empty
-            else pd.DataFrame(columns=["fecha", "leads", "spend", "impressions", "clicks"])
+            else pd.DataFrame(columns=["fecha", "leads", "citas", "spend", "impressions", "clicks"])
         )
         daily_map = grp.set_index("fecha").to_dict(orient="index")
 
         rolling_window = []
         for f in all_dates:
-            vals = daily_map.get(f, {"leads": 0, "spend": 0.0, "impressions": 0, "clicks": 0})
+            vals = daily_map.get(f, {"leads": 0, "citas": 0, "spend": 0.0, "impressions": 0, "clicks": 0})
             leads = int(vals["leads"])
+            citas = int(vals["citas"])
             spend = round(float(vals["spend"]), 2)
             impr = int(vals["impressions"])
             clicks = int(vals["clicks"])
@@ -285,16 +335,17 @@ def main():
                 rolling_window.pop(0)
             pm7 = round(sum(rolling_window) / len(rolling_window), 2)
 
-            lookup_daily[(sc, f)] = {"leads": leads, "spend": spend}
+            lookup_daily[(sc, f)] = {"leads": leads, "citas": citas, "spend": spend}
 
             f_prev = same_day_prev_month(f)
-            prev_vals = lookup_daily.get((sc, f_prev), {"leads": 0, "spend": 0.0})
+            prev_vals = lookup_daily.get((sc, f_prev), {"leads": 0, "citas": 0, "spend": 0.0})
 
             serie_diaria_leads.append(
                 {
                     "fecha": f,
                     "scope": sc,
                     "leads": leads,
+                    "citas": citas,
                     "spend": spend,
                     "cpl_diario": cpl,
                     "promedio_movil_7d": pm7,
@@ -324,8 +375,13 @@ def main():
             g_ant = round(float(prev_df["spend"].sum()), 2) if not prev_df.empty else 0.0
             l_act = int(curr_df["leads"].sum()) if not curr_df.empty else 0
             l_ant = int(prev_df["leads"].sum()) if not prev_df.empty else 0
+            c_act = int(curr_df["citas"].sum()) if not curr_df.empty else 0
+            c_ant = int(prev_df["citas"].sum()) if not prev_df.empty else 0
             cpl_act = round(g_act / l_act, 2) if l_act > 0 else 0.0
             cpl_ant = round(g_ant / l_ant, 2) if l_ant > 0 else 0.0
+
+            roas_pos = curr_df[curr_df["roas"] > 0]["roas"] if not curr_df.empty else pd.Series(dtype=float)
+            roas_act = round(float(roas_pos.mean()), 2) if not roas_pos.empty else 0.0
 
             comparativo_por_mes[ym][sc] = {
                 "mes": ym,
@@ -337,6 +393,10 @@ def main():
                 "leads_actual": l_act,
                 "leads_mes_pasado": l_ant,
                 "var_leads": calc_var(l_act, l_ant, decimals=0),
+                "citas_actual": c_act,
+                "citas_mes_pasado": c_ant,
+                "var_citas": calc_var(c_act, c_ant, decimals=0),
+                "roas_actual": roas_act,
                 "cpl_actual": cpl_act,
                 "cpl_mes_pasado": cpl_ant,
                 "var_cpl": calc_var(cpl_act, cpl_ant, decimals=2),
@@ -375,7 +435,13 @@ def main():
                 g_ant = round(float(p_sub["spend"].sum()), 2) if not p_sub.empty else 0.0
                 l_act = int(c_sub["leads"].sum()) if not c_sub.empty else 0
                 l_ant = int(p_sub["leads"].sum()) if not p_sub.empty else 0
+                c_act = int(c_sub["citas"].sum()) if not c_sub.empty else 0
+                c_ant = int(p_sub["citas"].sum()) if not p_sub.empty else 0
                 cpl_act = round(g_act / l_act, 2) if l_act > 0 else 0.0
+
+                roas_pos = c_sub[c_sub["roas"] > 0]["roas"] if not c_sub.empty else pd.Series(dtype=float)
+                roas_act = round(float(roas_pos.mean()), 2) if not roas_pos.empty else 0.0
+
                 status = (
                     c_sub["status"].iloc[-1]
                     if not c_sub.empty
@@ -400,6 +466,9 @@ def main():
                         "leads_actual": l_act,
                         "leads_mes_pasado": l_ant,
                         "var_leads": calc_var(l_act, l_ant, decimals=0),
+                        "citas_actual": c_act,
+                        "citas_mes_pasado": c_ant,
+                        "roas_actual": roas_act,
                         "cpl_actual": cpl_act,
                     }
                 )
@@ -418,6 +487,8 @@ def main():
             "daily_budget": rec["daily_budget"],
             "spend": rec["spend"],
             "leads": rec["leads"],
+            "citas": rec["citas"],
+            "roas": rec["roas"],
         }
         for rec in raw_records
     ]
@@ -430,7 +501,7 @@ def main():
             "generated_at": until_str,
             "meses_disponibles": meses_disponibles,
             "scopes": scopes,
-            "lineas": ["Intermediación", "Crédito", "Venta", "Otros"],
+            "lineas": ["Intermediación", "Crédito", "Venta", "Tapicería", "Pintura", "Otros"],
             "accounts_ok": accounts_ok,
             "accounts_failed": accounts_failed,
         },
