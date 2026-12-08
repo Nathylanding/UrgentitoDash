@@ -587,8 +587,17 @@
 
     function detectChannel(campaignName) {
       const norm = normUpper(campaignName);
-      if (norm.includes("WHATSAPP") || norm.includes("WSP") || norm.includes("WA")) return "WhatsApp";
-      if (norm.includes("FORMULARIO") || norm.includes("FORM") || norm.includes("LEADS")) return "Formulario";
+      if (
+        norm.includes("WHATSAPP") ||
+        norm.includes("SMS") ||
+        norm.includes("WSP") ||
+        norm.includes("WA")
+      ) {
+        return "WhatsApp";
+      }
+      if (norm.includes("FORMULARIO") || norm.includes("FORM") || norm.includes("LEADS")) {
+        return "Formulario";
+      }
       return "Otros";
     }
 
