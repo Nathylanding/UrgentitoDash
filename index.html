@@ -111,11 +111,10 @@
     input[type="search"] { min-width: 170px; }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
-    @media (max-width: 900px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -369,6 +368,7 @@
         <button type="button" class="scope-btn" data-scope="Urgentito Matriz">Matriz</button>
         <button type="button" class="scope-btn" data-scope="Urgentito Soluciona">Soluciona</button>
         <button type="button" class="scope-btn" data-scope="Urgentito Manta">Manta</button>
+        <button type="button" class="scope-btn" data-scope="Urgentito Tumbaco">Tumbaco</button>
       </div>
 
       <div class="filters">
@@ -382,6 +382,7 @@
             <option value="Urgentito Matriz">Matriz</option>
             <option value="Urgentito Soluciona">Soluciona</option>
             <option value="Urgentito Manta">Manta</option>
+            <option value="Urgentito Tumbaco">Tumbaco</option>
           </select>
         </div>
         <div class="filter-box">
@@ -510,21 +511,7 @@
       </div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Lugar</th>
-              <th>Tipo</th>
-              <th>Canal</th>
-              <th>Campaña</th>
-              <th>Estado</th>
-              <th class="num">Presup. Config.</th>
-              <th class="num">Gasto al Día</th>
-              <th class="num">Var. Gasto vs Mes Ant.</th>
-              <th class="num">Leads al Día</th>
-              <th class="num">Var. Leads vs Mes Ant.</th>
-              <th class="num">CPL al Día</th>
-            </tr>
-          </thead>
+          <thead id="campaign-table-head"></thead>
           <tbody id="campaign-table-body"></tbody>
         </table>
       </div>
@@ -557,6 +544,11 @@
     const fmtInt = (v) =>
       Number(v || 0).toLocaleString("es-EC", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 
+    const fmtRoas = (v) => {
+      const num = Number(v || 0);
+      return num > 0 ? num.toLocaleString("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—";
+    };
+
     const fmtLugar = (brand) => {
       if (brand === "Urgentito Talleres") return "Talleres";
       if (brand === "Urgentito Ambato") return "Ambato";
@@ -564,6 +556,7 @@
       if (brand === "Urgentito Matriz") return "Matriz";
       if (brand === "Urgentito Soluciona") return "Soluciona";
       if (brand === "Urgentito Manta") return "Manta";
+      if (brand === "Urgentito Tumbaco") return "Tumbaco";
       return brand || "Todos los lugares";
     };
 
@@ -882,6 +875,29 @@
 
       const labelSuffix = daySel !== "ALL" ? `DÍA ${daySel}` : `${diasCount} DÍAS`;
 
+      let extraKpis = "";
+      if (currentScope === "Urgentito Talleres") {
+        const campList = buildFilteredCampaignList(ym);
+        const citasAct = campList.reduce((acc, r) => acc + Number(r.citas_actual || 0), 0);
+        const citasAnt = campList.reduce((acc, r) => acc + Number(r.citas_mes_pasado || 0), 0);
+        const roasVals = campList.map((r) => Number(r.roas_actual || 0)).filter((v) => v > 0);
+        const roasProm = roasVals.length > 0 ? roasVals.reduce((a, b) => a + b, 0) / roasVals.length : 0;
+        const vcitas = formatVarObj(computeVar(citasAct, citasAnt, 0), false, false);
+
+        extraKpis = `
+          <div class="kpi-card">
+            <div class="kpi-label">CITAS PROGRAMADAS (${labelSuffix})</div>
+            <div class="kpi-val">${fmtInt(citasAct)}</div>
+            <div class="kpi-sub">Mes ant. (${prevYm}): ${fmtInt(citasAnt)} · <span class="${vcitas.cls}">${vcitas.text}</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">ROAS DE COMPRAS (${labelSuffix})</div>
+            <div class="kpi-val">${fmtRoas(roasProm)}</div>
+            <div class="kpi-sub">Promedio campañas con compra</div>
+          </div>
+        `;
+      }
+
       box.innerHTML = `
         <div class="kpi-card">
           <div class="kpi-label">LEADS ACUMULADOS (${labelSuffix})</div>
@@ -898,6 +914,7 @@
           <div class="kpi-val">${fmtMoney(cplAct)}</div>
           <div class="kpi-sub">Mes ant. (${prevYm}): ${fmtMoney(cplAnt)} · <span class="${vc.cls}">${vc.text}</span></div>
         </div>
+        ${extraKpis}
       `;
     }
 
@@ -1396,6 +1413,10 @@
               gasto_mes_pasado: 0,
               leads_actual: 0,
               leads_mes_pasado: 0,
+              citas_actual: 0,
+              citas_mes_pasado: 0,
+              roas_sum: 0,
+              roas_cnt: 0,
             });
           }
           return agg.get(key);
@@ -1413,12 +1434,19 @@
             const entry = getOrCreate(row.brand, row.campaign_name, row);
             entry.gasto_actual = Number((entry.gasto_actual + Number(row.spend || 0)).toFixed(2));
             entry.leads_actual += Number(row.leads || 0);
+            entry.citas_actual += Number(row.citas || 0);
+            const rVal = Number(row.roas || 0);
+            if (rVal > 0) {
+              entry.roas_sum += rVal;
+              entry.roas_cnt += 1;
+            }
             entry.daily_budget = Math.max(entry.daily_budget, Number(row.daily_budget || 0));
             if (row.status) entry.status = row.status;
           } else if (row.ym === prevYm) {
             const entry = getOrCreate(row.brand, row.campaign_name, row);
             entry.gasto_mes_pasado = Number((entry.gasto_mes_pasado + Number(row.spend || 0)).toFixed(2));
             entry.leads_mes_pasado += Number(row.leads || 0);
+            entry.citas_mes_pasado += Number(row.citas || 0);
           }
         });
 
@@ -1428,11 +1456,13 @@
               item.gasto_actual > 0 ||
               item.leads_actual > 0 ||
               item.gasto_mes_pasado > 0 ||
-              item.leads_mes_pasado > 0
+              item.leads_mes_pasado > 0 ||
+              item.citas_actual > 0
             );
           })
           .map((item) => ({
             ...item,
+            roas_actual: item.roas_cnt > 0 ? Number((item.roas_sum / item.roas_cnt).toFixed(2)) : 0,
             var_gasto: computeVar(item.gasto_actual, item.gasto_mes_pasado, 2),
             var_leads: computeVar(item.leads_actual, item.leads_mes_pasado, 0),
             cpl_actual: item.leads_actual > 0 ? Number((item.gasto_actual / item.leads_actual).toFixed(2)) : 0,
@@ -1451,12 +1481,34 @@
     }
 
     function renderTable(ym) {
+      const thead = document.getElementById("campaign-table-head");
       const tbody = document.getElementById("campaign-table-body");
-      if (!tbody) return;
+      if (!thead || !tbody) return;
+
+      const isTalleres = currentScope === "Urgentito Talleres";
       const list = buildFilteredCampaignList(ym);
 
+      thead.innerHTML = `
+        <tr>
+          <th>Lugar</th>
+          <th>Tipo</th>
+          <th>Canal</th>
+          <th>Campaña</th>
+          <th>Estado</th>
+          <th class="num">Presup. Config.</th>
+          <th class="num">Gasto al Día</th>
+          <th class="num">Var. Gasto vs Mes Ant.</th>
+          <th class="num">Leads al Día</th>
+          <th class="num">Var. Leads vs Mes Ant.</th>
+          <th class="num">CPL al Día</th>
+          ${isTalleres ? '<th class="num">Citas prog.</th><th class="num">ROAS</th>' : ""}
+        </tr>
+      `;
+
+      const colCount = isTalleres ? 13 : 11;
+
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="11" class="empty-msg">Sin registros para los filtros seleccionados.</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="${colCount}" class="empty-msg">Sin registros para los filtros seleccionados.</td></tr>`;
         return;
       }
 
@@ -1467,6 +1519,13 @@
           const cpl = c.leads_actual > 0 ? fmtMoney(c.cpl_actual) : "-";
           const lineaLabel = detectLine(c.campaign_name, c.linea);
           const canalLabel = detectChannel(c.campaign_name);
+          const extraCols = isTalleres
+            ? `
+              <td class="num">${Number(c.citas_actual || 0) > 0 ? fmtInt(c.citas_actual) : "—"}</td>
+              <td class="num">${fmtRoas(c.roas_actual)}</td>
+            `
+            : "";
+
           return `
             <tr>
               <td>${fmtLugar(c.brand)}</td>
@@ -1480,6 +1539,7 @@
               <td class="num">${fmtInt(c.leads_actual)}</td>
               <td class="num ${vl.cls}">${vl.text}</td>
               <td class="num">${cpl}</td>
+              ${extraCols}
             </tr>
           `;
         })
