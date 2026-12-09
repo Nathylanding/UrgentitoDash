@@ -62,6 +62,7 @@ MSG_TYPES = (
 )
 
 APPOINTMENT_TYPES = (
+    "offline_conversion.schedule",
     "schedule",
     "onsite_conversion.schedule",
     "offsite_conversion.fb_pixel_schedule",
@@ -152,7 +153,13 @@ def extract_appointments(actions) -> int:
 
     for atype, val in by_type.items():
         low = str(atype).lower()
-        if ("schedule" in low or "cita" in low or "appointment" in low or "agend" in low) and val > 0:
+        if (
+            "schedule" in low
+            or "cita" in low
+            or "appointment" in low
+            or "agend" in low
+            or "offline" in low
+        ) and val > 0:
             return int(round(val))
 
     return 0
