@@ -792,17 +792,17 @@
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 9,
-        "gasto_actual": 5482.12,
+        "gasto_actual": 5482.89,
         "gasto_mes_pasado": 5388.77,
         "var_gasto": {
-          "abs": 93.35,
+          "abs": 94.12,
           "pct": 1.7
         },
-        "leads_actual": 5612,
+        "leads_actual": 5613,
         "leads_mes_pasado": 4260,
         "var_leads": {
-          "abs": 1352,
-          "pct": 31.7
+          "abs": 1353,
+          "pct": 31.8
         },
         "citas_actual": 0,
         "citas_mes_pasado": 0,
@@ -852,11 +852,11 @@
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 9,
-        "gasto_actual": 775.96,
+        "gasto_actual": 776.04,
         "gasto_mes_pasado": 382.35,
         "var_gasto": {
-          "abs": 393.61,
-          "pct": 102.9
+          "abs": 393.69,
+          "pct": 103.0
         },
         "leads_actual": 862,
         "leads_mes_pasado": 144,
@@ -882,10 +882,10 @@
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 9,
-        "gasto_actual": 646.35,
+        "gasto_actual": 646.57,
         "gasto_mes_pasado": 770.5,
         "var_gasto": {
-          "abs": -124.15,
+          "abs": -123.93,
           "pct": -16.1
         },
         "leads_actual": 686,
@@ -912,17 +912,17 @@
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 9,
-        "gasto_actual": 1567.38,
+        "gasto_actual": 1567.82,
         "gasto_mes_pasado": 1703.46,
         "var_gasto": {
-          "abs": -136.08,
+          "abs": -135.64,
           "pct": -8.0
         },
-        "leads_actual": 1872,
+        "leads_actual": 1873,
         "leads_mes_pasado": 2073,
         "var_leads": {
-          "abs": -201,
-          "pct": -9.7
+          "abs": -200,
+          "pct": -9.6
         },
         "citas_actual": 0,
         "citas_mes_pasado": 0,
@@ -1002,10 +1002,10 @@
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 9,
-        "gasto_actual": 477.13,
+        "gasto_actual": 477.16,
         "gasto_mes_pasado": 666.21,
         "var_gasto": {
-          "abs": -189.08,
+          "abs": -189.05,
           "pct": -28.4
         },
         "leads_actual": 598,
@@ -3855,7 +3855,7 @@
       "spend": 805.22,
       "cpl_diario": 1.01,
       "promedio_movil_7d": 665.14,
-      "impressions": 307002,
+      "impressions": 307003,
       "clicks": 7384,
       "fecha_mes_pasado": "2026-11-07",
       "leads_mes_pasado": 384,
@@ -3894,23 +3894,23 @@
     {
       "fecha": "2026-12-09",
       "scope": "Juntos",
-      "leads": 329,
+      "leads": 330,
       "citas": 0,
-      "spend": 343.5,
+      "spend": 344.27,
       "cpl_diario": 1.04,
-      "promedio_movil_7d": 612.43,
-      "impressions": 113861,
-      "clicks": 2775,
+      "promedio_movil_7d": 612.57,
+      "impressions": 114109,
+      "clicks": 2782,
       "fecha_mes_pasado": "2026-11-09",
       "leads_mes_pasado": 504,
       "var_leads_vs_mes_pasado": {
-        "abs": -175,
-        "pct": -34.7
+        "abs": -174,
+        "pct": -34.5
       },
       "spend_mes_pasado": 652.13,
       "var_spend_vs_mes_pasado": {
-        "abs": -308.63,
-        "pct": -47.3
+        "abs": -307.86,
+        "pct": -47.2
       }
     },
     {
@@ -9660,11 +9660,11 @@
       "scope": "Urgentito Ambato",
       "leads": 43,
       "citas": 0,
-      "spend": 39.51,
+      "spend": 39.59,
       "cpl_diario": 0.92,
       "promedio_movil_7d": 90.86,
-      "impressions": 17558,
-      "clicks": 424,
+      "impressions": 17589,
+      "clicks": 425,
       "fecha_mes_pasado": "2026-11-09",
       "leads_mes_pasado": 9,
       "var_leads_vs_mes_pasado": {
@@ -9673,8 +9673,8 @@
       },
       "spend_mes_pasado": 38.57,
       "var_spend_vs_mes_pasado": {
-        "abs": 0.94,
-        "pct": 2.4
+        "abs": 1.02,
+        "pct": 2.6
       }
     },
     {
@@ -12542,11 +12542,11 @@
       "scope": "Urgentito Ibarra",
       "leads": 47,
       "citas": 0,
-      "spend": 39.94,
+      "spend": 40.16,
       "cpl_diario": 0.85,
       "promedio_movil_7d": 72.0,
-      "impressions": 18959,
-      "clicks": 433,
+      "impressions": 19047,
+      "clicks": 435,
       "fecha_mes_pasado": "2026-11-09",
       "leads_mes_pasado": 47,
       "var_leads_vs_mes_pasado": {
@@ -12555,8 +12555,8 @@
       },
       "spend_mes_pasado": 86.34,
       "var_spend_vs_mes_pasado": {
-        "abs": -46.4,
-        "pct": -53.7
+        "abs": -46.18,
+        "pct": -53.5
       }
     },
     {
@@ -15422,23 +15422,23 @@
     {
       "fecha": "2026-12-09",
       "scope": "Urgentito Matriz",
-      "leads": 93,
+      "leads": 94,
       "citas": 0,
-      "spend": 95.64,
-      "cpl_diario": 1.03,
-      "promedio_movil_7d": 200.43,
-      "impressions": 24947,
-      "clicks": 676,
+      "spend": 96.08,
+      "cpl_diario": 1.02,
+      "promedio_movil_7d": 200.57,
+      "impressions": 25058,
+      "clicks": 680,
       "fecha_mes_pasado": "2026-11-09",
       "leads_mes_pasado": 248,
       "var_leads_vs_mes_pasado": {
-        "abs": -155,
-        "pct": -62.5
+        "abs": -154,
+        "pct": -62.1
       },
       "spend_mes_pasado": 216.65,
       "var_spend_vs_mes_pasado": {
-        "abs": -121.01,
-        "pct": -55.9
+        "abs": -120.57,
+        "pct": -55.7
       }
     },
     {
@@ -24029,7 +24029,7 @@
       "spend": 61.2,
       "cpl_diario": 0.89,
       "promedio_movil_7d": 65.86,
-      "impressions": 20480,
+      "impressions": 20481,
       "clicks": 487,
       "fecha_mes_pasado": "2026-11-07",
       "leads_mes_pasado": 50,
@@ -24070,10 +24070,10 @@
       "scope": "Urgentito Tumbaco",
       "leads": 52,
       "citas": 0,
-      "spend": 34.17,
+      "spend": 34.2,
       "cpl_diario": 0.66,
       "promedio_movil_7d": 65.43,
-      "impressions": 11645,
+      "impressions": 11663,
       "clicks": 265,
       "fecha_mes_pasado": "2026-11-09",
       "leads_mes_pasado": 77,
@@ -24083,8 +24083,8 @@
       },
       "spend_mes_pasado": 79.07,
       "var_spend_vs_mes_pasado": {
-        "abs": -44.9,
-        "pct": -56.8
+        "abs": -44.87,
+        "pct": -56.7
       }
     }
   ],
@@ -29852,10 +29852,10 @@
         "campaign_name": "[Leads][Intermediación][UR Norte][Agosto]",
         "status": "ACTIVE",
         "daily_budget": 54.0,
-        "gasto_actual": 380.14,
+        "gasto_actual": 380.32,
         "gasto_mes_pasado": 413.32,
         "var_gasto": {
-          "abs": -33.18,
+          "abs": -33.0,
           "pct": -8.0
         },
         "leads_actual": 138,
@@ -29867,7 +29867,7 @@
         "citas_actual": 0,
         "citas_mes_pasado": 0,
         "roas_actual": 0.0,
-        "cpl_actual": 2.75
+        "cpl_actual": 2.76
       },
       {
         "brand": "Urgentito Talleres",
@@ -29898,17 +29898,17 @@
         "campaign_name": "[SMS][CRÉDITO][UR NORTE][Agosto]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 338.49,
+        "gasto_actual": 338.6,
         "gasto_mes_pasado": 371.07,
         "var_gasto": {
-          "abs": -32.58,
+          "abs": -32.47,
           "pct": -8.8
         },
-        "leads_actual": 631,
+        "leads_actual": 632,
         "leads_mes_pasado": 765,
         "var_leads": {
-          "abs": -134,
-          "pct": -17.5
+          "abs": -133,
+          "pct": -17.4
         },
         "citas_actual": 0,
         "citas_mes_pasado": 0,
@@ -29921,10 +29921,10 @@
         "campaign_name": "[Leads][UR Norte][Crédito][Octubre]",
         "status": "ACTIVE",
         "daily_budget": 35.0,
-        "gasto_actual": 330.9,
+        "gasto_actual": 330.95,
         "gasto_mes_pasado": 360.84,
         "var_gasto": {
-          "abs": -29.94,
+          "abs": -29.89,
           "pct": -8.3
         },
         "leads_actual": 572,
@@ -29967,10 +29967,10 @@
         "campaign_name": "[ASESORES] [VENTAS][OCTUBRE]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 259.07,
+        "gasto_actual": 259.1,
         "gasto_mes_pasado": 281.54,
         "var_gasto": {
-          "abs": -22.47,
+          "abs": -22.44,
           "pct": -8.0
         },
         "leads_actual": 386,
@@ -29990,11 +29990,11 @@
         "campaign_name": "[Intermediación][SMS][Calls][Agosto]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 258.78,
+        "gasto_actual": 258.85,
         "gasto_mes_pasado": 276.69,
         "var_gasto": {
-          "abs": -17.91,
-          "pct": -6.5
+          "abs": -17.84,
+          "pct": -6.4
         },
         "leads_actual": 145,
         "leads_mes_pasado": 167,
@@ -30005,7 +30005,7 @@
         "citas_actual": 0,
         "citas_mes_pasado": 0,
         "roas_actual": 0.0,
-        "cpl_actual": 1.78
+        "cpl_actual": 1.79
       },
       {
         "brand": "Urgentito Talleres",
@@ -30059,11 +30059,11 @@
         "campaign_name": "🟢 [INTERMEDIACION][FORMS][NOV]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 202.84,
+        "gasto_actual": 202.87,
         "gasto_mes_pasado": 239.91,
         "var_gasto": {
-          "abs": -37.07,
-          "pct": -15.5
+          "abs": -37.04,
+          "pct": -15.4
         },
         "leads_actual": 58,
         "leads_mes_pasado": 66,
@@ -30105,10 +30105,10 @@
         "campaign_name": "[WHATSAPP][INTERMEDIACION][NOV]",
         "status": "ACTIVE",
         "daily_budget": 20.0,
-        "gasto_actual": 184.73,
+        "gasto_actual": 184.75,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 184.73,
+          "abs": 184.75,
           "pct": null
         },
         "leads_actual": 66,
@@ -30128,10 +30128,10 @@
         "campaign_name": "[Leads][Intermediacion][URG IBARRA][NOV]",
         "status": "ACTIVE",
         "daily_budget": 20.0,
-        "gasto_actual": 166.75,
+        "gasto_actual": 166.79,
         "gasto_mes_pasado": 118.55,
         "var_gasto": {
-          "abs": 48.2,
+          "abs": 48.24,
           "pct": 40.7
         },
         "leads_actual": 21,
@@ -30151,11 +30151,11 @@
         "campaign_name": "[Leads][CREDITO][URGETITO IBARRA][OCT]",
         "status": "ACTIVE",
         "daily_budget": 20.0,
-        "gasto_actual": 160.05,
+        "gasto_actual": 160.17,
         "gasto_mes_pasado": 181.85,
         "var_gasto": {
-          "abs": -21.8,
-          "pct": -12.0
+          "abs": -21.68,
+          "pct": -11.9
         },
         "leads_actual": 410,
         "leads_mes_pasado": 204,
@@ -30174,11 +30174,11 @@
         "campaign_name": "[SMS][Intermediación][Ur Tumbaco][Oct]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 148.84,
+        "gasto_actual": 148.86,
         "gasto_mes_pasado": 145.15,
         "var_gasto": {
-          "abs": 3.69,
-          "pct": 2.5
+          "abs": 3.71,
+          "pct": 2.6
         },
         "leads_actual": 65,
         "leads_mes_pasado": 46,
@@ -30220,10 +30220,10 @@
         "campaign_name": "[SMS][VENTAS][UR IBARRA][NOV]",
         "status": "ACTIVE",
         "daily_budget": 15.0,
-        "gasto_actual": 134.82,
+        "gasto_actual": 134.86,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 134.82,
+          "abs": 134.86,
           "pct": null
         },
         "leads_actual": 189,
@@ -30266,10 +30266,10 @@
         "campaign_name": "[SMS][VENTAS][AMBATO][NOV]",
         "status": "ACTIVE",
         "daily_budget": 15.0,
-        "gasto_actual": 129.75,
+        "gasto_actual": 129.8,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 129.75,
+          "abs": 129.8,
           "pct": null
         },
         "leads_actual": 369,
@@ -30335,11 +30335,11 @@
         "campaign_name": "[WHATSAPP][VENTAS][ASESORES][NOV]",
         "status": "ACTIVE",
         "daily_budget": 10.0,
-        "gasto_actual": 95.6,
+        "gasto_actual": 95.61,
         "gasto_mes_pasado": 4.48,
         "var_gasto": {
-          "abs": 91.12,
-          "pct": 2033.9
+          "abs": 91.13,
+          "pct": 2034.2
         },
         "leads_actual": 265,
         "leads_mes_pasado": 3,
@@ -44190,7 +44190,7 @@
       "campaign_name": "🟢 [INTERMEDIACION][FORMS][NOV]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 0.78,
+      "spend": 0.81,
       "leads": 1,
       "citas": 0,
       "roas": 0.0
@@ -44218,7 +44218,7 @@
       "campaign_name": "[SMS][VENTAS][AMBATO][NOV]",
       "status": "ACTIVE",
       "daily_budget": 15.0,
-      "spend": 6.15,
+      "spend": 6.2,
       "leads": 12,
       "citas": 0,
       "roas": 0.0
@@ -48012,7 +48012,7 @@
       "campaign_name": "[Leads][CREDITO][URGETITO IBARRA][OCT]",
       "status": "ACTIVE",
       "daily_budget": 20.0,
-      "spend": 6.88,
+      "spend": 7.0,
       "leads": 22,
       "citas": 0,
       "roas": 0.0
@@ -48026,7 +48026,7 @@
       "campaign_name": "[Leads][Intermediacion][URG IBARRA][NOV]",
       "status": "ACTIVE",
       "daily_budget": 20.0,
-      "spend": 8.08,
+      "spend": 8.12,
       "leads": 1,
       "citas": 0,
       "roas": 0.0
@@ -48040,7 +48040,7 @@
       "campaign_name": "[WHATSAPP][INTERMEDIACION][NOV]",
       "status": "ACTIVE",
       "daily_budget": 20.0,
-      "spend": 15.33,
+      "spend": 15.35,
       "leads": 8,
       "citas": 0,
       "roas": 0.0
@@ -48054,7 +48054,7 @@
       "campaign_name": "[SMS][VENTAS][UR IBARRA][NOV]",
       "status": "ACTIVE",
       "daily_budget": 15.0,
-      "spend": 9.65,
+      "spend": 9.69,
       "leads": 16,
       "citas": 0,
       "roas": 0.0
@@ -56762,7 +56762,7 @@
       "campaign_name": "[Intermediación][SMS][Calls][Agosto]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 27.74,
+      "spend": 27.81,
       "leads": 13,
       "citas": 0,
       "roas": 0.0
@@ -56776,7 +56776,7 @@
       "campaign_name": "[Leads][Intermediación][UR Norte][Agosto]",
       "status": "ACTIVE",
       "daily_budget": 54.0,
-      "spend": 13.75,
+      "spend": 13.93,
       "leads": 3,
       "citas": 0,
       "roas": 0.0
@@ -56790,8 +56790,8 @@
       "campaign_name": "[SMS][CRÉDITO][UR NORTE][Agosto]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 30.83,
-      "leads": 39,
+      "spend": 30.94,
+      "leads": 40,
       "citas": 0,
       "roas": 0.0
     },
@@ -56804,7 +56804,7 @@
       "campaign_name": "[Leads][UR Norte][Crédito][Octubre]",
       "status": "ACTIVE",
       "daily_budget": 35.0,
-      "spend": 13.46,
+      "spend": 13.51,
       "leads": 19,
       "citas": 0,
       "roas": 0.0
@@ -56818,7 +56818,7 @@
       "campaign_name": "[ASESORES] [VENTAS][OCTUBRE]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 9.86,
+      "spend": 9.89,
       "leads": 19,
       "citas": 0,
       "roas": 0.0
@@ -78280,7 +78280,7 @@
       "campaign_name": "[SMS][Intermediación][Ur Tumbaco][Oct]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 13.55,
+      "spend": 13.57,
       "leads": 9,
       "citas": 0,
       "roas": 0.0
@@ -78294,7 +78294,7 @@
       "campaign_name": "[WHATSAPP][VENTAS][ASESORES][NOV]",
       "status": "ACTIVE",
       "daily_budget": 10.0,
-      "spend": 6.8,
+      "spend": 6.81,
       "leads": 22,
       "citas": 0,
       "roas": 0.0
