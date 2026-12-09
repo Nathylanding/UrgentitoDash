@@ -141,9 +141,18 @@ def extract_leads(actions, campaign_name: str = "") -> int:
 
 def extract_appointments(actions) -> int:
     by_type = actions_to_map(actions)
+    if not by_type:
+        return 0
+
     for atype in APPOINTMENT_TYPES:
         if atype in by_type and by_type[atype] > 0:
             return int(round(by_type[atype]))
+
+    for atype, val in by_type.items():
+        low = str(atype).lower()
+        if ("schedule" in low or "cita" in low or "appointment" in low) and val > 0:
+            return int(round(val))
+
     return 0
 
 
@@ -244,6 +253,7 @@ def main():
     accounts_ok = []
     accounts_failed = []
     raw_records = []
+    debug_talleres_printed = 0
 
     for acc in ACCOUNTS:
         brand = acc["brand"]
@@ -264,6 +274,19 @@ def main():
                 spend_val = round(float(row.get("spend", 0) or 0), 2)
                 roas_val = extract_roas(row.get("purchase_roas"))
                 citas_val = extract_appointments(row.get("actions"))
+
+                if brand == "Urgentito Talleres" and spend_val > 0 and debug_talleres_printed < 25:
+                    print(
+                        "DEBUG TALLERES:",
+                        row.get("date_start"),
+                        cname,
+                        "| ACTIONS:",
+                        row.get("actions"),
+                        "| ROAS:",
+                        row.get("purchase_roas"),
+                    )
+                    debug_talleres_printed += 1
+
                 raw_records.append(
                     {
                         "fecha": row.get("date_start", ""),
@@ -380,8 +403,12 @@ def main():
             cpl_act = round(g_act / l_act, 2) if l_act > 0 else 0.0
             cpl_ant = round(g_ant / l_ant, 2) if l_ant > 0 else 0.0
 
-            roas_pos = curr_df[curr_df["roas"] > 0]["roas"] if not curr_df.empty else pd.Series(dtype=float)
-            roas_act = round(float(roas_pos.mean()), 2) if not roas_pos.empty else 0.0
+            roas_rows = curr_df[(curr_df["roas"] > 0) & (curr_df["spend"] > 0)] if not curr_df.empty else pd.DataFrame()
+            if not roas_rows.empty and float(roas_rows["spend"].sum()) > 0:
+                ret_est = float((roas_rows["roas"] * roas_rows["spend"]).sum())
+                roas_act = round(ret_est / float(roas_rows["spend"].sum()), 2)
+            else:
+                roas_act = 0.0
 
             comparativo_por_mes[ym][sc] = {
                 "mes": ym,
@@ -439,8 +466,12 @@ def main():
                 c_ant = int(p_sub["citas"].sum()) if not p_sub.empty else 0
                 cpl_act = round(g_act / l_act, 2) if l_act > 0 else 0.0
 
-                roas_pos = c_sub[c_sub["roas"] > 0]["roas"] if not c_sub.empty else pd.Series(dtype=float)
-                roas_act = round(float(roas_pos.mean()), 2) if not roas_pos.empty else 0.0
+                roas_rows = c_sub[(c_sub["roas"] > 0) & (c_sub["spend"] > 0)] if not c_sub.empty else pd.DataFrame()
+                if not roas_rows.empty and float(roas_rows["spend"].sum()) > 0:
+                    ret_est = float((roas_rows["roas"] * roas_rows["spend"]).sum())
+                    roas_act = round(ret_est / float(roas_rows["spend"].sum()), 2)
+                else:
+                    roas_act = 0.0
 
                 status = (
                     c_sub["status"].iloc[-1]
