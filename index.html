@@ -3,937 +3,1629 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Motoria — Comparativa Diaria de Leads y Presupuesto</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Urgentito &mdash; Comparativa Diaria de Leads y Presupuesto</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #131c31;
-      --card-2: #19253f;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #263450;
-      --accent: #38bdf8;
-      --motoria: #38bdf8;
-      --jetour: #f97316;
-      --karry: #a855f7;
-      --rely: #eab308;
-      --pos: #22c55e;
-      --neg: #ef4444;
+      --bg: #0b0b0c;
+      --card: #141416;
+      --card-2: #1c1c20;
+      --border: #2a2a2f;
+      --text: #ffffff;
+      --muted: #b0b0b8;
+      --urgentito: #f0531c;
+      --urgentito-soft: rgba(240, 83, 28, 0.22);
+      --good: #22c55e;
+      --bad: #ef4444;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 24px; }
-    .container { max-width: 1440px; margin: 0 auto; }
-
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
     header {
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: center; gap: 16px; margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
-    .brand-header {
-      display: flex; align-items: center; gap: 14px;
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .motoria-mark {
-      width: 48px; height: 48px; border-radius: 10px;
-      background: #060911; border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text);
     }
-    .brand-wordmark {
-      font-size: 1.55rem; font-weight: 800; letter-spacing: 0.04em; color: var(--text);
+    #meta-info {
+      color: var(--muted);
+      font-size: 0.88rem;
     }
-    header h1 { font-size: 1.25rem; font-weight: 700; color: var(--text); margin-top: 2px; }
-    header p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
-
     .toolbar {
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: center; gap: 14px; margin-bottom: 22px;
-      background: var(--card); border: 1px solid var(--border);
-      padding: 14px 16px; border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
     }
     .scope-group {
-      display: flex; flex-wrap: wrap; gap: 6px; background: var(--bg);
-      padding: 4px; border-radius: 10px; border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
     }
     .scope-btn {
-      background: transparent; color: var(--muted); border: none;
-      padding: 8px 14px; border-radius: 7px; font-size: 0.88rem;
-      font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.15s ease, color 0.15s ease;
     }
-    .scope-btn:hover { color: var(--text); }
-    .scope-btn.active { background: var(--accent); color: #081226; }
-
+    .scope-btn.active {
+      background: var(--urgentito);
+      color: #ffffff;
+    }
     .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .filter-box {
-      display: flex; align-items: center; gap: 8px;
-      background: var(--bg); border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
     }
-    .filter-box label {
-      font-size: 0.78rem; font-weight: 700; color: var(--accent);
-      text-transform: uppercase; letter-spacing: 0.03em;
-    }
-    select, input {
-      background: transparent; color: var(--text); border: none;
-      padding: 5px 6px; font-size: 0.88rem; outline: none;
+    .filter-box label { color: var(--urgentito); font-weight: 700; }
+    select, input[type="search"] {
+      background: transparent;
+      color: var(--text);
+      border: 0;
+      outline: none;
+      font-size: 0.9rem;
     }
     select option { background: var(--card); color: var(--text); }
-    .search-box {
-      background: var(--bg); border: 1px solid var(--border);
-      padding: 8px 12px; border-radius: 9px; font-size: 0.88rem; min-width: 185px;
+    input[type="search"] { min-width: 170px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
-
-    .kpis {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 14px; margin-bottom: 22px;
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--urgentito);
+      border-radius: 12px;
+      padding: 14px 16px;
     }
-    .kpi {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px 18px;
+    .kpi-label { color: var(--muted); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.3px; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
+    .kpi-sub { font-size: 0.84rem; color: var(--muted); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
     }
-    .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .kpi .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .pill {
-      font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14); color: var(--muted);
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    .pie-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 16px;
+      align-items: center;
     }
-    .pill.pos { background: rgba(34, 197, 94, 0.16); color: var(--pos); }
-    .pill.neg { background: rgba(239, 68, 68, 0.16); color: var(--neg); }
-    .kpi .value { font-size: 1.65rem; font-weight: 700; margin-top: 8px; }
-    .kpi .sub { color: var(--muted); font-size: 0.82rem; margin-top: 6px; line-height: 1.38; }
-
-    .grid-charts {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 16px; margin-bottom: 22px;
+    @media (max-width: 680px) { .pie-layout { grid-template-columns: 1fr; justify-items: center; } }
+    canvas.pie-canvas {
+      width: 220px;
+      height: 220px;
+      display: block;
+      cursor: pointer;
     }
-    @media (max-width: 1024px) { .grid-charts { grid-template-columns: 1fr; } }
-
+    .pie-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+    .pie-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      font-size: 0.86rem;
+    }
+    .pie-legend-item:hover, .pie-legend-item.selected {
+      border-color: var(--urgentito);
+      background: rgba(240, 83, 28, 0.12);
+    }
+    .pie-dot-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .pie-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .pie-stats {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .pie-pct {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-left: 6px;
+    }
+    .mini-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mini-toggle button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mini-toggle button.active {
+      background: var(--urgentito);
+      color: #ffffff;
+    }
     .panel {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px; margin-bottom: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      position: relative;
     }
-    .grid-charts .panel { margin-bottom: 0; }
     .panel-head {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .panel h2 { font-size: 1.02rem; font-weight: 600; }
-    .panel .hint { color: var(--muted); font-size: 0.8rem; }
-    .chart-wrap { position: relative; height: 310px; }
-
-    .table-wrap {
-      max-height: 460px; overflow: auto;
-      border-radius: 8px; border: 1px solid var(--border);
+    .panel-title { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text); }
+    .panel-sub { color: var(--muted); font-size: 0.82rem; }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-    th {
-      color: var(--muted); font-weight: 600; background: var(--card-2);
-      position: sticky; top: 0; z-index: 1;
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .swatch-curr {
+      width: 16px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--urgentito);
+      display: inline-block;
     }
-    td.num, th.num { text-align: right; }
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
-    .b-motoria { background: rgba(56, 189, 248, 0.16); color: var(--motoria); }
-    .b-jetour { background: rgba(249, 115, 22, 0.16); color: var(--jetour); }
-    .b-karry { background: rgba(168, 85, 247, 0.18); color: #c084fc; }
-    .b-rely { background: rgba(234, 179, 8, 0.18); color: #facc15; }
-    .pos { color: var(--pos); font-weight: 600; }
-    .neg { color: var(--neg); font-weight: 600; }
-    .camp-name { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+    .swatch-prev {
+      width: 16px;
+      height: 10px;
+      border-radius: 2px;
+      background: rgba(255, 160, 122, 0.45);
+      border: 1px dashed #d1d5db;
+      display: inline-block;
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+    }
+    canvas.line-canvas {
+      width: 100%;
+      height: 300px;
+      display: block;
+      cursor: crosshair;
+    }
+    .hover-tooltip {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      display: none;
+      min-width: 215px;
+      background: rgba(15, 16, 20, 0.96);
+      border: 1px solid #3f3f46;
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .tt-day {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .tt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 3px 0;
+    }
+    .tt-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #e4e4e7;
+    }
+    .tt-box-curr {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      background: var(--urgentito);
+      display: inline-block;
+    }
+    .tt-box-prev {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      background: rgba(255, 160, 122, 0.5);
+      border: 1px dashed #d1d5db;
+      display: inline-block;
+    }
+    .tt-val { font-weight: 700; color: #ffffff; }
+    .tt-diff {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid #27272a;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .badge-line {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(240, 83, 28, 0.16);
+      color: #ff946e;
+      border: 1px solid rgba(240, 83, 28, 0.35);
+    }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { color: var(--muted); font-weight: 700; background: var(--card-2); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .pos { color: var(--good); font-weight: 600; }
+    .neg { color: var(--bad); font-weight: 600; }
+    .empty-msg { color: var(--muted); text-align: center; padding: 20px; font-size: 0.9rem; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="brand-header">
-        <div class="motoria-mark" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="5" width="7" height="30" fill="#FFFFFF" />
-            <rect x="16.5" y="13.5" width="7" height="13" fill="#FFFFFF" />
-            <rect x="27" y="5" width="7" height="30" fill="#FFFFFF" />
-          </svg>
-        </div>
-        <div>
-          <div class="brand-wordmark">Motoria</div>
-          <h1>Comparativa Diaria de Leads y Presupuesto</h1>
-          <p id="meta-info">Corte al: 2026-12-09 · Histórico disponible: 2026-08-01 a 2026-12-09</p>
-        </div>
+      <div class="brand-title">
+        <svg width="38" height="38" viewBox="0 0 100 100" aria-label="Logo Urgentito">
+          <rect width="100" height="100" rx="16" fill="#F0531C" />
+          <path d="M24 18 H40 C29 26 24 34 24 44 Z" fill="#FFFFFF" />
+          <path d="M24 47 C24 69 38 82 58 82 C70 82 78 77 83 71 C74 75 64 74 54 68 C42 61 38 48 38 33 V18 H24 Z" fill="#FFFFFF" />
+          <rect x="64" y="18" width="16" height="48" rx="2" fill="#FFFFFF" />
+        </svg>
+        <h1>Urgentito</h1>
       </div>
+      <div id="meta-info">Cargando datos...</div>
     </header>
 
     <div class="toolbar">
-      <div class="scope-group" id="scope-buttons">
-        <button class="scope-btn active" data-scope="Juntos">Juntos</button>
-        <button class="scope-btn" data-scope="Motoria">Motoria</button>
-        <button class="scope-btn" data-scope="Jetour">Jetour</button>
+      <div class="scope-group" id="scope-buttons" role="group" aria-label="Filtro por lugar">
+        <button type="button" class="scope-btn active" data-scope="Juntos">Todos los lugares</button>
+        <button type="button" class="scope-btn" data-scope="Urgentito Talleres">Talleres</button>
+        <button type="button" class="scope-btn" data-scope="Urgentito Ambato">Ambato</button>
+        <button type="button" class="scope-btn" data-scope="Urgentito Ibarra">Ibarra</button>
+        <button type="button" class="scope-btn" data-scope="Urgentito Matriz">Matriz</button>
+        <button type="button" class="scope-btn" data-scope="Urgentito Soluciona">Soluciona</button>
+        <button type="button" class="scope-btn" data-scope="Urgentito Manta">Manta</button>
+        <button type="button" class="scope-btn" data-scope="Urgentito Tumbaco">Tumbaco</button>
       </div>
 
       <div class="filters">
         <div class="filter-box">
-          <label for="brand-filter">Marca</label>
-          <select id="brand-filter">
-            <option value="ALL">Todas</option>
-            <option value="Jetour">Jetour</option>
-            <option value="Karry">Karry</option>
-            <option value="Rely">Rely</option>
+          <label for="location-select">LUGAR</label>
+          <select id="location-select">
+            <option value="Juntos">Todos los lugares</option>
+            <option value="Urgentito Talleres">Talleres</option>
+            <option value="Urgentito Ambato">Ambato</option>
+            <option value="Urgentito Ibarra">Ibarra</option>
+            <option value="Urgentito Matriz">Matriz</option>
+            <option value="Urgentito Soluciona">Soluciona</option>
+            <option value="Urgentito Manta">Manta</option>
+            <option value="Urgentito Tumbaco">Tumbaco</option>
           </select>
         </div>
-
         <div class="filter-box">
-          <label for="origin-filter">Canal / Origen</label>
-          <select id="origin-filter">
-            <option value="ALL">Todos (Form + WhatsApp)</option>
-            <option value="FORM">Formulario</option>
-            <option value="WHATSAPP">WhatsApp</option>
+          <label for="line-filter">TIPO</label>
+          <select id="line-filter">
+            <option value="ALL">Todos</option>
+            <option value="Intermediación">Intermediación</option>
+            <option value="Crédito">Crédito</option>
+            <option value="Venta">Venta</option>
+            <option value="Tapicería">Tapicería</option>
+            <option value="Pintura">Pintura</option>
+            <option value="Otros">Otros</option>
           </select>
         </div>
-
         <div class="filter-box">
-          <label for="month-filter">Mes</label>
+          <label for="channel-filter">CANAL</label>
+          <select id="channel-filter">
+            <option value="ALL">Todos</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Formulario">Formulario</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </div>
+        <div class="filter-box">
+          <label for="month-filter">MES</label>
           <select id="month-filter"></select>
         </div>
-
         <div class="filter-box">
-          <label for="campaign-filter">Campaña</label>
-          <select id="campaign-filter">
-            <option value="ALL">Todas las campañas</option>
+          <label for="week-filter">SEMANA</label>
+          <select id="week-filter">
+            <option value="ALL">Todas las semanas</option>
+            <option value="W1">Semana 1 (Días 1–7)</option>
+            <option value="W2">Semana 2 (Días 8–14)</option>
+            <option value="W3">Semana 3 (Días 15–21)</option>
+            <option value="W4">Semana 4 (Días 22–28)</option>
+            <option value="W5">Semana 5 (Días 29–31)</option>
           </select>
         </div>
-
-        <input id="search-input" class="search-box" type="text" placeholder="Buscar campaña..." />
+        <div class="filter-box">
+          <label for="day-filter">DÍA</label>
+          <select id="day-filter">
+            <option value="ALL">Todos los días</option>
+          </select>
+        </div>
+        <div class="filter-box">
+          <label for="campaign-filter">CAMPAÑA</label>
+          <select id="campaign-filter"></select>
+        </div>
+        <div class="filter-box">
+          <input type="search" id="search-input" placeholder="Buscar campaña..." />
+        </div>
       </div>
     </div>
 
-    <section class="kpis" id="kpi-grid"></section>
+    <div class="kpi-grid" id="kpi-grid"></div>
 
-    <section class="grid-charts">
-      <div class="panel">
+    <div class="grid-2">
+      <section class="panel">
         <div class="panel-head">
-          <h2 id="leads-chart-title">Comparativa Diaria de Leads — Día del Mes (1 al 31)</h2>
-          <span class="hint" id="leads-chart-hint">Mes seleccionado vs Mes pasado</span>
+          <h2 class="panel-title">Comparativa Diaria de Leads &mdash; Día del Mes (1 al 31)</h2>
+          <span class="panel-sub" id="leads-sub">Mes seleccionado vs Mes pasado</span>
         </div>
-        <div class="chart-wrap"><canvas id="leadsDayOfMonthChart"></canvas></div>
-      </div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="swatch-curr"></span> <span id="legend-curr-leads">Mes seleccionado (Actual)</span></span>
+          <span class="legend-item"><span class="swatch-prev"></span> <span id="legend-prev-leads">Mes pasado</span></span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="leads-chart" class="line-canvas" width="640" height="300"></canvas>
+        </div>
+      </section>
 
-      <div class="panel">
+      <section class="panel">
         <div class="panel-head">
-          <h2>Comparativa Diaria de Gasto ($) — Día del Mes (1 al 31)</h2>
-          <span class="hint" id="spend-chart-hint">Mes seleccionado vs Mes pasado</span>
+          <h2 class="panel-title">Comparativa Diaria de Gasto ($) &mdash; Día del Mes (1 al 31)</h2>
+          <span class="panel-sub" id="spend-sub">Mes seleccionado vs Mes pasado</span>
         </div>
-        <div class="chart-wrap"><canvas id="spendDayOfMonthChart"></canvas></div>
-      </div>
-    </section>
+        <div class="legend-row">
+          <span class="legend-item"><span class="swatch-curr"></span> <span id="legend-curr-spend">Mes seleccionado (Actual)</span></span>
+          <span class="legend-item"><span class="swatch-prev"></span> <span id="legend-prev-spend">Mes pasado</span></span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="spend-chart" class="line-canvas" width="640" height="300"></canvas>
+        </div>
+      </section>
+    </div>
 
-    <section class="grid-charts" style="margin-bottom: 22px;">
-      <div class="panel">
+    <div class="grid-2">
+      <section class="panel">
         <div class="panel-head">
-          <h2>Leads por Marca</h2>
-          <span class="hint" id="brands-chart-hint">Mes seleccionado vs Mes pasado</span>
+          <div>
+            <h2 class="panel-title" id="pie-left-title">Distribución por Tipo (Intermediación, Crédito y Venta)</h2>
+            <span class="panel-sub" id="pie-left-sub">Haz clic en un sector o en su fila para filtrar el tablero</span>
+          </div>
+          <div class="mini-toggle" data-pie-target="left">
+            <button type="button" class="active" data-metric="leads">Leads</button>
+            <button type="button" data-metric="spend">Gasto ($)</button>
+          </div>
         </div>
-        <div class="chart-wrap"><canvas id="leadsByBrandChart"></canvas></div>
-      </div>
+        <div class="pie-layout">
+          <canvas id="pie-left-canvas" class="pie-canvas" width="220" height="220"></canvas>
+          <div class="pie-legend" id="pie-left-legend"></div>
+        </div>
+      </section>
 
-      <div class="panel">
+      <section class="panel">
         <div class="panel-head">
-          <h2>Tipo de Leads: Formulario vs WhatsApp</h2>
-          <span class="hint" id="lead-type-chart-hint">Mes seleccionado vs Mes pasado</span>
+          <div>
+            <h2 class="panel-title" id="pie-right-title">Distribución por Canal (WhatsApp y Formulario)</h2>
+            <span class="panel-sub">Haz clic en un sector o en su fila para filtrar el tablero</span>
+          </div>
+          <div class="mini-toggle" data-pie-target="right">
+            <button type="button" class="active" data-metric="leads">Leads</button>
+            <button type="button" data-metric="spend">Gasto ($)</button>
+          </div>
         </div>
-        <div class="chart-wrap"><canvas id="leadTypeChart"></canvas></div>
-      </div>
-    </section>
+        <div class="pie-layout">
+          <canvas id="pie-right-canvas" class="pie-canvas" width="220" height="220"></canvas>
+          <div class="pie-legend" id="pie-right-legend"></div>
+        </div>
+      </section>
+    </div>
 
     <section class="panel">
       <div class="panel-head">
-        <div>
-          <h2>Desglose por Campaña: Formulario vs WhatsApp y Gasto al Día</h2>
-          <span class="hint" id="table-subtitle"></span>
-        </div>
+        <h2 class="panel-title" id="table-title">Desglose por Campaña: Presupuesto, Gasto al Día y Leads vs Mes Pasado</h2>
       </div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Marca</th>
-              <th>Campaña</th>
-              <th>Estado</th>
-              <th class="num">Presup. Config.</th>
-              <th class="num">Gasto al Día</th>
-              <th class="num">Var. Gasto</th>
-              <th class="num">Form.</th>
-              <th class="num">WhatsApp</th>
-              <th class="num">Total Filtrado</th>
-              <th class="num">Var. vs Mes Ant.</th>
-              <th class="num">CPL</th>
-            </tr>
-          </thead>
-          <tbody id="campaigns-tbody"></tbody>
+          <thead id="campaign-table-head"></thead>
+          <tbody id="campaign-table-body"></tbody>
         </table>
       </div>
     </section>
   </div>
 
-  <script>
-    let RAW = null;
-    let currentScope = "Juntos";
-    let leadsChart = null;
-    let spendChart = null;
-    let brandsChart = null;
-    let leadTypeChart = null;
+  <div class="hover-tooltip" id="hover-tooltip"></div>
 
-    const MONTH_NAMES = {
-      "01": "Enero", "02": "Febrero", "03": "Marzo", "04": "Abril",
-      "05": "Mayo", "06": "Junio", "07": "Julio", "08": "Agosto",
-      "09": "Septiembre", "10": "Octubre", "11": "Noviembre", "12": "Diciembre"
+  <script>
+    let RAW = {};
+    let currentScope = "Juntos";
+    const pieMetrics = { left: "leads", right: "leads" };
+    const pieSlices = { left: [], right: [] };
+    const chartStates = {};
+
+    const SECTOR_COLORS = {
+      "Intermediación": "#f0531c",
+      "Crédito": "#38bdf8",
+      "Venta": "#22c55e",
+      "Tapicería": "#f59e0b",
+      "Pintura": "#ec4899",
+      "WhatsApp": "#22c55e",
+      "Formulario": "#38bdf8",
+      "Otros": "#a78bfa",
     };
 
-    const fmtInt = (n) => (n === null || n === undefined || Number.isNaN(Number(n)))
-      ? "-" : Math.round(Number(n)).toLocaleString("es-EC");
+    const fmtMoney = (v) =>
+      "$" + Number(v || 0).toLocaleString("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    const fmtMoney = (n) => (n === null || n === undefined || Number.isNaN(Number(n)))
-      ? "-" : "$" + Number(n).toLocaleString("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtInt = (v) =>
+      Number(v || 0).toLocaleString("es-EC", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 
-    function resolveBrand(campObj) {
-      const nameL = String(campObj.campaign_name || "").toLowerCase();
-      if (/\bkarry\b/.test(nameL) || nameL.includes("[karry") || nameL.includes("karry]")) {
-        return "Karry";
+    const fmtRoas = (v) => {
+      const num = Number(v || 0);
+      return num > 0 ? num.toLocaleString("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—";
+    };
+
+    const fmtLugar = (brand) => {
+      if (brand === "Urgentito Talleres") return "Talleres";
+      if (brand === "Urgentito Ambato") return "Ambato";
+      if (brand === "Urgentito Ibarra") return "Ibarra";
+      if (brand === "Urgentito Matriz") return "Matriz";
+      if (brand === "Urgentito Soluciona") return "Soluciona";
+      if (brand === "Urgentito Manta") return "Manta";
+      if (brand === "Urgentito Tumbaco") return "Tumbaco";
+      return brand || "Todos los lugares";
+    };
+
+    function normUpper(raw) {
+      return (raw || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase();
+    }
+
+    function detectLine(campaignName, storedLine) {
+      const norm = normUpper(campaignName);
+      if (norm.includes("TAPICERIA")) return "Tapicería";
+      if (norm.includes("PINTURA")) return "Pintura";
+      if (norm.includes("INTERMEDIACION") || norm.includes("[INTER]")) return "Intermediación";
+      if (norm.includes("CREDITO")) return "Crédito";
+      if (norm.includes("VENTA") || norm.includes("VENTAS")) return "Venta";
+      if (storedLine && storedLine !== "Otros") return storedLine;
+      return "Otros";
+    }
+
+    function detectChannel(campaignName) {
+      const norm = normUpper(campaignName);
+      if (
+        norm.includes("WHATSAPP") ||
+        norm.includes("SMS") ||
+        norm.includes("WSP") ||
+        norm.includes("WA")
+      ) {
+        return "WhatsApp";
       }
-      if (/\brely\b/.test(nameL) || nameL.includes("[rely") || nameL.includes("rely]")) {
-        return "Rely";
+      if (norm.includes("FORMULARIO") || norm.includes("FORM") || norm.includes("LEADS")) {
+        return "Formulario";
       }
-      if (campObj.brand === "Jetour" || nameL.includes("jetour")) {
-        return "Jetour";
-      }
-      return campObj.brand || "Motoria";
+      return "Otros";
     }
 
-    function getEnrichedCampaigns() {
-      return (RAW.comparacion_campanas_diaria || []).map(c => ({
-        ...c,
-        resolvedBrand: resolveBrand(c)
-      }));
-    }
-
-    function labelMonth(ym) {
-      if (!ym) return "-";
-      const [y, m] = ym.split("-");
-      return `${MONTH_NAMES[m] || m} ${y}`;
-    }
-
-    function getPrevMonthYM(ym) {
-      const [y, m] = ym.split("-").map(Number);
-      const d = new Date(y, m - 2, 1);
-      const py = d.getFullYear();
-      const pm = String(d.getMonth() + 1).padStart(2, "0");
-      return `${py}-${pm}`;
-    }
-
-    function calcVar(cur, prev) {
-      const abs = Number((Number(cur || 0) - Number(prev || 0)).toFixed(2));
-      const pct = prev > 0 ? Number((((cur - prev) / prev) * 100).toFixed(1)) : null;
-      return { abs, pct };
-    }
-
-    function formatVarBadge(varObj, isMoney = false, polarity = "positive") {
-      if (!varObj || (varObj.abs === null && varObj.pct === null)) {
-        return { text: "Sin base previa", cls: "" };
-      }
-      const absVal = Number(varObj.abs || 0);
-      const sign = absVal > 0 ? "+" : "";
-      const absTxt = isMoney ? `${sign}${fmtMoney(absVal)}` : `${sign}${fmtInt(absVal)}`;
-      const pctTxt = (varObj.pct !== null && varObj.pct !== undefined)
-        ? ` (${varObj.pct > 0 ? "+" : ""}${varObj.pct}%)`
-        : "";
-
-      let cls = "";
-      if (polarity === "positive" && absVal !== 0) cls = absVal > 0 ? "pos" : "neg";
-      else if (polarity === "inverse" && absVal !== 0) cls = absVal < 0 ? "pos" : "neg";
-      return { text: `${absTxt}${pctTxt}`, cls };
-    }
-
-    function getOriginCount(row, origin) {
-      const form = Number(row.leads || 0);
-      const wa = Number(row.messaging_conversations || 0);
-      if (origin === "FORM") return form;
-      if (origin === "WHATSAPP") return wa;
-      return form + wa;
-    }
-
-    function originLabel(origin) {
-      if (origin === "FORM") return "Formulario";
-      if (origin === "WHATSAPP") return "WhatsApp";
-      return "Form + WhatsApp";
-    }
-
-    function matchesFilters(camp, brandFilter) {
-      const b = camp.resolvedBrand;
-      if (currentScope === "Motoria" && b !== "Motoria") return false;
-      if (currentScope === "Jetour" && !["Jetour", "Karry", "Rely"].includes(b)) return false;
-
-      if (brandFilter && brandFilter !== "ALL") {
-        if (b !== brandFilter) return false;
-      }
-      return true;
-    }
-
-    function getCutoffDay(selectedYM) {
-      const refDateStr = (RAW.metadata && RAW.metadata.fecha_referencia) || "2026-12-09";
-      const refLatestYM = refDateStr.slice(0, 7);
-      const refLatestDay = Number(refDateStr.slice(8, 10));
-      return (selectedYM === refLatestYM) ? refLatestDay : 31;
-    }
-
-    async function init() {
-      const res = await fetch("./tablero_leads_motoria_jetour.json");
-      RAW = await res.json();
-
-      const meta = RAW.metadata || {};
-      const refDate = meta.fecha_referencia || "2026-12-09";
-      const sinceDate = meta.since || "2026-08-01";
-      const untilDate = meta.until || refDate;
-
-      document.getElementById("meta-info").textContent =
-        `Corte al: ${refDate} · Histórico disponible: ${sinceDate} a ${untilDate}`;
-
-      populateMonthFilter();
+    function setLineFilter(nextLine) {
+      const sel = document.getElementById("line-filter");
+      if (!sel) return;
+      sel.value = sel.value === nextLine && nextLine !== "ALL" ? "ALL" : nextLine;
       populateCampaignFilter();
+      renderAll();
+    }
 
-      document.querySelectorAll(".scope-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".scope-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentScope = btn.dataset.scope;
-          if (currentScope === "Motoria") {
-            document.getElementById("brand-filter").value = "ALL";
-          }
-          populateCampaignFilter();
-          renderAll();
-        });
-      });
+    function setChannelFilter(nextChannel) {
+      const sel = document.getElementById("channel-filter");
+      if (!sel) return;
+      sel.value = sel.value === nextChannel && nextChannel !== "ALL" ? "ALL" : nextChannel;
+      populateCampaignFilter();
+      renderAll();
+    }
 
-      document.getElementById("brand-filter").addEventListener("change", () => {
-        const bf = document.getElementById("brand-filter").value;
-        if (["Jetour", "Karry", "Rely"].includes(bf) && currentScope === "Motoria") {
-          currentScope = "Jetour";
-          document.querySelectorAll(".scope-btn").forEach(b => {
-            b.classList.toggle("active", b.dataset.scope === "Jetour");
-          });
+    function prevMonthKey(ym) {
+      if (!ym || !ym.includes("-")) return "";
+      const [y, m] = ym.split("-").map(Number);
+      if (m === 1) return `${y - 1}-12`;
+      return `${y}-${String(m - 1).padStart(2, "0")}`;
+    }
+
+    function computeVar(curr, prev, decimals = 2) {
+      const diff = Number((curr - prev).toFixed(decimals));
+      const pct = prev > 0 ? Number((((curr - prev) / prev) * 100).toFixed(1)) : null;
+      return { abs: diff, pct };
+    }
+
+    function formatVarObj(varObj, invertGood = false, isCurrency = false) {
+      if (!varObj || varObj.abs === null || varObj.abs === undefined) return { text: "-", cls: "" };
+      const absVal = Number(varObj.abs);
+      const sign = absVal > 0 ? "+" : absVal < 0 ? "-" : "";
+      const absTxt = isCurrency ? fmtMoney(Math.abs(absVal)) : fmtInt(Math.abs(absVal));
+      const pctTxt = varObj.pct !== null && varObj.pct !== undefined ? ` (${sign}${Math.abs(varObj.pct).toFixed(1)}%)` : "";
+      let cls = "";
+      if (absVal > 0) cls = invertGood ? "neg" : "pos";
+      if (absVal < 0) cls = invertGood ? "pos" : "neg";
+      return { text: `${sign}${absTxt}${pctTxt}`, cls };
+    }
+
+    function getAllowedDays(ym) {
+      const week = document.getElementById("week-filter")?.value || "ALL";
+      const daySel = document.getElementById("day-filter")?.value || "ALL";
+      const hastaFecha = RAW.metadata?.until || "";
+      let maxDayInMonth = 31;
+      if (ym && hastaFecha.startsWith(ym)) {
+        maxDayInMonth = Math.max(1, parseInt(hastaFecha.slice(8, 10), 10));
+      }
+
+      const weekRanges = {
+        W1: [1, 7],
+        W2: [8, 14],
+        W3: [15, 21],
+        W4: [22, 28],
+        W5: [29, 31],
+      };
+
+      const allowed = new Set();
+      for (let d = 1; d <= maxDayInMonth; d++) {
+        let okWeek = true;
+        if (week !== "ALL" && weekRanges[week]) {
+          okWeek = d >= weekRanges[week][0] && d <= weekRanges[week][1];
         }
-        populateCampaignFilter();
-        renderAll();
+        const okDay = daySel === "ALL" || Number(daySel) === d;
+        if (okWeek && okDay) allowed.add(d);
+      }
+      return { allowed, maxDayInMonth };
+    }
+
+    function populateDayFilter() {
+      const sel = document.getElementById("day-filter");
+      if (!sel) return;
+      const ym = document.getElementById("month-filter")?.value || "";
+      const week = document.getElementById("week-filter")?.value || "ALL";
+      const prevVal = sel.value;
+
+      const hastaFecha = RAW.metadata?.until || "";
+      let maxDay = 31;
+      if (ym && hastaFecha.startsWith(ym)) {
+        maxDay = Math.max(1, parseInt(hastaFecha.slice(8, 10), 10));
+      }
+
+      const weekRanges = {
+        W1: [1, 7],
+        W2: [8, 14],
+        W3: [15, 21],
+        W4: [22, 28],
+        W5: [29, 31],
+      };
+
+      const validDays = [];
+      for (let d = 1; d <= maxDay; d++) {
+        if (week !== "ALL" && weekRanges[week]) {
+          if (d < weekRanges[week][0] || d > weekRanges[week][1]) continue;
+        }
+        validDays.push(d);
+      }
+
+      sel.innerHTML = '<option value="ALL">Todos los días</option>';
+      validDays.forEach((d) => {
+        const opt = document.createElement("option");
+        opt.value = String(d);
+        opt.textContent = `Día ${d}`;
+        sel.appendChild(opt);
       });
 
-      document.getElementById("origin-filter").addEventListener("change", renderAll);
-      document.getElementById("month-filter").addEventListener("change", renderAll);
-      document.getElementById("campaign-filter").addEventListener("change", renderAll);
-      document.getElementById("search-input").addEventListener("input", renderTable);
+      if (validDays.map(String).includes(prevVal)) {
+        sel.value = prevVal;
+      } else {
+        sel.value = "ALL";
+      }
+    }
 
+    function setScope(nextScope) {
+      currentScope = nextScope;
+      document.querySelectorAll(".scope-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.scope === nextScope);
+      });
+      const locSel = document.getElementById("location-select");
+      if (locSel && locSel.value !== nextScope) locSel.value = nextScope;
+      populateCampaignFilter();
       renderAll();
     }
 
     function populateMonthFilter() {
       const sel = document.getElementById("month-filter");
-      const months = [...new Set(
-        RAW.serie_diaria_leads
-          .map(r => r.fecha.slice(0, 7))
-          .filter(ym => ym >= "2026-09")
-      )].sort();
-
-      sel.innerHTML = months.map(ym => {
-        const prevYm = getPrevMonthYM(ym);
-        return `<option value="${ym}">${labelMonth(ym)} vs ${labelMonth(prevYm)}</option>`;
-      }).join("");
-
-      if (months.length > 0) sel.value = months[months.length - 1];
+      if (!sel) return;
+      const meses = (RAW.metadata?.meses_disponibles || []).slice().reverse();
+      sel.innerHTML = "";
+      if (!meses.length) {
+        sel.innerHTML = '<option value="">Sin meses</option>';
+        return;
+      }
+      meses.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        sel.appendChild(opt);
+      });
     }
 
     function populateCampaignFilter() {
       const sel = document.getElementById("campaign-filter");
-      const brandFilter = document.getElementById("brand-filter").value;
-      const prev = sel.value;
+      if (!sel) return;
+      const ym = document.getElementById("month-filter")?.value || "";
+      const lineSel = document.getElementById("line-filter")?.value || "ALL";
+      const chanSel = document.getElementById("channel-filter")?.value || "ALL";
+      const prevVal = sel.value;
 
-      const labelScope = brandFilter !== "ALL" ? brandFilter : currentScope;
-      sel.innerHTML = `<option value="ALL">Todas las campañas (${labelScope})</option>`;
+      const list = (RAW.campanas_por_mes?.[ym] || []).filter((c) => {
+        const okScope = currentScope === "Juntos" || c.brand === currentScope;
+        const okLine = lineSel === "ALL" || detectLine(c.campaign_name, c.linea) === lineSel;
+        const okChan = chanSel === "ALL" || detectChannel(c.campaign_name) === chanSel;
+        return okScope && okLine && okChan;
+      });
+      const names = Array.from(new Set(list.map((c) => c.campaign_name))).sort();
 
-      getEnrichedCampaigns()
-        .filter(c => matchesFilters(c, brandFilter))
-        .forEach(c => {
-          const opt = document.createElement("option");
-          opt.value = c.campaign_id;
-          opt.textContent = `[${c.resolvedBrand}] ${c.campaign_name}`;
-          sel.appendChild(opt);
-        });
-
-      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
-      else sel.value = "ALL";
+      sel.innerHTML = '<option value="ALL">Todas las campañas</option>';
+      names.forEach((n) => {
+        const opt = document.createElement("option");
+        opt.value = n;
+        opt.textContent = n;
+        sel.appendChild(opt);
+      });
+      if (names.includes(prevVal)) sel.value = prevVal;
     }
 
-    function getActiveDailyRows(origin, brandFilter) {
-      const campId = document.getElementById("campaign-filter").value;
-      const camps = getEnrichedCampaigns().filter(c => {
-        if (!matchesFilters(c, brandFilter)) return false;
-        if (campId !== "ALL" && c.campaign_id !== campId) return false;
-        return true;
-      });
+    function getFilteredSeries(ym) {
+      const lineSel = document.getElementById("line-filter")?.value || "ALL";
+      const chanSel = document.getElementById("channel-filter")?.value || "ALL";
+      const campVal = document.getElementById("campaign-filter")?.value || "ALL";
+      const searchVal = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const { allowed, maxDayInMonth } = getAllowedDays(ym);
+      const prevYm = prevMonthKey(ym);
 
-      const byDate = {};
-      camps.forEach(c => {
-        (c.historial_diario || []).forEach(h => {
-          if (!byDate[h.fecha]) {
-            byDate[h.fecha] = { fecha: h.fecha, form: 0, wa: 0, count: 0, spend: 0 };
+      const hasSubFilter = lineSel !== "ALL" || chanSel !== "ALL" || campVal !== "ALL" || searchVal !== "";
+      const mapCurr = new Map();
+      const mapPrev = new Map();
+
+      if (!hasSubFilter) {
+        (RAW.serie_diaria_leads || [])
+          .filter((r) => r.scope === currentScope && r.fecha && r.fecha.startsWith(ym))
+          .forEach((r) => {
+            const d = parseInt(r.fecha.slice(8, 10), 10);
+            if (d >= 1 && d <= 31) {
+              mapCurr.set(d, { leads: Number(r.leads || 0), spend: Number(r.spend || 0) });
+              mapPrev.set(d, { leads: Number(r.leads_mes_pasado || 0), spend: Number(r.spend_mes_pasado || 0) });
+            }
+          });
+      } else if (Array.isArray(RAW.detalle_diario)) {
+        RAW.detalle_diario.forEach((row) => {
+          if (!row || !row.fecha) return;
+          const okScope = currentScope === "Juntos" || row.brand === currentScope;
+          if (!okScope) return;
+          const line = detectLine(row.campaign_name, row.linea);
+          const chan = detectChannel(row.campaign_name);
+          const okLine = lineSel === "ALL" || line === lineSel;
+          const okChan = chanSel === "ALL" || chan === chanSel;
+          const okCamp = campVal === "ALL" || row.campaign_name === campVal;
+          const okSearch = !searchVal || (row.campaign_name || "").toLowerCase().includes(searchVal);
+          if (!okLine || !okChan || !okCamp || !okSearch) return;
+
+          const d = parseInt(row.fecha.slice(8, 10), 10);
+          if (row.ym === ym) {
+            const cur = mapCurr.get(d) || { leads: 0, spend: 0 };
+            cur.leads += Number(row.leads || 0);
+            cur.spend = Number((cur.spend + Number(row.spend || 0)).toFixed(2));
+            mapCurr.set(d, cur);
+          } else if (row.ym === prevYm) {
+            const pv = mapPrev.get(d) || { leads: 0, spend: 0 };
+            pv.leads += Number(row.leads || 0);
+            pv.spend = Number((pv.spend + Number(row.spend || 0)).toFixed(2));
+            mapPrev.set(d, pv);
           }
-          const form = Number(h.leads || 0);
-          const wa = Number(h.messaging_conversations || 0);
-          byDate[h.fecha].form += form;
-          byDate[h.fecha].wa += wa;
-          byDate[h.fecha].count += getOriginCount(h, origin);
-          byDate[h.fecha].spend += Number(h.spend || 0);
         });
-      });
-
-      return Object.values(byDate).sort((a, b) => a.fecha.localeCompare(b.fecha));
-    }
-
-    function getMonthlyAlignedData(selectedYM, origin, brandFilter) {
-      const prevYM = getPrevMonthYM(selectedYM);
-      const rows = getActiveDailyRows(origin, brandFilter);
-
-      const curMap = {};
-      const prevMap = {};
-
-      rows.forEach(r => {
-        const ym = r.fecha.slice(0, 7);
-        const day = Number(r.fecha.slice(8, 10));
-        const item = {
-          count: Number(r.count || 0),
-          form: Number(r.form || 0),
-          wa: Number(r.wa || 0),
-          spend: Number(r.spend || 0)
-        };
-        if (ym === selectedYM) curMap[day] = item;
-        else if (ym === prevYM) prevMap[day] = item;
-      });
-
-      const cutoffDay = getCutoffDay(selectedYM);
-      const days = Array.from({ length: 31 }, (_, i) => i + 1);
-      const curCountArr = days.map(d => (d <= cutoffDay && curMap[d] !== undefined) ? curMap[d].count : null);
-      const prevCountArr = days.map(d => (prevMap[d] !== undefined) ? prevMap[d].count : null);
-
-      const curSpendArr = days.map(d => (d <= cutoffDay && curMap[d] !== undefined) ? curMap[d].spend : null);
-      const prevSpendArr = days.map(d => (prevMap[d] !== undefined) ? prevMap[d].spend : null);
-
-      let mtdCur = 0, mtdPrev = 0;
-      let mtdFormCur = 0, mtdWaCur = 0;
-      let mtdSpendCur = 0, mtdSpendPrev = 0;
-
-      for (let d = 1; d <= cutoffDay; d++) {
-        if (curMap[d]) {
-          mtdCur += curMap[d].count;
-          mtdFormCur += curMap[d].form;
-          mtdWaCur += curMap[d].wa;
-          mtdSpendCur += curMap[d].spend;
-        }
-        if (prevMap[d]) {
-          mtdPrev += prevMap[d].count;
-          mtdSpendPrev += prevMap[d].spend;
-        }
       }
 
-      const activeScopeLabel = brandFilter !== "ALL" ? brandFilter : currentScope;
-
-      return {
-        selectedYM,
-        prevYM,
-        origin,
-        activeScopeLabel,
-        cutoffDay,
-        days,
-        curCountArr,
-        prevCountArr,
-        curSpendArr,
-        prevSpendArr,
-        mtdCur,
-        mtdPrev,
-        mtdFormCur,
-        mtdWaCur,
-        mtdSpendCur: Number(mtdSpendCur.toFixed(2)),
-        mtdSpendPrev: Number(mtdSpendPrev.toFixed(2))
-      };
+      const items = [];
+      for (let d = 1; d <= 31; d++) {
+        const cVals = mapCurr.get(d) || { leads: 0, spend: 0 };
+        const pVals = mapPrev.get(d) || { leads: 0, spend: 0 };
+        const inRange = d <= maxDayInMonth && allowed.has(d);
+        items.push({
+          day: d,
+          inRange,
+          leadsCurr: inRange ? Number(cVals.leads || 0) : null,
+          leadsPrev: allowed.has(d) ? Number(pVals.leads || 0) : null,
+          spendCurr: inRange ? Number(cVals.spend || 0) : null,
+          spendPrev: allowed.has(d) ? Number(pVals.spend || 0) : null,
+        });
+      }
+      return { items, allowed, maxDayInMonth };
     }
 
-    function renderKPIs(aligned) {
-      const kpiGrid = document.getElementById("kpi-grid");
-      const oLbl = originLabel(aligned.origin);
+    function renderKpis(ym) {
+      const box = document.getElementById("kpi-grid");
+      if (!box || !ym) return;
+      const prevYm = prevMonthKey(ym);
+      const { items, allowed } = getFilteredSeries(ym);
 
-      const vGasto = formatVarBadge(calcVar(aligned.mtdSpendCur, aligned.mtdSpendPrev), true, "neutral");
-      const vLeads = formatVarBadge(calcVar(aligned.mtdCur, aligned.mtdPrev), false, "positive");
+      const week = document.getElementById("week-filter")?.value || "ALL";
+      const daySel = document.getElementById("day-filter")?.value || "ALL";
+      const lineSel = document.getElementById("line-filter")?.value || "ALL";
+      const chanSel = document.getElementById("channel-filter")?.value || "ALL";
+      const campVal = document.getElementById("campaign-filter")?.value || "ALL";
+      const searchVal = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const hasCustomFilter = week !== "ALL" || daySel !== "ALL" || lineSel !== "ALL" || chanSel !== "ALL" || campVal !== "ALL" || searchVal !== "";
 
-      const cplCur = aligned.mtdCur > 0 ? Number((aligned.mtdSpendCur / aligned.mtdCur).toFixed(2)) : null;
-      const cplPrev = aligned.mtdPrev > 0 ? Number((aligned.mtdSpendPrev / aligned.mtdPrev).toFixed(2)) : null;
-      const vCpl = (cplCur !== null && cplPrev !== null)
-        ? formatVarBadge(calcVar(cplCur, cplPrev), true, "inverse")
-        : { text: "Sin base previa", cls: "" };
+      let lAct = 0, lAnt = 0, gAct = 0, gAnt = 0, diasCount = 0;
 
-      const lastDayCur = aligned.curCountArr[aligned.cutoffDay - 1] ?? 0;
-      const lastDayPrev = aligned.prevCountArr[aligned.cutoffDay - 1] ?? 0;
-      const vUltDia = formatVarBadge(calcVar(lastDayCur, lastDayPrev), false, "positive");
+      if (!hasCustomFilter && RAW.comparativo_por_mes?.[ym]?.[currentScope]) {
+        const comp = RAW.comparativo_por_mes[ym][currentScope];
+        lAct = Number(comp.leads_actual || 0);
+        lAnt = Number(comp.leads_mes_pasado || 0);
+        gAct = Number(comp.gasto_actual || 0);
+        gAnt = Number(comp.gasto_mes_pasado || 0);
+        diasCount = Number(comp.dias_comparados || 0);
+      } else {
+        items.forEach((it) => {
+          if (it.inRange) {
+            lAct += Number(it.leadsCurr || 0);
+            gAct += Number(it.spendCurr || 0);
+            diasCount += 1;
+          }
+          if (allowed.has(it.day)) {
+            lAnt += Number(it.leadsPrev || 0);
+            gAnt += Number(it.spendPrev || 0);
+          }
+        });
+      }
 
-      const mixSub = aligned.origin === "ALL"
-        ? `Form: <strong>${fmtInt(aligned.mtdFormCur)}</strong> · WhatsApp: <strong>${fmtInt(aligned.mtdWaCur)}</strong>`
-        : `${labelMonth(aligned.prevYM)} (1–${aligned.cutoffDay}): ${fmtInt(aligned.mtdPrev)}`;
+      const cplAct = lAct > 0 ? gAct / lAct : 0;
+      const cplAnt = lAnt > 0 ? gAnt / lAnt : 0;
 
-      const cards = [
-        {
-          label: `${oLbl} al Día (${aligned.activeScopeLabel})`,
-          value: fmtInt(aligned.mtdCur),
-          pill: vLeads,
-          sub: mixSub
-        },
-        {
-          label: `Gasto al Día (${aligned.activeScopeLabel})`,
-          value: fmtMoney(aligned.mtdSpendCur),
-          pill: vGasto,
-          sub: `${labelMonth(aligned.prevYM)} (1–${aligned.cutoffDay}): ${fmtMoney(aligned.mtdSpendPrev)}`
-        },
-        {
-          label: `Costo por ${oLbl} al Día`,
-          value: fmtMoney(cplCur),
-          pill: vCpl,
-          sub: `Anterior ${labelMonth(aligned.prevYM)}: ${fmtMoney(cplPrev)}`
-        },
-        {
-          label: `Día ${aligned.cutoffDay} — ${oLbl}`,
-          value: fmtInt(lastDayCur),
-          pill: vUltDia,
-          sub: `Día ${aligned.cutoffDay} de ${labelMonth(aligned.prevYM)}: ${fmtInt(lastDayPrev)}`
-        }
-      ];
+      const vg = formatVarObj(computeVar(gAct, gAnt, 2), true, true);
+      const vl = formatVarObj(computeVar(lAct, lAnt, 0), false, false);
+      const vc = formatVarObj(computeVar(cplAct, cplAnt, 2), true, true);
 
-      kpiGrid.innerHTML = cards.map(c => `
-        <div class="kpi">
-          <div class="kpi-top">
-            <span class="label">${c.label}</span>
-            <span class="pill ${c.pill.cls}">${c.pill.text}</span>
+      const labelSuffix = daySel !== "ALL" ? `DÍA ${daySel}` : `${diasCount} DÍAS`;
+
+      let extraKpis = "";
+      if (currentScope === "Urgentito Talleres") {
+        const campList = buildFilteredCampaignList(ym);
+        const citasAct = campList.reduce((acc, r) => acc + Number(r.citas_actual || 0), 0);
+        const citasAnt = campList.reduce((acc, r) => acc + Number(r.citas_mes_pasado || 0), 0);
+
+        const conRoas = campList.filter((r) => Number(r.roas_actual || 0) > 0 && Number(r.gasto_actual || 0) > 0);
+        const gastoConRoas = conRoas.reduce((acc, r) => acc + Number(r.gasto_actual || 0), 0);
+        const retornoEstimado = conRoas.reduce(
+          (acc, r) => acc + Number(r.roas_actual || 0) * Number(r.gasto_actual || 0),
+          0
+        );
+        const roasProm = gastoConRoas > 0 ? retornoEstimado / gastoConRoas : 0;
+        const vcitas = formatVarObj(computeVar(citasAct, citasAnt, 0), false, false);
+
+        extraKpis = `
+          <div class="kpi-card">
+            <div class="kpi-label">CITAS PROGRAMADAS (${labelSuffix})</div>
+            <div class="kpi-val">${fmtInt(citasAct)}</div>
+            <div class="kpi-sub">Mes ant. (${prevYm}): ${fmtInt(citasAnt)} · <span class="${vcitas.cls}">${vcitas.text}</span></div>
           </div>
-          <div class="value">${c.value}</div>
-          <div class="sub">${c.sub}</div>
-        </div>
-      `).join("");
-    }
-
-    function renderCharts(aligned, selectedYM, origin, brandFilter) {
-      const curLabel = `${labelMonth(aligned.selectedYM)} (Actual)`;
-      const prevLabel = `${labelMonth(aligned.prevYM)} (Mes pasado)`;
-      const oLbl = originLabel(aligned.origin);
-      const prevYM = getPrevMonthYM(selectedYM);
-      const cutoffDay = getCutoffDay(selectedYM);
-      const campId = document.getElementById("campaign-filter").value;
-
-      document.getElementById("leads-chart-title").textContent =
-        `Comparativa Diaria (${oLbl}) — Día del Mes (1 al 31)`;
-      document.getElementById("leads-chart-hint").textContent = `${curLabel} vs ${prevLabel}`;
-      document.getElementById("spend-chart-hint").textContent = `${curLabel} vs ${prevLabel}`;
-      document.getElementById("brands-chart-hint").textContent = `Días 1–${cutoffDay} · ${curLabel} vs ${prevLabel}`;
-      document.getElementById("lead-type-chart-hint").textContent = `Días 1–${cutoffDay} · ${curLabel} vs ${prevLabel}`;
-
-      if (leadsChart) leadsChart.destroy();
-      leadsChart = new Chart(document.getElementById("leadsDayOfMonthChart"), {
-        type: "line",
-        data: {
-          labels: aligned.days,
-          datasets: [
-            {
-              label: curLabel,
-              data: aligned.curCountArr,
-              borderColor: "#16a34a",
-              backgroundColor: "#16a34a",
-              borderWidth: 2.5,
-              pointRadius: 3.5,
-              tension: 0.15,
-              spanGaps: false
-            },
-            {
-              label: prevLabel,
-              data: aligned.prevCountArr,
-              borderColor: "#86efac",
-              backgroundColor: "#86efac",
-              borderWidth: 2,
-              borderDash: [6, 5],
-              pointRadius: 3,
-              tension: 0.15,
-              spanGaps: false
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: { legend: { labels: { color: "#e2e8f0" } } },
-          scales: {
-            x: {
-              title: { display: true, text: "Día del Mes", color: "#94a3b8" },
-              ticks: { color: "#94a3b8" },
-              grid: { color: "rgba(148,163,184,0.10)" }
-            },
-            y: {
-              beginAtZero: true,
-              title: { display: true, text: oLbl, color: "#94a3b8" },
-              ticks: { color: "#94a3b8" },
-              grid: { color: "rgba(148,163,184,0.10)" }
-            }
-          }
-        }
-      });
-
-      if (spendChart) spendChart.destroy();
-      spendChart = new Chart(document.getElementById("spendDayOfMonthChart"), {
-        type: "line",
-        data: {
-          labels: aligned.days,
-          datasets: [
-            {
-              label: curLabel,
-              data: aligned.curSpendArr,
-              borderColor: "#38bdf8",
-              backgroundColor: "#38bdf8",
-              borderWidth: 2.5,
-              pointRadius: 3.5,
-              tension: 0.15,
-              spanGaps: false
-            },
-            {
-              label: prevLabel,
-              data: aligned.prevSpendArr,
-              borderColor: "#7dd3fc",
-              backgroundColor: "#7dd3fc",
-              borderWidth: 2,
-              borderDash: [6, 5],
-              pointRadius: 3,
-              tension: 0.15,
-              spanGaps: false
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: { legend: { labels: { color: "#e2e8f0" } } },
-          scales: {
-            x: {
-              title: { display: true, text: "Día del Mes", color: "#94a3b8" },
-              ticks: { color: "#94a3b8" },
-              grid: { color: "rgba(148,163,184,0.10)" }
-            },
-            y: {
-              beginAtZero: true,
-              title: { display: true, text: "Gasto Diario (USD)", color: "#94a3b8" },
-              ticks: { color: "#94a3b8" },
-              grid: { color: "rgba(148,163,184,0.10)" }
-            }
-          }
-        }
-      });
-
-      const allBrands = ["Motoria", "Jetour", "Karry", "Rely"];
-      const visibleBrands = brandFilter !== "ALL"
-        ? [brandFilter]
-        : (currentScope === "Motoria" ? ["Motoria"] : allBrands);
-
-      const brandCurMap = {};
-      const brandPrevMap = {};
-      allBrands.forEach(b => { brandCurMap[b] = 0; brandPrevMap[b] = 0; });
-
-      let formCur = 0, formPrev = 0, waCur = 0, waPrev = 0;
-
-      getEnrichedCampaigns().forEach(c => {
-        if (campId !== "ALL" && c.campaign_id !== campId) return;
-        const b = c.resolvedBrand;
-
-        (c.historial_diario || []).forEach(h => {
-          const ym = h.fecha.slice(0, 7);
-          const d = Number(h.fecha.slice(8, 10));
-          if (d <= cutoffDay) {
-            const val = getOriginCount(h, origin);
-            if (ym === selectedYM) {
-              brandCurMap[b] = (brandCurMap[b] || 0) + val;
-            } else if (ym === prevYM) {
-              brandPrevMap[b] = (brandPrevMap[b] || 0) + val;
-            }
-
-            if (matchesFilters(c, brandFilter)) {
-              const f = Number(h.leads || 0);
-              const w = Number(h.messaging_conversations || 0);
-              if (ym === selectedYM) {
-                formCur += f;
-                waCur += w;
-              } else if (ym === prevYM) {
-                formPrev += f;
-                waPrev += w;
-              }
-            }
-          }
-        });
-      });
-
-      if (brandsChart) brandsChart.destroy();
-      brandsChart = new Chart(document.getElementById("leadsByBrandChart"), {
-        type: "bar",
-        data: {
-          labels: visibleBrands,
-          datasets: [
-            {
-              label: curLabel,
-              data: visibleBrands.map(b => brandCurMap[b] || 0),
-              backgroundColor: "#38bdf8",
-              borderRadius: 6
-            },
-            {
-              label: prevLabel,
-              data: visibleBrands.map(b => brandPrevMap[b] || 0),
-              backgroundColor: "rgba(148, 163, 184, 0.45)",
-              borderRadius: 6
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: "#e2e8f0" } } },
-          scales: {
-            x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.08)" } },
-            y: {
-              beginAtZero: true,
-              ticks: { color: "#94a3b8" },
-              grid: { color: "rgba(148,163,184,0.10)" }
-            }
-          }
-        }
-      });
-
-      if (leadTypeChart) leadTypeChart.destroy();
-      leadTypeChart = new Chart(document.getElementById("leadTypeChart"), {
-        type: "bar",
-        data: {
-          labels: ["Formulario", "WhatsApp"],
-          datasets: [
-            {
-              label: curLabel,
-              data: [formCur, waCur],
-              backgroundColor: ["#22c55e", "#f97316"],
-              borderRadius: 6
-            },
-            {
-              label: prevLabel,
-              data: [formPrev, waPrev],
-              backgroundColor: ["rgba(34, 197, 94, 0.35)", "rgba(249, 115, 22, 0.35)"],
-              borderRadius: 6
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: "#e2e8f0" } } },
-          scales: {
-            x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.08)" } },
-            y: {
-              beginAtZero: true,
-              ticks: { color: "#94a3b8" },
-              grid: { color: "rgba(148,163,184,0.10)" }
-            }
-          }
-        }
-      });
-    }
-
-    function brandBadgeClass(brand) {
-      if (brand === "Motoria") return "b-motoria";
-      if (brand === "Karry") return "b-karry";
-      if (brand === "Rely") return "b-rely";
-      return "b-jetour";
-    }
-
-    function renderTable() {
-      const selectedYM = document.getElementById("month-filter").value;
-      const prevYM = getPrevMonthYM(selectedYM);
-      const origin = document.getElementById("origin-filter").value;
-      const campId = document.getElementById("campaign-filter").value;
-      const brandFilter = document.getElementById("brand-filter").value;
-      const q = document.getElementById("search-input").value.toLowerCase().trim();
-      const tbody = document.getElementById("campaigns-tbody");
-
-      const cutoffDay = getCutoffDay(selectedYM);
-      const brandTxt = brandFilter === "ALL" ? "Todas" : brandFilter;
-
-      document.getElementById("table-subtitle").textContent =
-        `${originLabel(origin)} · Marca: ${brandTxt} · Días 1–${cutoffDay} de ${labelMonth(selectedYM)} vs ${labelMonth(prevYM)}`;
-
-      const rows = getEnrichedCampaigns().filter(c => {
-        if (!matchesFilters(c, brandFilter)) return false;
-        if (campId !== "ALL" && c.campaign_id !== campId) return false;
-        if (q && !c.campaign_name.toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      tbody.innerHTML = rows.map(c => {
-        const badgeCls = brandBadgeClass(c.resolvedBrand);
-        let curForm = 0, curWa = 0, curFiltered = 0, prevFiltered = 0;
-        let curSpend = 0, prevSpend = 0;
-
-        (c.historial_diario || []).forEach(h => {
-          const ym = h.fecha.slice(0, 7);
-          const d = Number(h.fecha.slice(8, 10));
-          if (d <= cutoffDay) {
-            const form = Number(h.leads || 0);
-            const wa = Number(h.messaging_conversations || 0);
-            const val = getOriginCount(h, origin);
-            if (ym === selectedYM) {
-              curForm += form;
-              curWa += wa;
-              curFiltered += val;
-              curSpend += Number(h.spend || 0);
-            }
-            if (ym === prevYM) {
-              prevFiltered += val;
-              prevSpend += Number(h.spend || 0);
-            }
-          }
-        });
-
-        const vGasto = formatVarBadge(calcVar(curSpend, prevSpend), true, "neutral");
-        const vCount = formatVarBadge(calcVar(curFiltered, prevFiltered), false, "positive");
-        const cpl = curFiltered > 0 ? curSpend / curFiltered : null;
-        const presupTxt = c.daily_budget
-          ? `${fmtMoney(c.daily_budget)}/d`
-          : (c.lifetime_budget ? `${fmtMoney(c.lifetime_budget)} tot` : "-");
-
-        return `
-          <tr>
-            <td><span class="badge ${badgeCls}">${c.resolvedBrand}</span></td>
-            <td class="camp-name" title="${c.campaign_name}">${c.campaign_name}</td>
-            <td>${c.effective_status || "-"}</td>
-            <td class="num">${presupTxt}</td>
-            <td class="num">${fmtMoney(curSpend)}</td>
-            <td class="num ${vGasto.cls}">${vGasto.text}</td>
-            <td class="num">${fmtInt(curForm)}</td>
-            <td class="num">${fmtInt(curWa)}</td>
-            <td class="num"><strong>${fmtInt(curFiltered)}</strong></td>
-            <td class="num ${vCount.cls}">${vCount.text}</td>
-            <td class="num">${fmtMoney(cpl)}</td>
-          </tr>
+          <div class="kpi-card">
+            <div class="kpi-label">ROAS DE COMPRAS (${labelSuffix})</div>
+            <div class="kpi-val">${fmtRoas(roasProm)}</div>
+            <div class="kpi-sub">Ponderado por gasto con compra</div>
+          </div>
         `;
-      }).join("");
+      }
+
+      box.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">LEADS ACUMULADOS (${labelSuffix})</div>
+          <div class="kpi-val">${fmtInt(lAct)}</div>
+          <div class="kpi-sub">Mes ant. (${prevYm}): ${fmtInt(lAnt)} · <span class="${vl.cls}">${vl.text}</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">GASTO ACUMULADO (${labelSuffix})</div>
+          <div class="kpi-val">${fmtMoney(gAct)}</div>
+          <div class="kpi-sub">Mes ant. (${prevYm}): ${fmtMoney(gAnt)} · <span class="${vg.cls}">${vg.text}</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">CPL PROMEDIO (${labelSuffix})</div>
+          <div class="kpi-val">${fmtMoney(cplAct)}</div>
+          <div class="kpi-sub">Mes ant. (${prevYm}): ${fmtMoney(cplAnt)} · <span class="${vc.cls}">${vc.text}</span></div>
+        </div>
+        ${extraKpis}
+      `;
+    }
+
+    function collectPieRecords(ym) {
+      const campVal = document.getElementById("campaign-filter")?.value || "ALL";
+      const searchVal = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const week = document.getElementById("week-filter")?.value || "ALL";
+      const daySel = document.getElementById("day-filter")?.value || "ALL";
+      const hasCustomDayFilter = week !== "ALL" || daySel !== "ALL";
+      const { allowed } = getAllowedDays(ym);
+      const records = [];
+
+      if (!hasCustomDayFilter || !Array.isArray(RAW.detalle_diario)) {
+        (RAW.campanas_por_mes?.[ym] || []).forEach((c) => {
+          const okScope = currentScope === "Juntos" || c.brand === currentScope;
+          const okCamp = campVal === "ALL" || c.campaign_name === campVal;
+          const okSearch = !searchVal || (c.campaign_name || "").toLowerCase().includes(searchVal);
+          if (!okScope || !okCamp || !okSearch) return;
+          records.push({
+            campaign_name: c.campaign_name,
+            linea: detectLine(c.campaign_name, c.linea),
+            canal: detectChannel(c.campaign_name),
+            leads: Number(c.leads_actual || 0),
+            spend: Number(c.gasto_actual || 0),
+          });
+        });
+      } else {
+        RAW.detalle_diario.forEach((row) => {
+          if (!row || row.ym !== ym || !allowed.has(Number(row.day))) return;
+          const okScope = currentScope === "Juntos" || row.brand === currentScope;
+          const okCamp = campVal === "ALL" || row.campaign_name === campVal;
+          const okSearch = !searchVal || (row.campaign_name || "").toLowerCase().includes(searchVal);
+          if (!okScope || !okCamp || !okSearch) return;
+          records.push({
+            campaign_name: row.campaign_name,
+            linea: detectLine(row.campaign_name, row.linea),
+            canal: detectChannel(row.campaign_name),
+            leads: Number(row.leads || 0),
+            spend: Number(row.spend || 0),
+          });
+        });
+      }
+      return records;
+    }
+
+    function drawDonut(side, ym, categories, activeFilterVal, onSelectCategory) {
+      const canvas = document.getElementById(`pie-${side}-canvas`);
+      const legendEl = document.getElementById(`pie-${side}-legend`);
+      if (!canvas || !legendEl) return;
+
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const metric = pieMetrics[side];
+      const records = collectPieRecords(ym);
+      const totals = {};
+      categories.forEach((cat) => {
+        totals[cat] = { leads: 0, spend: 0 };
+      });
+
+      records.forEach((rec) => {
+        const key = side === "left" ? rec.linea : rec.canal;
+        const bucket = categories.includes(key) ? key : "Otros";
+        if (!totals[bucket]) totals[bucket] = { leads: 0, spend: 0 };
+        totals[bucket].leads += rec.leads;
+        totals[bucket].spend = Number((totals[bucket].spend + rec.spend).toFixed(2));
+      });
+
+      const entries = categories.map((cat) => ({
+        label: cat,
+        value: metric === "spend" ? totals[cat].spend : totals[cat].leads,
+        leads: totals[cat].leads,
+        spend: totals[cat].spend,
+        color: SECTOR_COLORS[cat] || "#f0531c",
+      }));
+
+      const sumVal = entries.reduce((acc, item) => acc + item.value, 0);
+      const cx = w / 2;
+      const cy = h / 2;
+      const outerR = Math.min(w, h) * 0.43;
+      const innerR = outerR * 0.52;
+
+      pieSlices[side] = [];
+
+      if (sumVal <= 0) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+        ctx.fillStyle = "#222228";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+        ctx.fillStyle = "#141416";
+        ctx.fill();
+        ctx.fillStyle = "#b0b0b8";
+        ctx.font = "12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Sin datos", cx, cy + 4);
+      } else {
+        let startAngle = -Math.PI / 2;
+        entries.forEach((item) => {
+          const sliceAngle = (item.value / sumVal) * Math.PI * 2;
+          const endAngle = startAngle + sliceAngle;
+          const isDimmed = activeFilterVal !== "ALL" && activeFilterVal !== item.label;
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, outerR, startAngle, endAngle);
+          ctx.closePath();
+          ctx.fillStyle = item.color;
+          ctx.globalAlpha = isDimmed ? 0.32 : 1;
+          ctx.fill();
+
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#141416";
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          pieSlices[side].push({
+            label: item.label,
+            startAngle,
+            endAngle,
+            value: item.value,
+            leads: item.leads,
+            spend: item.spend,
+            pct: ((item.value / sumVal) * 100).toFixed(1),
+          });
+          startAngle = endAngle;
+        });
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+        ctx.fillStyle = "#141416";
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 13px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(metric === "spend" ? fmtMoney(sumVal) : fmtInt(sumVal), cx, cy - 2);
+        ctx.fillStyle = "#b0b0b8";
+        ctx.font = "11px system-ui, sans-serif";
+        ctx.fillText(metric === "spend" ? "Gasto total" : "Leads total", cx, cy + 14);
+      }
+
+      legendEl.innerHTML = entries
+        .map((item) => {
+          const pct = sumVal > 0 ? ((item.value / sumVal) * 100).toFixed(1) : "0.0";
+          const valStr = metric === "spend" ? fmtMoney(item.spend) : `${fmtInt(item.leads)} leads`;
+          const isSelected = activeFilterVal === item.label;
+          return `
+            <div class="pie-legend-item ${isSelected ? "selected" : ""}" data-cat="${item.label}">
+              <span class="pie-dot-name">
+                <span class="pie-dot" style="background:${item.color}"></span>
+                ${item.label}
+              </span>
+              <span class="pie-stats">
+                <strong>${valStr}</strong>
+                <span class="pie-pct">(${pct}%)</span>
+              </span>
+            </div>
+          `;
+        })
+        .join("");
+
+      legendEl.querySelectorAll(".pie-legend-item").forEach((el) => {
+        el.addEventListener("click", () => onSelectCategory(el.dataset.cat));
+      });
+    }
+
+    function renderPies(ym) {
+      const isTalleres = currentScope === "Urgentito Talleres";
+      const leftTitle = document.getElementById("pie-left-title");
+      const activeLine = document.getElementById("line-filter")?.value || "ALL";
+      const activeChannel = document.getElementById("channel-filter")?.value || "ALL";
+
+      if (isTalleres) {
+        if (leftTitle) leftTitle.textContent = "Distribución por Servicio (Tapicería y Pintura)";
+        drawDonut("left", ym, ["Tapicería", "Pintura", "Otros"], activeLine, setLineFilter);
+      } else {
+        if (leftTitle) leftTitle.textContent = "Distribución por Tipo (Intermediación, Crédito y Venta)";
+        drawDonut("left", ym, ["Intermediación", "Crédito", "Venta", "Otros"], activeLine, setLineFilter);
+      }
+
+      drawDonut("right", ym, ["WhatsApp", "Formulario", "Otros"], activeChannel, setChannelFilter);
+    }
+
+    function bindPieEvents() {
+      ["left", "right"].forEach((side) => {
+        const canvas = document.getElementById(`pie-${side}-canvas`);
+        if (!canvas) return;
+
+        const hitTest = (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const scaleX = canvas.width / rect.width;
+          const scaleY = canvas.height / rect.height;
+          const x = (e.clientX - rect.left) * scaleX - canvas.width / 2;
+          const y = (e.clientY - rect.top) * scaleY - canvas.height / 2;
+          const dist = Math.hypot(x, y);
+          const outerR = Math.min(canvas.width, canvas.height) * 0.43;
+          const innerR = outerR * 0.52;
+          if (dist < innerR || dist > outerR) return null;
+
+          let angle = Math.atan2(y, x);
+          if (angle < -Math.PI / 2) angle += Math.PI * 2;
+          return (pieSlices[side] || []).find((s) => angle >= s.startAngle && angle <= s.endAngle) || null;
+        };
+
+        canvas.addEventListener("mousemove", (e) => {
+          const slice = hitTest(e);
+          const tt = document.getElementById("hover-tooltip");
+          if (!slice || !tt) {
+            hideTooltip();
+            return;
+          }
+          tt.innerHTML = `
+            <div class="tt-day">${slice.label}</div>
+            <div class="tt-row"><span>Leads:</span><span class="tt-val">${fmtInt(slice.leads)}</span></div>
+            <div class="tt-row"><span>Gasto:</span><span class="tt-val">${fmtMoney(slice.spend)}</span></div>
+            <div class="tt-diff">Participación: <strong>${slice.pct}%</strong> · Clic para filtrar</div>
+          `;
+          tt.style.display = "block";
+          const maxX = window.innerWidth - tt.offsetWidth - 12;
+          const maxY = window.innerHeight - tt.offsetHeight - 12;
+          tt.style.left = `${Math.min(maxX, Math.max(12, e.clientX + 14))}px`;
+          tt.style.top = `${Math.min(maxY, Math.max(12, e.clientY + 14))}px`;
+        });
+
+        canvas.addEventListener("mouseleave", hideTooltip);
+
+        canvas.addEventListener("click", (e) => {
+          const slice = hitTest(e);
+          if (!slice) return;
+          if (side === "left") setLineFilter(slice.label);
+          else setChannelFilter(slice.label);
+        });
+      });
+    }
+
+    function drawInteractiveChart(canvasId, items, isCurrency, ym, hoverDay = null) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { top: 18, right: 18, bottom: 32, left: 56 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+
+      const valsCurr = items.filter((i) => i.leadsCurr !== null && i.spendCurr !== null).map((i) => (isCurrency ? i.spendCurr : i.leadsCurr));
+      const valsPrev = items.filter((i) => i.leadsPrev !== null && i.spendPrev !== null).map((i) => (isCurrency ? i.spendPrev : i.leadsPrev));
+      const maxVal = Math.max(1, ...valsCurr, ...valsPrev);
+
+      ctx.strokeStyle = "#26262b";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (plotH * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+
+        const yVal = maxVal * (1 - i / 4);
+        ctx.fillStyle = "#b0b0b8";
+        ctx.font = "11px system-ui, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(isCurrency ? `$${Math.round(yVal)}` : `${Math.round(yVal)}`, pad.left - 8, y + 4);
+      }
+
+      ctx.fillStyle = "#b0b0b8";
+      ctx.font = "11px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      for (let d = 1; d <= 31; d += 2) {
+        const x = pad.left + ((d - 1) / 30) * plotW;
+        ctx.fillText(String(d), x, h - 10);
+      }
+
+      const dayToX = (d) => pad.left + ((d - 1) / 30) * plotW;
+      const valToY = (v) => pad.top + plotH - (Number(v || 0) / maxVal) * plotH;
+
+      const pointsCurr = [];
+      const pointsPrev = [];
+
+      items.forEach((it) => {
+        const x = dayToX(it.day);
+        if (it.leadsPrev !== null && it.spendPrev !== null) {
+          const pv = isCurrency ? it.spendPrev : it.leadsPrev;
+          pointsPrev.push({ day: it.day, x, y: valToY(pv), val: pv });
+        }
+        if (it.inRange && it.leadsCurr !== null && it.spendCurr !== null) {
+          const cv = isCurrency ? it.spendCurr : it.leadsCurr;
+          pointsCurr.push({ day: it.day, x, y: valToY(cv), val: cv });
+        }
+      });
+
+      if (hoverDay !== null) {
+        const hx = dayToX(hoverDay);
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(hx, pad.top);
+        ctx.lineTo(hx, pad.top + plotH);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (pointsPrev.length > 0) {
+        ctx.save();
+        ctx.strokeStyle = "#fca585";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        pointsPrev.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        pointsPrev.forEach((pt) => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.day === hoverDay ? 5 : 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = "#141416";
+          ctx.fill();
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = "#fca585";
+          ctx.stroke();
+        });
+      }
+
+      if (pointsCurr.length > 0) {
+        ctx.save();
+        ctx.strokeStyle = "#f0531c";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        pointsCurr.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        pointsCurr.forEach((pt) => {
+          const isHovered = pt.day === hoverDay;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, isHovered ? 6 : 4, 0, Math.PI * 2);
+          ctx.fillStyle = "#f0531c";
+          ctx.fill();
+          ctx.lineWidth = isHovered ? 2.5 : 1.5;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+        });
+      }
+
+      chartStates[canvasId] = { items, isCurrency, ym, dayToX, pointsCurr, pointsPrev };
+    }
+
+    function showTooltip(clientX, clientY, state, day) {
+      const tt = document.getElementById("hover-tooltip");
+      if (!tt || !state) return;
+      const item = state.items.find((i) => i.day === day);
+      if (!item || (!item.inRange && item.leadsPrev === null)) {
+        tt.style.display = "none";
+        return;
+      }
+
+      const prevYm = prevMonthKey(state.ym);
+      const currVal = item.inRange ? (state.isCurrency ? item.spendCurr : item.leadsCurr) : null;
+      const prevVal = item.leadsPrev !== null ? (state.isCurrency ? item.spendPrev : item.leadsPrev) : null;
+
+      const fmtVal = (v) => (v === null ? "-" : state.isCurrency ? fmtMoney(v) : fmtInt(v));
+
+      let diffLine = "";
+      if (currVal !== null && prevVal !== null) {
+        const diff = currVal - prevVal;
+        const sign = diff > 0 ? "+" : diff < 0 ? "-" : "";
+        const absStr = state.isCurrency ? fmtMoney(Math.abs(diff)) : fmtInt(Math.abs(diff));
+        const pctStr = prevVal > 0 ? ` (${sign}${Math.abs((diff / prevVal) * 100).toFixed(1)}%)` : "";
+        diffLine = `<div class="tt-diff">Diferencia vs ${prevYm}: <strong>${sign}${absStr}${pctStr}</strong></div>`;
+      }
+
+      tt.innerHTML = `
+        <div class="tt-day">Día ${day}</div>
+        <div class="tt-row">
+          <span class="tt-label"><span class="tt-box-curr"></span> ${state.ym} (Actual):</span>
+          <span class="tt-val">${fmtVal(currVal)}</span>
+        </div>
+        <div class="tt-row">
+          <span class="tt-label"><span class="tt-box-prev"></span> ${prevYm} (Mes pasado):</span>
+          <span class="tt-val">${fmtVal(prevVal)}</span>
+        </div>
+        ${diffLine}
+      `;
+
+      tt.style.display = "block";
+      const offsetX = 16;
+      const offsetY = 14;
+      const maxX = window.innerWidth - tt.offsetWidth - 12;
+      const maxY = window.innerHeight - tt.offsetHeight - 12;
+      tt.style.left = `${Math.min(maxX, Math.max(12, clientX + offsetX))}px`;
+      tt.style.top = `${Math.min(maxY, Math.max(12, clientY + offsetY))}px`;
+    }
+
+    function hideTooltip() {
+      const tt = document.getElementById("hover-tooltip");
+      if (tt) tt.style.display = "none";
+    }
+
+    function bindChartHover(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+
+      canvas.addEventListener("mousemove", (e) => {
+        const st = chartStates[canvasId];
+        if (!st) return;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const xCanvas = (e.clientX - rect.left) * scaleX;
+
+        let closestDay = null;
+        let minDist = Infinity;
+        for (let d = 1; d <= 31; d++) {
+          const dx = Math.abs(st.dayToX(d) - xCanvas);
+          if (dx < minDist) {
+            minDist = dx;
+            closestDay = d;
+          }
+        }
+
+        const threshold = (canvas.width / 31) * 0.65;
+        if (closestDay !== null && minDist <= threshold) {
+          drawInteractiveChart(canvasId, st.items, st.isCurrency, st.ym, closestDay);
+          showTooltip(e.clientX, e.clientY, st, closestDay);
+        } else {
+          drawInteractiveChart(canvasId, st.items, st.isCurrency, st.ym, null);
+          hideTooltip();
+        }
+      });
+
+      canvas.addEventListener("mouseleave", () => {
+        const st = chartStates[canvasId];
+        if (st) drawInteractiveChart(canvasId, st.items, st.isCurrency, st.ym, null);
+        hideTooltip();
+      });
+    }
+
+    function renderCharts(ym) {
+      if (!ym) return;
+      const prevYm = prevMonthKey(ym);
+      document.getElementById("legend-curr-leads").textContent = `${ym} (Actual)`;
+      document.getElementById("legend-prev-leads").textContent = `${prevYm} (Mes pasado)`;
+      document.getElementById("legend-curr-spend").textContent = `${ym} (Actual)`;
+      document.getElementById("legend-prev-spend").textContent = `${prevYm} (Mes pasado)`;
+
+      const { items } = getFilteredSeries(ym);
+      drawInteractiveChart("leads-chart", items, false, ym, null);
+      drawInteractiveChart("spend-chart", items, true, ym, null);
+    }
+
+    function buildFilteredCampaignList(ym) {
+      const campVal = document.getElementById("campaign-filter")?.value || "ALL";
+      const lineSel = document.getElementById("line-filter")?.value || "ALL";
+      const chanSel = document.getElementById("channel-filter")?.value || "ALL";
+      const searchVal = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const week = document.getElementById("week-filter")?.value || "ALL";
+      const daySel = document.getElementById("day-filter")?.value || "ALL";
+      const hasCustomDayFilter = week !== "ALL" || daySel !== "ALL";
+
+      let baseList = [];
+
+      if (!hasCustomDayFilter || !Array.isArray(RAW.detalle_diario)) {
+        baseList = (RAW.campanas_por_mes?.[ym] || []).map((c) => ({
+          ...c,
+          linea: detectLine(c.campaign_name, c.linea),
+          canal: detectChannel(c.campaign_name),
+        }));
+      } else {
+        const { allowed } = getAllowedDays(ym);
+        const prevYm = prevMonthKey(ym);
+        const agg = new Map();
+
+        const getOrCreate = (brand, campaignName, fallbackMeta = {}) => {
+          const key = `${brand}|||${campaignName}`;
+          if (!agg.has(key)) {
+            agg.set(key, {
+              brand,
+              linea: detectLine(campaignName, fallbackMeta.linea),
+              canal: detectChannel(campaignName),
+              campaign_name: campaignName,
+              status: fallbackMeta.status || "ACTIVE",
+              daily_budget: Number(fallbackMeta.daily_budget || 0),
+              gasto_actual: 0,
+              gasto_mes_pasado: 0,
+              leads_actual: 0,
+              leads_mes_pasado: 0,
+              citas_actual: 0,
+              citas_mes_pasado: 0,
+              roas_ret_sum: 0,
+              roas_spend_sum: 0,
+            });
+          }
+          return agg.get(key);
+        };
+
+        (RAW.campanas_por_mes?.[ym] || []).forEach((c) => {
+          const entry = getOrCreate(c.brand, c.campaign_name, c);
+          entry.daily_budget = Math.max(entry.daily_budget, Number(c.daily_budget || 0));
+          entry.status = c.status || entry.status;
+        });
+
+        RAW.detalle_diario.forEach((row) => {
+          if (!row || !allowed.has(Number(row.day))) return;
+          if (row.ym === ym) {
+            const entry = getOrCreate(row.brand, row.campaign_name, row);
+            const sp = Number(row.spend || 0);
+            entry.gasto_actual = Number((entry.gasto_actual + sp).toFixed(2));
+            entry.leads_actual += Number(row.leads || 0);
+            entry.citas_actual += Number(row.citas || 0);
+            const rVal = Number(row.roas || 0);
+            if (rVal > 0 && sp > 0) {
+              entry.roas_ret_sum += rVal * sp;
+              entry.roas_spend_sum += sp;
+            }
+            entry.daily_budget = Math.max(entry.daily_budget, Number(row.daily_budget || 0));
+            if (row.status) entry.status = row.status;
+          } else if (row.ym === prevYm) {
+            const entry = getOrCreate(row.brand, row.campaign_name, row);
+            entry.gasto_mes_pasado = Number((entry.gasto_mes_pasado + Number(row.spend || 0)).toFixed(2));
+            entry.leads_mes_pasado += Number(row.leads || 0);
+            entry.citas_mes_pasado += Number(row.citas || 0);
+          }
+        });
+
+        baseList = Array.from(agg.values())
+          .filter((item) => {
+            return (
+              item.gasto_actual > 0 ||
+              item.leads_actual > 0 ||
+              item.gasto_mes_pasado > 0 ||
+              item.leads_mes_pasado > 0 ||
+              item.citas_actual > 0
+            );
+          })
+          .map((item) => ({
+            ...item,
+            roas_actual: item.roas_spend_sum > 0 ? Number((item.roas_ret_sum / item.roas_spend_sum).toFixed(2)) : 0,
+            var_gasto: computeVar(item.gasto_actual, item.gasto_mes_pasado, 2),
+            var_leads: computeVar(item.leads_actual, item.leads_mes_pasado, 0),
+            cpl_actual: item.leads_actual > 0 ? Number((item.gasto_actual / item.leads_actual).toFixed(2)) : 0,
+          }))
+          .sort((a, b) => b.gasto_actual - a.gasto_actual);
+      }
+
+      return baseList.filter((c) => {
+        const okScope = currentScope === "Juntos" || c.brand === currentScope;
+        const okLine = lineSel === "ALL" || detectLine(c.campaign_name, c.linea) === lineSel;
+        const okChan = chanSel === "ALL" || detectChannel(c.campaign_name) === chanSel;
+        const okCamp = campVal === "ALL" || c.campaign_name === campVal;
+        const okSearch = !searchVal || (c.campaign_name || "").toLowerCase().includes(searchVal);
+        return okScope && okLine && okChan && okCamp && okSearch;
+      });
+    }
+
+    function renderTable(ym) {
+      const thead = document.getElementById("campaign-table-head");
+      const tbody = document.getElementById("campaign-table-body");
+      if (!thead || !tbody) return;
+
+      const isTalleres = currentScope === "Urgentito Talleres";
+      const list = buildFilteredCampaignList(ym);
+
+      thead.innerHTML = `
+        <tr>
+          <th>Lugar</th>
+          <th>Tipo</th>
+          <th>Canal</th>
+          <th>Campaña</th>
+          <th>Estado</th>
+          <th class="num">Presup. Config.</th>
+          <th class="num">Gasto al Día</th>
+          <th class="num">Var. Gasto vs Mes Ant.</th>
+          <th class="num">Leads al Día</th>
+          <th class="num">Var. Leads vs Mes Ant.</th>
+          <th class="num">CPL al Día</th>
+          ${isTalleres ? '<th class="num">Citas prog.</th><th class="num">ROAS</th>' : ""}
+        </tr>
+      `;
+
+      const colCount = isTalleres ? 13 : 11;
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="${colCount}" class="empty-msg">Sin registros para los filtros seleccionados.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list
+        .map((c) => {
+          const vg = formatVarObj(c.var_gasto, true, true);
+          const vl = formatVarObj(c.var_leads, false, false);
+          const cpl = c.leads_actual > 0 ? fmtMoney(c.cpl_actual) : "-";
+          const lineaLabel = detectLine(c.campaign_name, c.linea);
+          const canalLabel = detectChannel(c.campaign_name);
+          const extraCols = isTalleres
+            ? `
+              <td class="num">${Number(c.citas_actual || 0) > 0 ? fmtInt(c.citas_actual) : "—"}</td>
+              <td class="num">${fmtRoas(c.roas_actual)}</td>
+            `
+            : "";
+
+          return `
+            <tr>
+              <td>${fmtLugar(c.brand)}</td>
+              <td><span class="badge-line">${lineaLabel}</span></td>
+              <td>${canalLabel}</td>
+              <td>${c.campaign_name}</td>
+              <td>${c.status}</td>
+              <td class="num">${fmtMoney(c.daily_budget)}</td>
+              <td class="num">${fmtMoney(c.gasto_actual)}</td>
+              <td class="num ${vg.cls}">${vg.text}</td>
+              <td class="num">${fmtInt(c.leads_actual)}</td>
+              <td class="num ${vl.cls}">${vl.text}</td>
+              <td class="num">${cpl}</td>
+              ${extraCols}
+            </tr>
+          `;
+        })
+        .join("");
     }
 
     function renderAll() {
-      if (!RAW) return;
-      const selectedYM = document.getElementById("month-filter").value;
-      const origin = document.getElementById("origin-filter").value;
-      const brandFilter = document.getElementById("brand-filter").value;
-      const aligned = getMonthlyAlignedData(selectedYM, origin, brandFilter);
-      renderKPIs(aligned);
-      renderCharts(aligned, selectedYM, origin, brandFilter);
-      renderTable();
+      const ym = document.getElementById("month-filter")?.value || "";
+      renderKpis(ym);
+      renderCharts(ym);
+      renderPies(ym);
+      renderTable(ym);
+    }
+
+    async function init() {
+      const res = await fetch("./tablero_leads_urgentito.json?t=" + Date.now());
+      RAW = await res.json();
+
+      const metaEl = document.getElementById("meta-info");
+      if (metaEl && RAW && RAW.metadata) {
+        metaEl.textContent = `Corte al: ${RAW.metadata.fecha_referencia} · Histórico disponible: ${RAW.metadata.since} a ${RAW.metadata.until}`;
+      }
+
+      populateMonthFilter();
+      populateDayFilter();
+      populateCampaignFilter();
+
+      bindChartHover("leads-chart");
+      bindChartHover("spend-chart");
+      bindPieEvents();
+
+      document.querySelectorAll(".mini-toggle").forEach((toggle) => {
+        const side = toggle.dataset.pieTarget;
+        toggle.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            pieMetrics[side] = btn.dataset.metric;
+            toggle.querySelectorAll("button").forEach((b) => {
+              b.classList.toggle("active", b.dataset.metric === pieMetrics[side]);
+            });
+            const ym = document.getElementById("month-filter")?.value || "";
+            renderPies(ym);
+          });
+        });
+      });
+
+      document.querySelectorAll(".scope-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setScope(btn.dataset.scope));
+      });
+
+      document.getElementById("location-select")?.addEventListener("change", (e) => {
+        setScope(e.target.value);
+      });
+
+      document.getElementById("line-filter")?.addEventListener("change", () => {
+        populateCampaignFilter();
+        renderAll();
+      });
+
+      document.getElementById("channel-filter")?.addEventListener("change", () => {
+        populateCampaignFilter();
+        renderAll();
+      });
+
+      document.getElementById("month-filter")?.addEventListener("change", () => {
+        populateDayFilter();
+        populateCampaignFilter();
+        renderAll();
+      });
+
+      document.getElementById("week-filter")?.addEventListener("change", () => {
+        populateDayFilter();
+        renderAll();
+      });
+
+      document.getElementById("day-filter")?.addEventListener("change", renderAll);
+      document.getElementById("campaign-filter")?.addEventListener("change", renderAll);
+      document.getElementById("search-input")?.addEventListener("input", renderAll);
+
+      renderAll();
     }
 
     init();
