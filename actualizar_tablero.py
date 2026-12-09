@@ -66,6 +66,8 @@ APPOINTMENT_TYPES = (
     "onsite_conversion.schedule",
     "offsite_conversion.fb_pixel_schedule",
     "omni_schedule",
+    "schedule_website",
+    "schedule_total",
 )
 
 
@@ -150,7 +152,7 @@ def extract_appointments(actions) -> int:
 
     for atype, val in by_type.items():
         low = str(atype).lower()
-        if ("schedule" in low or "cita" in low or "appointment" in low) and val > 0:
+        if ("schedule" in low or "cita" in low or "appointment" in low or "agend" in low) and val > 0:
             return int(round(val))
 
     return 0
@@ -253,7 +255,7 @@ def main():
     accounts_ok = []
     accounts_failed = []
     raw_records = []
-    debug_talleres_printed = 0
+    debug_talleres_dic_printed = 0
 
     for acc in ACCOUNTS:
         brand = acc["brand"]
@@ -269,29 +271,35 @@ def main():
             for row in insights:
                 cid = row.get("campaign_id", "")
                 cname = row.get("campaign_name", "Sin nombre")
+                fecha_row = str(row.get("date_start", ""))
                 linea = classify_campaign_line(cname)
                 b = budgets.get(cid, {})
                 spend_val = round(float(row.get("spend", 0) or 0), 2)
                 roas_val = extract_roas(row.get("purchase_roas"))
                 citas_val = extract_appointments(row.get("actions"))
 
-                if brand == "Urgentito Talleres" and spend_val > 0 and debug_talleres_printed < 25:
+                if (
+                    brand == "Urgentito Talleres"
+                    and spend_val > 0
+                    and fecha_row.startswith(current_ym)
+                    and debug_talleres_dic_printed < 30
+                ):
                     print(
-                        "DEBUG TALLERES:",
-                        row.get("date_start"),
+                        "DEBUG TALLERES DIC:",
+                        fecha_row,
                         cname,
                         "| ACTIONS:",
                         row.get("actions"),
                         "| ROAS:",
                         row.get("purchase_roas"),
                     )
-                    debug_talleres_printed += 1
+                    debug_talleres_dic_printed += 1
 
                 raw_records.append(
                     {
-                        "fecha": row.get("date_start", ""),
-                        "ym": (row.get("date_start", ""))[:7],
-                        "day": int((row.get("date_start", "0000-00-01"))[8:10]),
+                        "fecha": fecha_row,
+                        "ym": fecha_row[:7],
+                        "day": int((fecha_row or "0000-00-01")[8:10]),
                         "brand": brand,
                         "linea": linea,
                         "campaign_id": cid,
@@ -549,6 +557,8 @@ def main():
         f"JSON generado con {len(serie_diaria_leads)} puntos diarios, "
         f"{len(detalle_diario)} filas diarias por campaña y meses {meses_disponibles}."
     )
+    if accounts_failed:
+        print("Cuentas con error:", accounts_failed)
 
 
 if __name__ == "__main__":
