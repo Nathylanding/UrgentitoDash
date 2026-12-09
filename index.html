@@ -880,8 +880,14 @@
         const campList = buildFilteredCampaignList(ym);
         const citasAct = campList.reduce((acc, r) => acc + Number(r.citas_actual || 0), 0);
         const citasAnt = campList.reduce((acc, r) => acc + Number(r.citas_mes_pasado || 0), 0);
-        const roasVals = campList.map((r) => Number(r.roas_actual || 0)).filter((v) => v > 0);
-        const roasProm = roasVals.length > 0 ? roasVals.reduce((a, b) => a + b, 0) / roasVals.length : 0;
+
+        const conRoas = campList.filter((r) => Number(r.roas_actual || 0) > 0 && Number(r.gasto_actual || 0) > 0);
+        const gastoConRoas = conRoas.reduce((acc, r) => acc + Number(r.gasto_actual || 0), 0);
+        const retornoEstimado = conRoas.reduce(
+          (acc, r) => acc + Number(r.roas_actual || 0) * Number(r.gasto_actual || 0),
+          0
+        );
+        const roasProm = gastoConRoas > 0 ? retornoEstimado / gastoConRoas : 0;
         const vcitas = formatVarObj(computeVar(citasAct, citasAnt, 0), false, false);
 
         extraKpis = `
@@ -893,7 +899,7 @@
           <div class="kpi-card">
             <div class="kpi-label">ROAS DE COMPRAS (${labelSuffix})</div>
             <div class="kpi-val">${fmtRoas(roasProm)}</div>
-            <div class="kpi-sub">Promedio campañas con compra</div>
+            <div class="kpi-sub">Ponderado por gasto con compra</div>
           </div>
         `;
       }
@@ -1415,8 +1421,8 @@
               leads_mes_pasado: 0,
               citas_actual: 0,
               citas_mes_pasado: 0,
-              roas_sum: 0,
-              roas_cnt: 0,
+              roas_ret_sum: 0,
+              roas_spend_sum: 0,
             });
           }
           return agg.get(key);
@@ -1432,13 +1438,14 @@
           if (!row || !allowed.has(Number(row.day))) return;
           if (row.ym === ym) {
             const entry = getOrCreate(row.brand, row.campaign_name, row);
-            entry.gasto_actual = Number((entry.gasto_actual + Number(row.spend || 0)).toFixed(2));
+            const sp = Number(row.spend || 0);
+            entry.gasto_actual = Number((entry.gasto_actual + sp).toFixed(2));
             entry.leads_actual += Number(row.leads || 0);
             entry.citas_actual += Number(row.citas || 0);
             const rVal = Number(row.roas || 0);
-            if (rVal > 0) {
-              entry.roas_sum += rVal;
-              entry.roas_cnt += 1;
+            if (rVal > 0 && sp > 0) {
+              entry.roas_ret_sum += rVal * sp;
+              entry.roas_spend_sum += sp;
             }
             entry.daily_budget = Math.max(entry.daily_budget, Number(row.daily_budget || 0));
             if (row.status) entry.status = row.status;
@@ -1462,7 +1469,7 @@
           })
           .map((item) => ({
             ...item,
-            roas_actual: item.roas_cnt > 0 ? Number((item.roas_sum / item.roas_cnt).toFixed(2)) : 0,
+            roas_actual: item.roas_spend_sum > 0 ? Number((item.roas_ret_sum / item.roas_spend_sum).toFixed(2)) : 0,
             var_gasto: computeVar(item.gasto_actual, item.gasto_mes_pasado, 2),
             var_leads: computeVar(item.leads_actual, item.leads_mes_pasado, 0),
             cpl_actual: item.leads_actual > 0 ? Number((item.gasto_actual / item.leads_actual).toFixed(2)) : 0,
