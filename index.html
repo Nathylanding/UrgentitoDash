@@ -398,6 +398,14 @@
           </select>
         </div>
         <div class="filter-box">
+          <label for="platform-filter">PLATAFORMA</label>
+          <select id="platform-filter">
+            <option value="ALL">Meta + TikTok</option>
+            <option value="Meta">Meta</option>
+            <option value="TikTok">TikTok</option>
+          </select>
+        </div>
+        <div class="filter-box">
           <label for="channel-filter">CANAL</label>
           <select id="channel-filter">
             <option value="ALL">Todos</option>
@@ -507,6 +515,59 @@
 
     <section class="panel">
       <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="pie-split-title">Meta vs TikTok: Todos los lugares</h2>
+          <span class="panel-sub" id="pie-split-sub">Cuánto se gasta en cada plataforma · clic para filtrar</span>
+        </div>
+        <div class="mini-toggle" data-pie-target="split">
+          <button type="button" data-metric="leads">Leads</button>
+          <button type="button" class="active" data-metric="spend">Gasto ($)</button>
+        </div>
+      </div>
+      <div class="pie-layout">
+        <canvas id="pie-split-canvas" class="pie-canvas" width="220" height="220"></canvas>
+        <div class="pie-legend" id="pie-split-legend"></div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="pie-meta-title">Meta: Gasto por Lugar</h2>
+            <span class="panel-sub" id="pie-meta-sub">Cuánto se gasta en Meta y en qué</span>
+          </div>
+          <div class="mini-toggle" data-pie-target="meta">
+            <button type="button" data-metric="leads">Leads</button>
+            <button type="button" class="active" data-metric="spend">Gasto ($)</button>
+          </div>
+        </div>
+        <div class="pie-layout">
+          <canvas id="pie-meta-canvas" class="pie-canvas" width="220" height="220"></canvas>
+          <div class="pie-legend" id="pie-meta-legend"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="pie-tiktok-title">TikTok: Gasto por Lugar</h2>
+            <span class="panel-sub" id="pie-tiktok-sub">Cuánto se gasta en TikTok y en qué</span>
+          </div>
+          <div class="mini-toggle" data-pie-target="tiktok">
+            <button type="button" data-metric="leads">Leads</button>
+            <button type="button" class="active" data-metric="spend">Gasto ($)</button>
+          </div>
+        </div>
+        <div class="pie-layout">
+          <canvas id="pie-tiktok-canvas" class="pie-canvas" width="220" height="220"></canvas>
+          <div class="pie-legend" id="pie-tiktok-legend"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
         <h2 class="panel-title" id="table-title">Desglose por Campaña: Presupuesto, Gasto al Día y Leads vs Mes Pasado</h2>
       </div>
       <div class="table-wrap">
@@ -523,8 +584,10 @@
   <script>
     let RAW = {};
     let currentScope = "Juntos";
-    const pieMetrics = { left: "leads", right: "leads" };
-    const pieSlices = { left: [], right: [] };
+    const pieMetrics = { left: "leads", right: "leads", meta: "spend", tiktok: "spend", split: "spend" };
+    const pieSlices = { left: [], right: [], meta: [], tiktok: [], split: [] };
+    const pieClick = {};
+    const EXTRA_COLORS = ["#f0531c", "#38bdf8", "#22c55e", "#f59e0b", "#ec4899", "#a78bfa", "#14b8a6", "#eab308", "#64748b"];
     const chartStates = {};
 
     const SECTOR_COLORS = {
@@ -557,7 +620,8 @@
       if (brand === "Urgentito Soluciona") return "Soluciona";
       if (brand === "Urgentito Manta") return "Manta";
       if (brand === "Urgentito Tumbaco") return "Tumbaco";
-      return brand || "Todos los lugares";
+      if (brand === "Juntos" || !brand) return "Todos los lugares";
+      return String(brand).replace(/^Urgentito\s+/i, "");
     };
 
     function normUpper(raw) {
@@ -592,6 +656,32 @@
         return "Formulario";
       }
       return "Otros";
+    }
+
+    const platOf = (r) => (r && r.plataforma) || "Meta";
+    const getPlatSel = () => document.getElementById("platform-filter")?.value || "ALL";
+    const okPlatform = (r) => {
+      const sel = getPlatSel();
+      return sel === "ALL" || platOf(r) === sel;
+    };
+
+    function populateScopes() {
+      const scopes = (RAW.metadata?.scopes || []).filter((s) => s && s !== "Juntos");
+      if (!scopes.length) return;
+      const withData = new Set((RAW.detalle_diario || []).map((r) => r.brand));
+      const metaBase = ["Urgentito Talleres", "Urgentito Ambato", "Urgentito Ibarra", "Urgentito Matriz",
+        "Urgentito Soluciona", "Urgentito Manta", "Urgentito Tumbaco"];
+      const list = scopes.filter((s) => metaBase.includes(s) || withData.has(s));
+      const group = document.getElementById("scope-buttons");
+      const locSel = document.getElementById("location-select");
+      if (group) {
+        group.innerHTML = '<button type="button" class="scope-btn active" data-scope="Juntos">Todos los lugares</button>' +
+          list.map((s) => `<button type="button" class="scope-btn" data-scope="${s}">${fmtLugar(s)}</button>`).join("");
+      }
+      if (locSel) {
+        locSel.innerHTML = '<option value="Juntos">Todos los lugares</option>' +
+          list.map((s) => `<option value="${s}">${fmtLugar(s)}</option>`).join("");
+      }
     }
 
     function setLineFilter(nextLine) {
@@ -748,7 +838,7 @@
         const okScope = currentScope === "Juntos" || c.brand === currentScope;
         const okLine = lineSel === "ALL" || detectLine(c.campaign_name, c.linea) === lineSel;
         const okChan = chanSel === "ALL" || detectChannel(c.campaign_name) === chanSel;
-        return okScope && okLine && okChan;
+        return okScope && okLine && okChan && okPlatform(c);
       });
       const names = Array.from(new Set(list.map((c) => c.campaign_name))).sort();
 
@@ -770,7 +860,7 @@
       const { allowed, maxDayInMonth } = getAllowedDays(ym);
       const prevYm = prevMonthKey(ym);
 
-      const hasSubFilter = lineSel !== "ALL" || chanSel !== "ALL" || campVal !== "ALL" || searchVal !== "";
+      const hasSubFilter = lineSel !== "ALL" || chanSel !== "ALL" || campVal !== "ALL" || searchVal !== "" || getPlatSel() !== "ALL";
       const mapCurr = new Map();
       const mapPrev = new Map();
 
@@ -795,7 +885,7 @@
           const okChan = chanSel === "ALL" || chan === chanSel;
           const okCamp = campVal === "ALL" || row.campaign_name === campVal;
           const okSearch = !searchVal || (row.campaign_name || "").toLowerCase().includes(searchVal);
-          if (!okLine || !okChan || !okCamp || !okSearch) return;
+          if (!okLine || !okChan || !okCamp || !okSearch || !okPlatform(row)) return;
 
           const d = parseInt(row.fecha.slice(8, 10), 10);
           if (row.ym === ym) {
@@ -841,7 +931,7 @@
       const chanSel = document.getElementById("channel-filter")?.value || "ALL";
       const campVal = document.getElementById("campaign-filter")?.value || "ALL";
       const searchVal = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
-      const hasCustomFilter = week !== "ALL" || daySel !== "ALL" || lineSel !== "ALL" || chanSel !== "ALL" || campVal !== "ALL" || searchVal !== "";
+      const hasCustomFilter = week !== "ALL" || daySel !== "ALL" || lineSel !== "ALL" || chanSel !== "ALL" || campVal !== "ALL" || searchVal !== "" || getPlatSel() !== "ALL";
 
       let lAct = 0, lAnt = 0, gAct = 0, gAnt = 0, diasCount = 0;
 
@@ -924,7 +1014,9 @@
       `;
     }
 
-    function collectPieRecords(ym) {
+    function collectPieRecords(ym, fixedPlatform = null) {
+      const platOk = (r) =>
+        fixedPlatform === "ALL" ? true : fixedPlatform ? platOf(r) === fixedPlatform : okPlatform(r);
       const campVal = document.getElementById("campaign-filter")?.value || "ALL";
       const searchVal = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
       const week = document.getElementById("week-filter")?.value || "ALL";
@@ -938,8 +1030,10 @@
           const okScope = currentScope === "Juntos" || c.brand === currentScope;
           const okCamp = campVal === "ALL" || c.campaign_name === campVal;
           const okSearch = !searchVal || (c.campaign_name || "").toLowerCase().includes(searchVal);
-          if (!okScope || !okCamp || !okSearch) return;
+          if (!okScope || !okCamp || !okSearch || !platOk(c)) return;
           records.push({
+            plataforma: platOf(c),
+            brand: c.brand,
             campaign_name: c.campaign_name,
             linea: detectLine(c.campaign_name, c.linea),
             canal: detectChannel(c.campaign_name),
@@ -953,8 +1047,10 @@
           const okScope = currentScope === "Juntos" || row.brand === currentScope;
           const okCamp = campVal === "ALL" || row.campaign_name === campVal;
           const okSearch = !searchVal || (row.campaign_name || "").toLowerCase().includes(searchVal);
-          if (!okScope || !okCamp || !okSearch) return;
+          if (!okScope || !okCamp || !okSearch || !platOk(row)) return;
           records.push({
+            plataforma: platOf(row),
+            brand: row.brand,
             campaign_name: row.campaign_name,
             linea: detectLine(row.campaign_name, row.linea),
             canal: detectChannel(row.campaign_name),
@@ -966,7 +1062,7 @@
       return records;
     }
 
-    function drawDonut(side, ym, categories, activeFilterVal, onSelectCategory) {
+    function drawDonut(side, ym, categories, activeFilterVal, onSelectCategory, opts = {}) {
       const canvas = document.getElementById(`pie-${side}-canvas`);
       const legendEl = document.getElementById(`pie-${side}-legend`);
       if (!canvas || !legendEl) return;
@@ -977,14 +1073,14 @@
       ctx.clearRect(0, 0, w, h);
 
       const metric = pieMetrics[side];
-      const records = collectPieRecords(ym);
+      const records = opts.records || collectPieRecords(ym);
       const totals = {};
       categories.forEach((cat) => {
         totals[cat] = { leads: 0, spend: 0 };
       });
 
       records.forEach((rec) => {
-        const key = side === "left" ? rec.linea : rec.canal;
+        const key = opts.keyFn ? opts.keyFn(rec) : side === "left" ? rec.linea : rec.canal;
         const bucket = categories.includes(key) ? key : "Otros";
         if (!totals[bucket]) totals[bucket] = { leads: 0, spend: 0 };
         totals[bucket].leads += rec.leads;
@@ -996,7 +1092,7 @@
         value: metric === "spend" ? totals[cat].spend : totals[cat].leads,
         leads: totals[cat].leads,
         spend: totals[cat].spend,
-        color: SECTOR_COLORS[cat] || "#f0531c",
+        color: (opts.colors && opts.colors[cat]) || SECTOR_COLORS[cat] || "#f0531c",
       }));
 
       const sumVal = entries.reduce((acc, item) => acc + item.value, 0);
@@ -1106,10 +1202,118 @@
       }
 
       drawDonut("right", ym, ["WhatsApp", "Formulario", "Otros"], activeChannel, setChannelFilter);
+
+      drawSplitDonut(ym);
+      drawPlatformDonut("meta", "Meta", ym);
+      drawPlatformDonut("tiktok", "TikTok", ym);
+    }
+
+    function setPlatformFilter(next) {
+      const sel = document.getElementById("platform-filter");
+      if (!sel) return;
+      sel.value = sel.value === next ? "ALL" : next;
+      populateCampaignFilter();
+      renderAll();
+    }
+
+    function drawSplitDonut(ym) {
+      const records = collectPieRecords(ym, "ALL");
+      const metricWord = pieMetrics.split === "spend" ? "Gasto" : "Leads";
+      const titleEl = document.getElementById("pie-split-title");
+      if (titleEl) titleEl.textContent = `Meta vs TikTok (${metricWord}): ${fmtLugar(currentScope)}`;
+      const subEl = document.getElementById("pie-split-sub");
+      const tot = { Meta: { s: 0, l: 0 }, TikTok: { s: 0, l: 0 } };
+      records.forEach((r) => {
+        const k = r.plataforma === "TikTok" ? "TikTok" : "Meta";
+        tot[k].s += Number(r.spend || 0);
+        tot[k].l += Number(r.leads || 0);
+      });
+      const cpl = (t) => (t.l > 0 ? fmtMoney(t.s / t.l) : "—");
+      if (subEl) {
+        subEl.textContent = `CPL Meta ${cpl(tot.Meta)} · CPL TikTok ${cpl(tot.TikTok)} · clic para filtrar por plataforma`;
+      }
+      drawDonut("split", ym, ["Meta", "TikTok"], getPlatSel(), setPlatformFilter, {
+        records,
+        keyFn: (r) => (r.plataforma === "TikTok" ? "TikTok" : "Meta"),
+        colors: { Meta: "#38bdf8", TikTok: "#ec4899" },
+      });
+    }
+
+    function drawPlatformDonut(side, platform, ym) {
+      const records = collectPieRecords(ym, platform);
+      const byPlace = currentScope === "Juntos";
+      const metric = pieMetrics[side];
+      const titleEl = document.getElementById(`pie-${side}-title`);
+      const subEl = document.getElementById(`pie-${side}-sub`);
+      const metricWord = metric === "spend" ? "Gasto" : "Leads";
+      if (titleEl) {
+        titleEl.textContent = byPlace
+          ? `${platform}: ${metricWord} por Lugar`
+          : `${platform}: ${metricWord} por Campaña (${fmtLugar(currentScope)})`;
+      }
+
+      const totalsByKey = new Map();
+      const labelToValue = {};
+      records.forEach((r) => {
+        const label = byPlace ? fmtLugar(r.brand) : r.campaign_name;
+        labelToValue[label] = byPlace ? r.brand : r.campaign_name;
+        const t = totalsByKey.get(label) || { leads: 0, spend: 0 };
+        t.leads += Number(r.leads || 0);
+        t.spend += Number(r.spend || 0);
+        totalsByKey.set(label, t);
+      });
+
+      let cats = Array.from(totalsByKey.entries())
+        .filter(([, t]) => t.spend > 0 || t.leads > 0)
+        .sort((a, b) => (metric === "spend" ? b[1].spend - a[1].spend : b[1].leads - a[1].leads))
+        .map(([label]) => label);
+      const MAX_SLICES = 8;
+      if (cats.length > MAX_SLICES) cats = cats.slice(0, MAX_SLICES - 1).concat(["Otros"]);
+
+      const colors = {};
+      cats.forEach((c, i) => {
+        colors[c] = c === "Otros" ? "#64748b" : EXTRA_COLORS[i % EXTRA_COLORS.length];
+      });
+
+      const totalSpend = records.reduce((a, r) => a + Number(r.spend || 0), 0);
+      const totalLeads = records.reduce((a, r) => a + Number(r.leads || 0), 0);
+      if (subEl) {
+        subEl.textContent = `Total ${platform}: ${fmtMoney(totalSpend)} · ${fmtInt(totalLeads)} leads · CPL ${
+          totalLeads > 0 ? fmtMoney(totalSpend / totalLeads) : "—"
+        }`;
+      }
+
+      pieClick[side] = (label) => {
+        const val = labelToValue[label];
+        if (!val || label === "Otros") return;
+        if (byPlace) {
+          setScope(val);
+        } else {
+          const sel = document.getElementById("campaign-filter");
+          if (!sel) return;
+          sel.value = sel.value === val ? "ALL" : val;
+          if (sel.value !== val && sel.value !== "ALL") sel.value = "ALL";
+          renderAll();
+        }
+      };
+
+      const activeVal = byPlace ? "ALL" : (() => {
+        const v = document.getElementById("campaign-filter")?.value || "ALL";
+        return v === "ALL" ? "ALL" : v;
+      })();
+
+      drawDonut(side, ym, cats.length ? cats : ["Otros"], activeVal, pieClick[side], {
+        records,
+        keyFn: (r) => {
+          const label = byPlace ? fmtLugar(r.brand) : r.campaign_name;
+          return cats.includes(label) ? label : "Otros";
+        },
+        colors,
+      });
     }
 
     function bindPieEvents() {
-      ["left", "right"].forEach((side) => {
+      ["left", "right", "meta", "tiktok", "split"].forEach((side) => {
         const canvas = document.getElementById(`pie-${side}-canvas`);
         if (!canvas) return;
 
@@ -1155,7 +1359,9 @@
           const slice = hitTest(e);
           if (!slice) return;
           if (side === "left") setLineFilter(slice.label);
-          else setChannelFilter(slice.label);
+          else if (side === "right") setChannelFilter(slice.label);
+          else if (side === "split") setPlatformFilter(slice.label);
+          else if (pieClick[side]) pieClick[side](slice.label);
         });
       });
     }
@@ -1406,10 +1612,12 @@
         const agg = new Map();
 
         const getOrCreate = (brand, campaignName, fallbackMeta = {}) => {
-          const key = `${brand}|||${campaignName}`;
+          const plataforma = platOf(fallbackMeta);
+          const key = `${brand}|||${plataforma}|||${campaignName}`;
           if (!agg.has(key)) {
             agg.set(key, {
               brand,
+              plataforma,
               linea: detectLine(campaignName, fallbackMeta.linea),
               canal: detectChannel(campaignName),
               campaign_name: campaignName,
@@ -1483,7 +1691,7 @@
         const okChan = chanSel === "ALL" || detectChannel(c.campaign_name) === chanSel;
         const okCamp = campVal === "ALL" || c.campaign_name === campVal;
         const okSearch = !searchVal || (c.campaign_name || "").toLowerCase().includes(searchVal);
-        return okScope && okLine && okChan && okCamp && okSearch;
+        return okScope && okLine && okChan && okCamp && okSearch && okPlatform(c);
       });
     }
 
@@ -1498,6 +1706,7 @@
       thead.innerHTML = `
         <tr>
           <th>Lugar</th>
+          <th>Plataforma</th>
           <th>Tipo</th>
           <th>Canal</th>
           <th>Campaña</th>
@@ -1512,7 +1721,7 @@
         </tr>
       `;
 
-      const colCount = isTalleres ? 13 : 11;
+      const colCount = isTalleres ? 14 : 12;
 
       if (!list.length) {
         tbody.innerHTML = `<tr><td colspan="${colCount}" class="empty-msg">Sin registros para los filtros seleccionados.</td></tr>`;
@@ -1536,6 +1745,7 @@
           return `
             <tr>
               <td>${fmtLugar(c.brand)}</td>
+              <td>${platOf(c)}</td>
               <td><span class="badge-line">${lineaLabel}</span></td>
               <td>${canalLabel}</td>
               <td>${c.campaign_name}</td>
@@ -1570,6 +1780,7 @@
         metaEl.textContent = `Corte al: ${RAW.metadata.fecha_referencia} · Histórico disponible: ${RAW.metadata.since} a ${RAW.metadata.until}`;
       }
 
+      populateScopes();
       populateMonthFilter();
       populateDayFilter();
       populateCampaignFilter();
@@ -1606,6 +1817,11 @@
       });
 
       document.getElementById("channel-filter")?.addEventListener("change", () => {
+        populateCampaignFilter();
+        renderAll();
+      });
+
+      document.getElementById("platform-filter")?.addEventListener("change", () => {
         populateCampaignFilter();
         renderAll();
       });
