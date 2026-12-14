@@ -1,0 +1,13 @@
+{
+  "_instrucciones": "Cada cuenta de TikTok se suma al lugar indicado del tablero. 'solo_campanas' (opcional) limita la cuenta a las campañas cuyo nombre contenga alguno de esos textos (no distingue mayúsculas ni tildes). Para agregar o quitar cuentas, edita esta lista.",
+  "cuentas": [
+    {"advertiser_id": "7691761728773980181", "nombre_tiktok": "Urgentito Talleres Oficial", "lugar": "Urgentito Talleres"},
+    {"advertiser_id": "7697462303637241862", "nombre_tiktok": "URGENTITO AMBATO OK", "lugar": "Urgentito Ambato"},
+    {"advertiser_id": "7698517934498463765", "nombre_tiktok": "URGENTITO IBARRA", "lugar": "Urgentito Ibarra"},
+    {"advertiser_id": "7692286669382238229", "nombre_tiktok": "URGENTITO-EC S.A.", "lugar": "Urgentito Matriz"},
+    {"advertiser_id": "7667973761501069330", "nombre_tiktok": "SOLUCIONA ECUADOR", "lugar": "Urgentito Soluciona"},
+    {"advertiser_id": "7330765449413771266", "nombre_tiktok": "Urgentito Autos0201", "lugar": "Urgentito Manta",
+     "solo_campanas": ["[Leads][Ventas/Credito][UR MANTA]", "[Leads][Intermediación][Manta][Nov]"]},
+    {"advertiser_id": "7698505613697056788", "nombre_tiktok": "URGENTITO TUMBACO OFICIAL", "lugar": "Urgentito Tumbaco"}
+  ]
+}
