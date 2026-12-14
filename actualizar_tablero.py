@@ -2,6 +2,7 @@ import calendar
 import datetime as dt
 import json
 import os
+import time
 import unicodedata
 import pandas as pd
 import requests
@@ -252,6 +253,125 @@ def fetch_daily_insights(act_id: str, token: str, since_str: str, until_str: str
     return rows
 
 
+# ---------------------------------------------------------------------------
+# TikTok Ads (Marketing API v1.3)
+# ---------------------------------------------------------------------------
+TIKTOK_BASE_URL = "https://business-api.tiktok.com/open_api/v1.3"
+TIKTOK_ACCOUNTS_FILE = "cuentas_tiktok.json"
+
+
+def load_tiktok_accounts() -> list:
+    if not os.path.exists(TIKTOK_ACCOUNTS_FILE):
+        return []
+    with open(TIKTOK_ACCOUNTS_FILE, encoding="utf-8") as f:
+        data = json.load(f)
+    out = []
+    for c in data.get("cuentas", []):
+        adv = str(c.get("advertiser_id", "")).strip()
+        lugar = (c.get("lugar") or "").strip()
+        if adv and lugar:
+            out.append({
+                "advertiser_id": adv,
+                "lugar": lugar,
+                "nombre": c.get("nombre_tiktok", adv),
+                "solo_campanas": [normalize_text(x) for x in (c.get("solo_campanas") or []) if x],
+            })
+    return out
+
+
+def tiktok_get(path: str, token: str, params: dict, retries: int = 4) -> dict:
+    query = {k: (json.dumps(v) if isinstance(v, (list, dict)) else v) for k, v in params.items()}
+    for attempt in range(1, retries + 1):
+        r = requests.get(
+            f"{TIKTOK_BASE_URL}{path}", params=query, headers={"Access-Token": token}, timeout=60
+        )
+        try:
+            body = r.json()
+        except ValueError:
+            body = {"code": r.status_code, "message": r.text[:300]}
+        code = body.get("code")
+        if code == 0:
+            return body.get("data", {}) or {}
+        if (code in (40100, 50000, 50002) or str(code).startswith("51")) and attempt < retries:
+            time.sleep(8 * attempt)
+            continue
+        raise RuntimeError(f"TikTok {path}: code={code} message={body.get('message')}")
+    return {}
+
+
+def tiktok_date_chunks(since_str: str, until_str: str, size: int = 30):
+    cur = dt.date.fromisoformat(since_str)
+    end = dt.date.fromisoformat(until_str)
+    while cur <= end:
+        chunk_end = min(cur + dt.timedelta(days=size - 1), end)
+        yield cur.isoformat(), chunk_end.isoformat()
+        cur = chunk_end + dt.timedelta(days=1)
+
+
+def fetch_tiktok_campaign_info(adv_id: str, token: str) -> dict:
+    info = {}
+    page = 1
+    try:
+        while True:
+            data = tiktok_get(
+                "/campaign/get/",
+                token,
+                {
+                    "advertiser_id": adv_id,
+                    "fields": ["campaign_id", "operation_status", "budget", "budget_mode"],
+                    "page": page,
+                    "page_size": 1000,
+                },
+            )
+            for c in data.get("list", []):
+                status = "ACTIVE" if c.get("operation_status") == "ENABLE" else "PAUSED"
+                budget = 0.0
+                if c.get("budget_mode") == "BUDGET_MODE_DAY":
+                    try:
+                        budget = round(float(c.get("budget") or 0), 2)
+                    except (TypeError, ValueError):
+                        budget = 0.0
+                info[str(c.get("campaign_id"))] = {"status": status, "daily_budget": budget}
+            total_pages = int((data.get("page_info") or {}).get("total_page", 1) or 1)
+            if page >= total_pages:
+                break
+            page += 1
+    except Exception as exc:
+        print(f"Aviso leyendo campañas TikTok {adv_id}: {exc}")
+    return info
+
+
+def fetch_tiktok_daily(adv_id: str, token: str, since_str: str, until_str: str) -> list:
+    rows = []
+    for c_start, c_end in tiktok_date_chunks(since_str, until_str):
+        page = 1
+        while True:
+            data = tiktok_get(
+                "/report/integrated/get/",
+                token,
+                {
+                    "advertiser_id": adv_id,
+                    "report_type": "BASIC",
+                    "data_level": "AUCTION_CAMPAIGN",
+                    "dimensions": ["campaign_id", "stat_time_day"],
+                    "metrics": ["campaign_name", "spend", "impressions", "clicks", "conversion"],
+                    "filtering": [
+                        {"field_name": "campaign_status", "filter_type": "IN", "filter_value": '["STATUS_ALL"]'}
+                    ],
+                    "start_date": c_start,
+                    "end_date": c_end,
+                    "page": page,
+                    "page_size": 1000,
+                },
+            )
+            rows.extend(data.get("list", []))
+            total_pages = int((data.get("page_info") or {}).get("total_page", 1) or 1)
+            if page >= total_pages:
+                break
+            page += 1
+    return rows
+
+
 def main():
     hoy_quito = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
     since_str = "2026-08-01"
@@ -308,6 +428,7 @@ def main():
                         "ym": fecha_row[:7],
                         "day": int((fecha_row or "0000-00-01")[8:10]),
                         "brand": brand,
+                        "plataforma": "Meta",
                         "linea": linea,
                         "campaign_id": cid,
                         "campaign_name": cname,
@@ -325,23 +446,79 @@ def main():
             print(f"Error en {brand} ({acc_id}): {exc}")
             accounts_failed.append({"brand": brand, "account_id": acc_id, "error": str(exc)})
 
-    scopes = [
-        "Juntos",
-        "Urgentito Talleres",
-        "Urgentito Ambato",
-        "Urgentito Ibarra",
-        "Urgentito Matriz",
-        "Urgentito Soluciona",
-        "Urgentito Manta",
-        "Urgentito Tumbaco",
-    ]
+    # ----------------------------- TikTok -----------------------------
+    tiktok_token = (os.environ.get("TIKTOK_ACCESS_TOKEN") or "").strip()
+    tiktok_accounts = load_tiktok_accounts()
+    if tiktok_accounts and not tiktok_token:
+        print("Aviso: falta el secreto TIKTOK_ACCESS_TOKEN; se omite TikTok.")
+        accounts_failed.append({"brand": "TikTok", "error": "Falta TIKTOK_ACCESS_TOKEN"})
+    elif tiktok_accounts:
+        for acc in tiktok_accounts:
+            adv_id, brand = acc["advertiser_id"], acc["lugar"]
+            try:
+                info = fetch_tiktok_campaign_info(adv_id, tiktok_token)
+                rows = fetch_tiktok_daily(adv_id, tiktok_token, since_str, until_str)
+                accounts_ok.append({"brand": brand, "account_id": adv_id, "plataforma": "TikTok"})
+                n = 0
+                for item in rows:
+                    dims = item.get("dimensions", {}) or {}
+                    mets = item.get("metrics", {}) or {}
+                    cid = str(dims.get("campaign_id", ""))
+                    fecha_row = str(dims.get("stat_time_day", ""))[:10]
+                    if not fecha_row:
+                        continue
+                    spend_val = round(float(mets.get("spend") or 0), 2)
+                    leads_val = int(round(float(mets.get("conversion") or 0)))
+                    impr = int(float(mets.get("impressions") or 0))
+                    clicks = int(float(mets.get("clicks") or 0))
+                    if spend_val == 0 and leads_val == 0 and impr == 0:
+                        continue
+                    cname = mets.get("campaign_name") or "Sin nombre"
+                    if acc["solo_campanas"] and not any(
+                        pat in normalize_text(cname) for pat in acc["solo_campanas"]
+                    ):
+                        continue
+                    b = info.get(cid, {})
+                    raw_records.append(
+                        {
+                            "fecha": fecha_row,
+                            "ym": fecha_row[:7],
+                            "day": int(fecha_row[8:10]),
+                            "brand": brand,
+                            "plataforma": "TikTok",
+                            "linea": classify_campaign_line(cname),
+                            "campaign_id": f"tt_{cid}",
+                            "campaign_name": cname,
+                            "status": b.get("status", "ACTIVE"),
+                            "daily_budget": b.get("daily_budget", 0.0),
+                            "spend": spend_val,
+                            "leads": leads_val,
+                            "citas": 0,
+                            "roas": 0.0,
+                            "impressions": impr,
+                            "clicks": clicks,
+                        }
+                    )
+                    n += 1
+                print(f"TikTok {acc['nombre']} -> {brand}: {n} filas")
+            except Exception as exc:
+                print(f"Error TikTok {acc['nombre']} ({adv_id}): {exc}")
+                accounts_failed.append(
+                    {"brand": brand, "account_id": adv_id, "plataforma": "TikTok", "error": str(exc)}
+                )
+
+    base_scopes = [acc["brand"] for acc in ACCOUNTS]
+    extra_scopes = sorted(
+        {r["brand"] for r in raw_records if r["brand"] not in base_scopes}
+    )
+    scopes = ["Juntos"] + base_scopes + extra_scopes
     all_dates = pd.date_range(since_str, until_str, freq="D").strftime("%Y-%m-%d").tolist()
     all_months = sorted({d[:7] for d in all_dates})
     meses_disponibles = [m for m in all_months if m > "2026-08"]
 
     df = pd.DataFrame(raw_records) if raw_records else pd.DataFrame(
         columns=[
-            "fecha", "ym", "day", "brand", "linea", "campaign_id", "campaign_name",
+            "fecha", "ym", "day", "brand", "plataforma", "linea", "campaign_id", "campaign_name",
             "status", "daily_budget", "spend", "leads", "citas", "roas", "impressions", "clicks"
         ]
     )
@@ -457,18 +634,18 @@ def main():
         if not curr_c.empty or not prev_c.empty:
             keys = set()
             if not curr_c.empty:
-                keys.update(zip(curr_c["brand"], curr_c["campaign_name"]))
+                keys.update(zip(curr_c["brand"], curr_c["plataforma"], curr_c["campaign_name"]))
             if not prev_c.empty:
-                keys.update(zip(prev_c["brand"], prev_c["campaign_name"]))
+                keys.update(zip(prev_c["brand"], prev_c["plataforma"], prev_c["campaign_name"]))
 
-            for br, cname in sorted(keys):
+            for br, plat, cname in sorted(keys):
                 c_sub = (
-                    curr_c[(curr_c["brand"] == br) & (curr_c["campaign_name"] == cname)]
+                    curr_c[(curr_c["brand"] == br) & (curr_c["plataforma"] == plat) & (curr_c["campaign_name"] == cname)]
                     if not curr_c.empty
                     else curr_c
                 )
                 p_sub = (
-                    prev_c[(prev_c["brand"] == br) & (prev_c["campaign_name"] == cname)]
+                    prev_c[(prev_c["brand"] == br) & (prev_c["plataforma"] == plat) & (prev_c["campaign_name"] == cname)]
                     if not prev_c.empty
                     else prev_c
                 )
@@ -502,6 +679,7 @@ def main():
                 rows_camp.append(
                     {
                         "brand": br,
+                        "plataforma": plat,
                         "linea": classify_campaign_line(cname),
                         "campaign_name": cname,
                         "status": status,
@@ -527,6 +705,7 @@ def main():
             "ym": rec["ym"],
             "day": rec["day"],
             "brand": rec["brand"],
+            "plataforma": rec["plataforma"],
             "linea": rec["linea"],
             "campaign_name": rec["campaign_name"],
             "status": rec["status"],
@@ -547,6 +726,7 @@ def main():
             "generated_at": until_str,
             "meses_disponibles": meses_disponibles,
             "scopes": scopes,
+            "plataformas": sorted({r["plataforma"] for r in raw_records}) or ["Meta"],
             "lineas": ["Intermediación", "Crédito", "Venta", "Tapicería", "Pintura", "Otros"],
             "accounts_ok": accounts_ok,
             "accounts_failed": accounts_failed,
