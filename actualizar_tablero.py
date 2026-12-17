@@ -1,6 +1,7 @@
 import calendar
 import datetime as dt
 import json
+import csv
 import os
 import time
 import unicodedata
@@ -372,6 +373,63 @@ def fetch_tiktok_daily(adv_id: str, token: str, since_str: str, until_str: str) 
     return rows
 
 
+TIKTOK_CSV_FILE = os.path.join("tiktok", "tiktok_diario.csv")
+
+
+def load_tiktok_from_csv(tiktok_accounts, raw_records, accounts_ok, since_str, until_str):
+    if not os.path.exists(TIKTOK_CSV_FILE):
+        print(f"Aviso: no existe {TIKTOK_CSV_FILE}; aún no hay datos de TikTok.")
+        return
+    by_id = {a["advertiser_id"]: a for a in tiktok_accounts}
+    with open(TIKTOK_CSV_FILE, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    last_date = max((r.get("date", "") for r in rows), default="")
+    active_campaigns = {
+        (r.get("advertiser_id"), r.get("campaign_id") or r.get("campaign_name"))
+        for r in rows
+        if r.get("date") == last_date and float(r.get("spend") or 0) > 0
+    }
+    counts = {}
+    for r in rows:
+        acc = by_id.get(str(r.get("advertiser_id", "")).strip())
+        fecha_row = (r.get("date") or "")[:10]
+        if not acc or not fecha_row or not (since_str <= fecha_row <= until_str):
+            continue
+        cname = r.get("campaign_name") or "Sin nombre"
+        if acc["solo_campanas"] and not any(p in normalize_text(cname) for p in acc["solo_campanas"]):
+            continue
+        spend_val = round(float(r.get("spend") or 0), 2)
+        leads_val = int(float(r.get("conversions") or 0))
+        impr = int(float(r.get("impressions") or 0))
+        if spend_val == 0 and leads_val == 0 and impr == 0:
+            continue
+        cid = r.get("campaign_id") or cname
+        raw_records.append(
+            {
+                "fecha": fecha_row,
+                "ym": fecha_row[:7],
+                "day": int(fecha_row[8:10]),
+                "brand": acc["lugar"],
+                "plataforma": "TikTok",
+                "linea": classify_campaign_line(cname),
+                "campaign_id": f"tt_{cid}",
+                "campaign_name": cname,
+                "status": "ACTIVE" if (acc["advertiser_id"], cid) in active_campaigns else "PAUSED",
+                "daily_budget": 0.0,
+                "spend": spend_val,
+                "leads": leads_val,
+                "citas": 0,
+                "roas": 0.0,
+                "impressions": impr,
+                "clicks": int(float(r.get("clicks") or 0)),
+            }
+        )
+        counts[acc["lugar"]] = counts.get(acc["lugar"], 0) + 1
+    for acc in tiktok_accounts:
+        accounts_ok.append({"brand": acc["lugar"], "account_id": acc["advertiser_id"], "plataforma": "TikTok (correo)"})
+    print(f"TikTok desde correo ({TIKTOK_CSV_FILE}): {counts}")
+
+
 def main():
     hoy_quito = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
     since_str = "2026-08-01"
@@ -450,8 +508,8 @@ def main():
     tiktok_token = (os.environ.get("TIKTOK_ACCESS_TOKEN") or "").strip()
     tiktok_accounts = load_tiktok_accounts()
     if tiktok_accounts and not tiktok_token:
-        print("Aviso: falta el secreto TIKTOK_ACCESS_TOKEN; se omite TikTok.")
-        accounts_failed.append({"brand": "TikTok", "error": "Falta TIKTOK_ACCESS_TOKEN"})
+        # Sin token: se usan los reportes que TikTok envía por correo (ver tiktok_correo.py)
+        load_tiktok_from_csv(tiktok_accounts, raw_records, accounts_ok, since_str, until_str)
     elif tiktok_accounts:
         for acc in tiktok_accounts:
             adv_id, brand = acc["advertiser_id"], acc["lugar"]
