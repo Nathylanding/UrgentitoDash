@@ -250,15 +250,33 @@ def procesar_correos():
     return nuevos
 
 
+def archivos_de_reportes():
+    """Todos los reportes guardados: tiktok/reportes/ y cualquier carpeta 'tiktok'/'reportes'
+    del repo aunque su nombre tenga espacios de más (p. ej. 'tiktok / reportes /')."""
+    encontrados = []
+    for raiz, dirs, files in os.walk("."):
+        dirs[:] = [d for d in dirs if not d.startswith(".")]
+        partes = [p.strip().lower() for p in os.path.normpath(raiz).split(os.sep) if p.strip() not in ("", ".")]
+        if not partes or partes[0] != "tiktok":
+            continue
+        for fn in files:
+            if fn.strip() == "tiktok_diario.csv" and len(partes) == 1:
+                continue  # es la salida, no un reporte
+            if re.search(r"\.(csv|xlsx|zip)$", fn.strip(), re.I):
+                encontrados.append(os.path.join(raiz, fn))
+    # orden por nombre de archivo: el histórico (00000000_...) primero, lo más nuevo al final
+    return sorted(encontrados, key=lambda r: os.path.basename(r).strip())
+
+
 def consolidar():
-    """Junta los reportes de tiktok/reportes/ en un solo CSV sin duplicados (lo más nuevo gana)."""
+    """Junta los reportes en un solo CSV sin duplicados (lo más nuevo gana)."""
     datos = {}
-    if os.path.isdir(CARPETA_RAW):
-        for fn in sorted(os.listdir(CARPETA_RAW)):
-            with open(os.path.join(CARPETA_RAW, fn), "rb") as f:
-                filas = leer_archivo(fn, f.read())
-            for r in filas:
-                datos[(r["date"], r["advertiser_id"], r["campaign_id"] or r["campaign_name"])] = r
+    for ruta in archivos_de_reportes():
+        with open(ruta, "rb") as f:
+            filas = leer_archivo(os.path.basename(ruta).strip(), f.read())
+        log(f"  {ruta.strip()}: {len(filas)} filas")
+        for r in filas:
+            datos[(r["date"], r["advertiser_id"], r["campaign_id"] or r["campaign_name"])] = r
     filas = sorted(datos.values(), key=lambda r: (r["date"], r["advertiser_id"], r["campaign_name"]))
     os.makedirs(CARPETA, exist_ok=True)
     with open(SALIDA, "w", newline="", encoding="utf-8") as f:
