@@ -26,7 +26,16 @@ jobs:
 
       - name: Instalar dependencias
         run: |
-          pip install requests pandas
+          pip install requests pandas openpyxl
+
+      - name: Leer reportes de TikTok del correo
+        continue-on-error: true
+        env:
+          IMAP_USER: ${{ secrets.IMAP_USER }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+          IMAP_HOST: ${{ secrets.IMAP_HOST }}
+        run: |
+          python tiktok_correo.py
 
       - name: Ejecutar extracción y generar JSON
         env:
@@ -52,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tablero_leads_urgentito.json
+          git add tablero_leads_urgentito.json tiktok/
           if ! git diff --staged --quiet; then
             git commit -m "chore: actualizar tablero_leads_urgentito.json"
             git push
