@@ -172,10 +172,13 @@ def leer_archivo(nombre, data):
 def descargar_enlaces(cuerpo_html):
     """Si el reporte llega como enlace en el correo, intenta descargarlo."""
     archivos = []
-    for url in re.findall(r'href=["\'](https?://[^"\']+)["\']', cuerpo_html or ""):
-        u = url.replace("&amp;", "&")
-        if not re.search(r"(download|export|report|\.csv|\.xlsx|\.zip)", u, re.I):
+    enlaces = re.findall(r'<a[^>]+href=["\'](https?://[^"\']+)["\'][^>]*>(.*?)</a>', cuerpo_html or "", re.I | re.S)
+    # primero el botón "Download report", luego el resto
+    enlaces.sort(key=lambda e: 0 if re.search(r"download", re.sub(r"<[^>]+>", "", e[1]), re.I) else 1)
+    for url, etiqueta in enlaces:
+        if not re.search(r"download", re.sub(r"<[^>]+>", "", etiqueta), re.I) and not re.search(r"(download|export|\.csv|\.xlsx|\.zip)", url, re.I):
             continue
+        u = url.replace("&amp;", "&")
         if re.search(r"(unsubscribe|privacy|terms|help|facebook|instagram)", u, re.I):
             continue
         try:
@@ -184,8 +187,9 @@ def descargar_enlaces(cuerpo_html):
                 data = r.read()
                 ctype = r.headers.get("Content-Type", "")
                 disp = r.headers.get("Content-Disposition", "")
-            if "text/html" in ctype:
-                continue  # página web (p. ej. inicio de sesión), no el archivo
+            if "text/html" in ctype or data[:15].lstrip().lower().startswith((b"<!doctype", b"<html")):
+                log("  El enlace abre una página web (probablemente pide iniciar sesión), no el archivo.")
+                continue
             m = re.search(r'filename="?([^";]+)', disp)
             nombre = m.group(1) if m else ("reporte.zip" if "zip" in ctype else "reporte.xlsx" if "sheet" in ctype else "reporte.csv")
             archivos.append((nombre, data))
@@ -220,8 +224,6 @@ def procesar_correos():
         typ, msgdata = M.fetch(i, "(BODY.PEEK[])")
         msg = email.message_from_bytes(msgdata[0][1])
         asunto = dec(msg.get("Subject"))
-        if not re.search(r"(report|reporte|tablero)", asunto, re.I):
-            continue
         try:
             fecha_msg = email.utils.parsedate_to_datetime(msg.get("Date")).strftime("%Y%m%d_%H%M%S")
         except Exception:
@@ -233,6 +235,10 @@ def procesar_correos():
                 archivos.append((fn, parte.get_payload(decode=True)))
             elif parte.get_content_type() == "text/html" and not fn:
                 html += (parte.get_payload(decode=True) or b"").decode(parte.get_content_charset() or "utf-8", "ignore")
+        texto = re.sub(r"<[^>]+>", " ", html)
+        es_reporte = re.search(r"(report|reporte|tablero|报告)", asunto + " " + texto, re.I)
+        if not archivos and not es_reporte:
+            continue  # otro correo de TikTok (avisos, novedades), no es el reporte
         if not archivos:
             archivos = descargar_enlaces(html)
         if not archivos:
