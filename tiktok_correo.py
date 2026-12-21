@@ -200,8 +200,20 @@ def descargar_enlaces(cuerpo_html):
 
 
 def procesar_correos():
-    user = os.environ.get("IMAP_USER", "").strip()
-    pwd = os.environ.get("IMAP_PASSWORD", "")
+    user_raw = os.environ.get("IMAP_USER", "")
+    pwd_raw = os.environ.get("IMAP_PASSWORD", "")
+    user = user_raw.strip()
+    pwd = pwd_raw.strip("\r\n")
+    # Diagnóstico sin revelar los datos
+    if user_raw != user:
+        log("Aviso: IMAP_USER tenía espacios o saltos de línea al inicio/fin (se quitaron).")
+    if pwd_raw != pwd:
+        log("Aviso: IMAP_PASSWORD tenía un salto de línea al final (se quitó).")
+    if pwd != pwd.strip():
+        log("Aviso: IMAP_PASSWORD empieza o termina con un espacio. Revisa si es correcto.")
+    if "@" not in user:
+        log("Aviso: IMAP_USER no parece un correo completo (debe ser nombre@dominio).")
+    log(f"Usuario: {user[:2]}***@{user.split('@')[-1] if '@' in user else '?'} · contraseña de {len(pwd)} caracteres")
     if not user or not pwd:
         log("Faltan IMAP_USER / IMAP_PASSWORD: no se leen correos de TikTok.")
         return 0
@@ -212,7 +224,18 @@ def procesar_correos():
 
     log(f"Conectando al servidor de correo {host}:{port}…")
     M = imaplib.IMAP4_SSL(host, port)
-    M.login(user, pwd)
+    try:
+        M.login(user, pwd)
+    except imaplib.IMAP4.error as e1:
+        log(f"  LOGIN rechazado ({e1}); probando AUTHENTICATE PLAIN…")
+        M = imaplib.IMAP4_SSL(host, port)
+        try:
+            M.authenticate("PLAIN", lambda _: ("\0" + user + "\0" + pwd).encode("utf-8"))
+        except imaplib.IMAP4.error as e2:
+            raise RuntimeError(
+                f"{e2}. El servidor rechazó el usuario o la contraseña: revisa los secretos "
+                "IMAP_USER (correo completo) e IMAP_PASSWORD (la misma del webmail)."
+            )
     M.select("INBOX", readonly=True)
     desde = (datetime.now(timezone.utc) - timedelta(days=dias)).strftime("%d-%b-%Y")
     typ, data = M.search(None, f'(SINCE {desde} FROM "tiktok")')
