@@ -927,23 +927,23 @@
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 28,
-        "gasto_actual": 21101.22,
+        "gasto_actual": 21173.46,
         "gasto_mes_pasado": 19915.07,
         "var_gasto": {
-          "abs": 1186.15,
-          "pct": 6.0
+          "abs": 1258.39,
+          "pct": 6.3
         },
-        "leads_actual": 16018,
+        "leads_actual": 16088,
         "leads_mes_pasado": 16871,
         "var_leads": {
-          "abs": -853,
-          "pct": -5.1
+          "abs": -783,
+          "pct": -4.6
         },
-        "citas_actual": 407,
+        "citas_actual": 416,
         "citas_mes_pasado": 71,
         "var_citas": {
-          "abs": 336,
-          "pct": 473.2
+          "abs": 345,
+          "pct": 485.9
         },
         "compras_actual": 24,
         "compras_mes_pasado": 186,
@@ -961,23 +961,23 @@
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 28,
-        "gasto_actual": 5476.97,
+        "gasto_actual": 5495.52,
         "gasto_mes_pasado": 4453.76,
         "var_gasto": {
-          "abs": 1023.21,
-          "pct": 23.0
+          "abs": 1041.76,
+          "pct": 23.4
         },
-        "leads_actual": 2362,
+        "leads_actual": 2371,
         "leads_mes_pasado": 1655,
         "var_leads": {
-          "abs": 707,
-          "pct": 42.7
+          "abs": 716,
+          "pct": 43.3
         },
-        "citas_actual": 230,
+        "citas_actual": 234,
         "citas_mes_pasado": 71,
         "var_citas": {
-          "abs": 159,
-          "pct": 223.9
+          "abs": 163,
+          "pct": 229.6
         },
         "compras_actual": 13,
         "compras_mes_pasado": 0,
@@ -995,17 +995,17 @@
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 28,
-        "gasto_actual": 1838.72,
+        "gasto_actual": 1843.39,
         "gasto_mes_pasado": 1932.61,
         "var_gasto": {
-          "abs": -93.89,
-          "pct": -4.9
+          "abs": -89.22,
+          "pct": -4.6
         },
-        "leads_actual": 1411,
+        "leads_actual": 1414,
         "leads_mes_pasado": 1180,
         "var_leads": {
-          "abs": 231,
-          "pct": 19.6
+          "abs": 234,
+          "pct": 19.8
         },
         "citas_actual": 65,
         "citas_mes_pasado": 0,
@@ -1029,17 +1029,17 @@
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 28,
-        "gasto_actual": 1681.23,
+        "gasto_actual": 1683.01,
         "gasto_mes_pasado": 2931.11,
         "var_gasto": {
-          "abs": -1249.88,
+          "abs": -1248.1,
           "pct": -42.6
         },
-        "leads_actual": 1310,
+        "leads_actual": 1313,
         "leads_mes_pasado": 2040,
         "var_leads": {
-          "abs": -730,
-          "pct": -35.8
+          "abs": -727,
+          "pct": -35.6
         },
         "citas_actual": 0,
         "citas_mes_pasado": 0,
@@ -1063,22 +1063,22 @@
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 28,
-        "gasto_actual": 5202.58,
+        "gasto_actual": 5219.09,
         "gasto_mes_pasado": 5987.26,
         "var_gasto": {
-          "abs": -784.68,
-          "pct": -13.1
+          "abs": -768.17,
+          "pct": -12.8
         },
-        "leads_actual": 4588,
+        "leads_actual": 4602,
         "leads_mes_pasado": 6685,
         "var_leads": {
-          "abs": -2097,
-          "pct": -31.4
+          "abs": -2083,
+          "pct": -31.2
         },
-        "citas_actual": 112,
+        "citas_actual": 117,
         "citas_mes_pasado": 0,
         "var_citas": {
-          "abs": 112,
+          "abs": 117,
           "pct": null
         },
         "compras_actual": 0,
@@ -1097,17 +1097,17 @@
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 28,
-        "gasto_actual": 1903.0,
+        "gasto_actual": 1912.08,
         "gasto_mes_pasado": 784.98,
         "var_gasto": {
-          "abs": 1118.02,
-          "pct": 142.4
+          "abs": 1127.1,
+          "pct": 143.6
         },
-        "leads_actual": 1778,
+        "leads_actual": 1780,
         "leads_mes_pasado": 1429,
         "var_leads": {
-          "abs": 349,
-          "pct": 24.4
+          "abs": 351,
+          "pct": 24.6
         },
         "citas_actual": 0,
         "citas_mes_pasado": 0,
@@ -1131,17 +1131,17 @@
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 28,
-        "gasto_actual": 2309.38,
+        "gasto_actual": 2316.48,
         "gasto_mes_pasado": 1091.93,
         "var_gasto": {
-          "abs": 1217.45,
-          "pct": 111.5
+          "abs": 1224.55,
+          "pct": 112.1
         },
-        "leads_actual": 1307,
+        "leads_actual": 1318,
         "leads_mes_pasado": 1235,
         "var_leads": {
-          "abs": 72,
-          "pct": 5.8
+          "abs": 83,
+          "pct": 6.7
         },
         "citas_actual": 0,
         "citas_mes_pasado": 0,
@@ -1154,28 +1154,28 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 1.77,
+        "cpl_actual": 1.76,
         "cpl_mes_pasado": 0.88,
         "var_cpl": {
-          "abs": 0.89,
-          "pct": 101.1
+          "abs": 0.88,
+          "pct": 100.0
         }
       },
       "Urgentito Tumbaco": {
         "mes": "2026-12",
         "mes_anterior": "2026-11",
         "dias_comparados": 28,
-        "gasto_actual": 2689.34,
+        "gasto_actual": 2703.89,
         "gasto_mes_pasado": 2733.42,
         "var_gasto": {
-          "abs": -44.08,
-          "pct": -1.6
+          "abs": -29.53,
+          "pct": -1.1
         },
-        "leads_actual": 3262,
+        "leads_actual": 3290,
         "leads_mes_pasado": 2647,
         "var_leads": {
-          "abs": 615,
-          "pct": 23.2
+          "abs": 643,
+          "pct": 24.3
         },
         "citas_actual": 0,
         "citas_mes_pasado": 0,
@@ -4437,10 +4437,10 @@
       "scope": "Juntos",
       "leads": 602,
       "citas": 13,
-      "spend": 674.77,
+      "spend": 674.78,
       "cpl_diario": 1.12,
       "promedio_movil_7d": 542.86,
-      "impressions": 483205,
+      "impressions": 483206,
       "clicks": 6261,
       "fecha_mes_pasado": "2026-11-26",
       "leads_mes_pasado": 536,
@@ -4450,7 +4450,7 @@
       },
       "spend_mes_pasado": 637.42,
       "var_spend_vs_mes_pasado": {
-        "abs": 37.35,
+        "abs": 37.36,
         "pct": 5.9
       }
     },
@@ -4459,11 +4459,11 @@
       "scope": "Juntos",
       "leads": 617,
       "citas": 12,
-      "spend": 776.54,
+      "spend": 776.7,
       "cpl_diario": 1.26,
       "promedio_movil_7d": 566.29,
-      "impressions": 539777,
-      "clicks": 7233,
+      "impressions": 539838,
+      "clicks": 7237,
       "fecha_mes_pasado": "2026-11-27",
       "leads_mes_pasado": 543,
       "var_leads_vs_mes_pasado": {
@@ -4472,30 +4472,30 @@
       },
       "spend_mes_pasado": 681.24,
       "var_spend_vs_mes_pasado": {
-        "abs": 95.3,
+        "abs": 95.46,
         "pct": 14.0
       }
     },
     {
       "fecha": "2026-12-28",
       "scope": "Juntos",
-      "leads": 288,
-      "citas": 29,
-      "spend": 322.01,
-      "cpl_diario": 1.12,
-      "promedio_movil_7d": 519.71,
-      "impressions": 117532,
-      "clicks": 2592,
+      "leads": 358,
+      "citas": 38,
+      "spend": 394.08,
+      "cpl_diario": 1.1,
+      "promedio_movil_7d": 529.71,
+      "impressions": 147202,
+      "clicks": 3300,
       "fecha_mes_pasado": "2026-11-28",
       "leads_mes_pasado": 581,
       "var_leads_vs_mes_pasado": {
-        "abs": -293,
-        "pct": -50.4
+        "abs": -223,
+        "pct": -38.4
       },
       "spend_mes_pasado": 685.75,
       "var_spend_vs_mes_pasado": {
-        "abs": -363.74,
-        "pct": -53.0
+        "abs": -291.67,
+        "pct": -42.5
       }
     },
     {
@@ -7759,11 +7759,11 @@
       "scope": "Urgentito Talleres",
       "leads": 100,
       "citas": 9,
-      "spend": 214.2,
+      "spend": 214.24,
       "cpl_diario": 2.14,
       "promedio_movil_7d": 77.86,
-      "impressions": 116820,
-      "clicks": 1230,
+      "impressions": 116833,
+      "clicks": 1231,
       "fecha_mes_pasado": "2026-11-27",
       "leads_mes_pasado": 51,
       "var_leads_vs_mes_pasado": {
@@ -7772,30 +7772,30 @@
       },
       "spend_mes_pasado": 116.9,
       "var_spend_vs_mes_pasado": {
-        "abs": 97.3,
-        "pct": 83.2
+        "abs": 97.34,
+        "pct": 83.3
       }
     },
     {
       "fecha": "2026-12-28",
       "scope": "Urgentito Talleres",
-      "leads": 62,
-      "citas": 20,
-      "spend": 87.74,
-      "cpl_diario": 1.42,
-      "promedio_movil_7d": 74.29,
-      "impressions": 26412,
-      "clicks": 509,
+      "leads": 71,
+      "citas": 24,
+      "spend": 106.25,
+      "cpl_diario": 1.5,
+      "promedio_movil_7d": 75.57,
+      "impressions": 31882,
+      "clicks": 611,
       "fecha_mes_pasado": "2026-11-28",
       "leads_mes_pasado": 25,
       "var_leads_vs_mes_pasado": {
-        "abs": 37,
-        "pct": 148.0
+        "abs": 46,
+        "pct": 184.0
       },
       "spend_mes_pasado": 96.17,
       "var_spend_vs_mes_pasado": {
-        "abs": -8.43,
-        "pct": -8.8
+        "abs": 10.08,
+        "pct": 10.5
       }
     },
     {
@@ -11059,10 +11059,10 @@
       "scope": "Urgentito Ambato",
       "leads": 26,
       "citas": 0,
-      "spend": 41.77,
+      "spend": 41.78,
       "cpl_diario": 1.61,
       "promedio_movil_7d": 25.14,
-      "impressions": 49641,
+      "impressions": 49647,
       "clicks": 460,
       "fecha_mes_pasado": "2026-11-27",
       "leads_mes_pasado": 75,
@@ -11072,30 +11072,30 @@
       },
       "spend_mes_pasado": 88.87,
       "var_spend_vs_mes_pasado": {
-        "abs": -47.1,
+        "abs": -47.09,
         "pct": -53.0
       }
     },
     {
       "fecha": "2026-12-28",
       "scope": "Urgentito Ambato",
-      "leads": 6,
+      "leads": 9,
       "citas": 4,
-      "spend": 11.02,
-      "cpl_diario": 1.84,
-      "promedio_movil_7d": 22.0,
-      "impressions": 5867,
-      "clicks": 109,
+      "spend": 15.68,
+      "cpl_diario": 1.74,
+      "promedio_movil_7d": 22.43,
+      "impressions": 8606,
+      "clicks": 165,
       "fecha_mes_pasado": "2026-11-28",
       "leads_mes_pasado": 72,
       "var_leads_vs_mes_pasado": {
-        "abs": -66,
-        "pct": -91.7
+        "abs": -63,
+        "pct": -87.5
       },
       "spend_mes_pasado": 84.54,
       "var_spend_vs_mes_pasado": {
-        "abs": -73.52,
-        "pct": -87.0
+        "abs": -68.86,
+        "pct": -81.5
       }
     },
     {
@@ -14337,10 +14337,10 @@
       "scope": "Urgentito Ibarra",
       "leads": 32,
       "citas": 0,
-      "spend": 18.88,
+      "spend": 18.89,
       "cpl_diario": 0.59,
       "promedio_movil_7d": 23.29,
-      "impressions": 10070,
+      "impressions": 10071,
       "clicks": 287,
       "fecha_mes_pasado": "2026-11-26",
       "leads_mes_pasado": 58,
@@ -14350,7 +14350,7 @@
       },
       "spend_mes_pasado": 85.37,
       "var_spend_vs_mes_pasado": {
-        "abs": -66.49,
+        "abs": -66.48,
         "pct": -77.9
       }
     },
@@ -14359,10 +14359,10 @@
       "scope": "Urgentito Ibarra",
       "leads": 28,
       "citas": 0,
-      "spend": 16.54,
+      "spend": 16.56,
       "cpl_diario": 0.59,
       "promedio_movil_7d": 22.57,
-      "impressions": 10152,
+      "impressions": 10156,
       "clicks": 305,
       "fecha_mes_pasado": "2026-11-27",
       "leads_mes_pasado": 26,
@@ -14372,30 +14372,30 @@
       },
       "spend_mes_pasado": 70.28,
       "var_spend_vs_mes_pasado": {
-        "abs": -53.74,
-        "pct": -76.5
+        "abs": -53.72,
+        "pct": -76.4
       }
     },
     {
       "fecha": "2026-12-28",
       "scope": "Urgentito Ibarra",
-      "leads": 9,
+      "leads": 12,
       "citas": 0,
-      "spend": 7.34,
-      "cpl_diario": 0.82,
-      "promedio_movil_7d": 22.71,
-      "impressions": 4064,
-      "clicks": 109,
+      "spend": 9.09,
+      "cpl_diario": 0.76,
+      "promedio_movil_7d": 23.14,
+      "impressions": 5261,
+      "clicks": 144,
       "fecha_mes_pasado": "2026-11-28",
       "leads_mes_pasado": 103,
       "var_leads_vs_mes_pasado": {
-        "abs": -94,
-        "pct": -91.3
+        "abs": -91,
+        "pct": -88.3
       },
       "spend_mes_pasado": 122.57,
       "var_spend_vs_mes_pasado": {
-        "abs": -115.23,
-        "pct": -94.0
+        "abs": -113.48,
+        "pct": -92.6
       }
     },
     {
@@ -17659,11 +17659,11 @@
       "scope": "Urgentito Matriz",
       "leads": 176,
       "citas": 3,
-      "spend": 204.16,
+      "spend": 204.25,
       "cpl_diario": 1.16,
       "promedio_movil_7d": 143.71,
-      "impressions": 116434,
-      "clicks": 1942,
+      "impressions": 116450,
+      "clicks": 1945,
       "fecha_mes_pasado": "2026-11-27",
       "leads_mes_pasado": 206,
       "var_leads_vs_mes_pasado": {
@@ -17672,30 +17672,30 @@
       },
       "spend_mes_pasado": 202.02,
       "var_spend_vs_mes_pasado": {
-        "abs": 2.14,
+        "abs": 2.23,
         "pct": 1.1
       }
     },
     {
       "fecha": "2026-12-28",
       "scope": "Urgentito Matriz",
-      "leads": 95,
-      "citas": 5,
-      "spend": 101.86,
-      "cpl_diario": 1.07,
-      "promedio_movil_7d": 132.29,
-      "impressions": 34115,
-      "clicks": 777,
+      "leads": 109,
+      "citas": 10,
+      "spend": 118.28,
+      "cpl_diario": 1.09,
+      "promedio_movil_7d": 134.29,
+      "impressions": 40585,
+      "clicks": 929,
       "fecha_mes_pasado": "2026-11-28",
       "leads_mes_pasado": 223,
       "var_leads_vs_mes_pasado": {
-        "abs": -128,
-        "pct": -57.4
+        "abs": -114,
+        "pct": -51.1
       },
       "spend_mes_pasado": 192.83,
       "var_spend_vs_mes_pasado": {
-        "abs": -90.97,
-        "pct": -47.2
+        "abs": -74.55,
+        "pct": -38.7
       }
     },
     {
@@ -20962,7 +20962,7 @@
       "spend": 74.3,
       "cpl_diario": 1.86,
       "promedio_movil_7d": 37.71,
-      "impressions": 15740,
+      "impressions": 15741,
       "clicks": 329,
       "fecha_mes_pasado": "2026-11-27",
       "leads_mes_pasado": 0,
@@ -20979,22 +20979,22 @@
     {
       "fecha": "2026-12-28",
       "scope": "Urgentito Soluciona",
-      "leads": 19,
+      "leads": 21,
       "citas": 0,
-      "spend": 42.81,
-      "cpl_diario": 2.25,
-      "promedio_movil_7d": 31.43,
-      "impressions": 8507,
-      "clicks": 213,
+      "spend": 51.89,
+      "cpl_diario": 2.47,
+      "promedio_movil_7d": 31.71,
+      "impressions": 10687,
+      "clicks": 261,
       "fecha_mes_pasado": "2026-11-28",
       "leads_mes_pasado": 0,
       "var_leads_vs_mes_pasado": {
-        "abs": 19,
+        "abs": 21,
         "pct": null
       },
       "spend_mes_pasado": 0.0,
       "var_spend_vs_mes_pasado": {
-        "abs": 42.81,
+        "abs": 51.89,
         "pct": null
       }
     },
@@ -24262,7 +24262,7 @@
       "spend": 114.14,
       "cpl_diario": 1.5,
       "promedio_movil_7d": 57.86,
-      "impressions": 153146,
+      "impressions": 153162,
       "clicks": 1648,
       "fecha_mes_pasado": "2026-11-27",
       "leads_mes_pasado": 61,
@@ -24279,23 +24279,23 @@
     {
       "fecha": "2026-12-28",
       "scope": "Urgentito Manta",
-      "leads": 24,
+      "leads": 35,
       "citas": 0,
-      "spend": 31.81,
-      "cpl_diario": 1.33,
-      "promedio_movil_7d": 53.14,
-      "impressions": 19183,
-      "clicks": 401,
+      "spend": 38.91,
+      "cpl_diario": 1.11,
+      "promedio_movil_7d": 54.71,
+      "impressions": 23974,
+      "clicks": 506,
       "fecha_mes_pasado": "2026-11-28",
       "leads_mes_pasado": 46,
       "var_leads_vs_mes_pasado": {
-        "abs": -22,
-        "pct": -47.8
+        "abs": -11,
+        "pct": -23.9
       },
       "spend_mes_pasado": 68.73,
       "var_spend_vs_mes_pasado": {
-        "abs": -36.92,
-        "pct": -53.7
+        "abs": -29.82,
+        "pct": -43.4
       }
     },
     {
@@ -27562,7 +27562,7 @@
       "spend": 111.43,
       "cpl_diario": 0.65,
       "promedio_movil_7d": 201.43,
-      "impressions": 77844,
+      "impressions": 77849,
       "clicks": 1319,
       "fecha_mes_pasado": "2026-11-27",
       "leads_mes_pasado": 124,
@@ -27579,23 +27579,23 @@
     {
       "fecha": "2026-12-28",
       "scope": "Urgentito Tumbaco",
-      "leads": 73,
+      "leads": 101,
       "citas": 0,
-      "spend": 39.43,
-      "cpl_diario": 0.54,
-      "promedio_movil_7d": 183.86,
-      "impressions": 19384,
-      "clicks": 474,
+      "spend": 53.98,
+      "cpl_diario": 0.53,
+      "promedio_movil_7d": 187.86,
+      "impressions": 26207,
+      "clicks": 684,
       "fecha_mes_pasado": "2026-11-28",
       "leads_mes_pasado": 112,
       "var_leads_vs_mes_pasado": {
-        "abs": -39,
-        "pct": -34.8
+        "abs": -11,
+        "pct": -9.8
       },
       "spend_mes_pasado": 120.91,
       "var_spend_vs_mes_pasado": {
-        "abs": -81.48,
-        "pct": -67.4
+        "abs": -66.93,
+        "pct": -55.4
       }
     }
   ],
@@ -35398,17 +35398,17 @@
         "campaign_name": "[SMS Venta][Pintura completa][Call][Sept]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 1442.54,
+        "gasto_actual": 1449.53,
         "gasto_mes_pasado": 1089.3,
         "var_gasto": {
-          "abs": 353.24,
-          "pct": 32.4
+          "abs": 360.23,
+          "pct": 33.1
         },
-        "leads_actual": 676,
+        "leads_actual": 683,
         "leads_mes_pasado": 424,
         "var_leads": {
-          "abs": 252,
-          "pct": 59.4
+          "abs": 259,
+          "pct": 61.1
         },
         "citas_actual": 82,
         "citas_mes_pasado": 50,
@@ -35417,7 +35417,7 @@
         "valor_actual": 2413.04,
         "valor_mes_pasado": 0.0,
         "roas_actual": 15.69,
-        "cpl_actual": 2.13
+        "cpl_actual": 2.12
       },
       {
         "brand": "Urgentito Matriz",
@@ -35426,19 +35426,19 @@
         "campaign_name": "[Leads][Intermediación][UR Norte][Agosto]",
         "status": "ACTIVE",
         "daily_budget": 54.0,
-        "gasto_actual": 1413.21,
+        "gasto_actual": 1419.23,
         "gasto_mes_pasado": 1252.49,
         "var_gasto": {
-          "abs": 160.72,
-          "pct": 12.8
+          "abs": 166.74,
+          "pct": 13.3
         },
-        "leads_actual": 440,
+        "leads_actual": 442,
         "leads_mes_pasado": 401,
         "var_leads": {
-          "abs": 39,
-          "pct": 9.7
+          "abs": 41,
+          "pct": 10.2
         },
-        "citas_actual": 54,
+        "citas_actual": 58,
         "citas_mes_pasado": 0,
         "compras_actual": 0,
         "compras_mes_pasado": 0,
@@ -35454,11 +35454,11 @@
         "campaign_name": "[Intermediación][SMS][Calls][Agosto]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 1020.21,
+        "gasto_actual": 1023.98,
         "gasto_mes_pasado": 837.47,
         "var_gasto": {
-          "abs": 182.74,
-          "pct": 21.8
+          "abs": 186.51,
+          "pct": 22.3
         },
         "leads_actual": 675,
         "leads_mes_pasado": 506,
@@ -35466,14 +35466,14 @@
           "abs": 169,
           "pct": 33.4
         },
-        "citas_actual": 54,
+        "citas_actual": 55,
         "citas_mes_pasado": 0,
         "compras_actual": 0,
         "compras_mes_pasado": 0,
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 1.51
+        "cpl_actual": 1.52
       },
       {
         "brand": "Urgentito Matriz",
@@ -35482,17 +35482,17 @@
         "campaign_name": "[Leads][UR Norte][Crédito][Octubre]",
         "status": "ACTIVE",
         "daily_budget": 35.0,
-        "gasto_actual": 997.19,
+        "gasto_actual": 1000.56,
         "gasto_mes_pasado": 1114.96,
         "var_gasto": {
-          "abs": -117.77,
-          "pct": -10.6
+          "abs": -114.4,
+          "pct": -10.3
         },
-        "leads_actual": 1573,
+        "leads_actual": 1578,
         "leads_mes_pasado": 1894,
         "var_leads": {
-          "abs": -321,
-          "pct": -16.9
+          "abs": -316,
+          "pct": -16.7
         },
         "citas_actual": 0,
         "citas_mes_pasado": 0,
@@ -35510,11 +35510,11 @@
         "campaign_name": "[Formulario][Pintura][18-11-2026]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 993.58,
+        "gasto_actual": 995.03,
         "gasto_mes_pasado": 258.07,
         "var_gasto": {
-          "abs": 735.51,
-          "pct": 285.0
+          "abs": 736.96,
+          "pct": 285.6
         },
         "leads_actual": 346,
         "leads_mes_pasado": 93,
@@ -35522,14 +35522,14 @@
           "abs": 253,
           "pct": 272.0
         },
-        "citas_actual": 75,
+        "citas_actual": 77,
         "citas_mes_pasado": 15,
         "compras_actual": 6,
         "compras_mes_pasado": 0,
         "valor_actual": 3149.52,
         "valor_mes_pasado": 0.0,
         "roas_actual": 21.02,
-        "cpl_actual": 2.87
+        "cpl_actual": 2.88
       },
       {
         "brand": "Urgentito Talleres",
@@ -35538,10 +35538,10 @@
         "campaign_name": "[Formulario][Tapiceria][Sept]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 849.19,
+        "gasto_actual": 850.9,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 849.19,
+          "abs": 850.9,
           "pct": null
         },
         "leads_actual": 407,
@@ -35622,10 +35622,10 @@
         "campaign_name": "[SMS][INTERMEDIACION][DIC]",
         "status": "ACTIVE",
         "daily_budget": 30.0,
-        "gasto_actual": 761.49,
+        "gasto_actual": 765.76,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 761.49,
+          "abs": 765.76,
           "pct": null
         },
         "leads_actual": 396,
@@ -35641,7 +35641,7 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 1.92
+        "cpl_actual": 1.93
       },
       {
         "brand": "Urgentito Matriz",
@@ -35650,17 +35650,17 @@
         "campaign_name": "[ASESORES] [VENTAS][OCTUBRE]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 564.96,
+        "gasto_actual": 568.31,
         "gasto_mes_pasado": 827.17,
         "var_gasto": {
-          "abs": -262.21,
-          "pct": -31.7
+          "abs": -258.86,
+          "pct": -31.3
         },
-        "leads_actual": 928,
+        "leads_actual": 935,
         "leads_mes_pasado": 1269,
         "var_leads": {
-          "abs": -341,
-          "pct": -26.9
+          "abs": -334,
+          "pct": -26.3
         },
         "citas_actual": 4,
         "citas_mes_pasado": 0,
@@ -35818,11 +35818,11 @@
         "campaign_name": "🟢 [INTERMEDIACION][FORMULARIO][NOV]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 490.39,
+        "gasto_actual": 492.6,
         "gasto_mes_pasado": 782.42,
         "var_gasto": {
-          "abs": -292.03,
-          "pct": -37.3
+          "abs": -289.82,
+          "pct": -37.0
         },
         "leads_actual": 125,
         "leads_mes_pasado": 238,
@@ -35837,7 +35837,7 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 3.92
+        "cpl_actual": 3.94
       },
       {
         "brand": "Urgentito Soluciona",
@@ -35846,16 +35846,16 @@
         "campaign_name": "[Leads][Intermediaci tu auto][Oct]",
         "status": "ACTIVE",
         "daily_budget": 20.0,
-        "gasto_actual": 489.35,
+        "gasto_actual": 491.91,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 489.35,
+          "abs": 491.91,
           "pct": null
         },
-        "leads_actual": 166,
+        "leads_actual": 168,
         "leads_mes_pasado": 0,
         "var_leads": {
-          "abs": 166,
+          "abs": 168,
           "pct": null
         },
         "citas_actual": 0,
@@ -35865,7 +35865,35 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 2.95
+        "cpl_actual": 2.93
+      },
+      {
+        "brand": "Urgentito Manta",
+        "plataforma": "Meta",
+        "linea": "Crédito",
+        "campaign_name": "URG | DIC26 | CREDITO | LEADS",
+        "status": "ACTIVE",
+        "daily_budget": 0.0,
+        "gasto_actual": 472.42,
+        "gasto_mes_pasado": 0.0,
+        "var_gasto": {
+          "abs": 472.42,
+          "pct": null
+        },
+        "leads_actual": 379,
+        "leads_mes_pasado": 0,
+        "var_leads": {
+          "abs": 379,
+          "pct": null
+        },
+        "citas_actual": 0,
+        "citas_mes_pasado": 0,
+        "compras_actual": 0,
+        "compras_mes_pasado": 0,
+        "valor_actual": 0.0,
+        "valor_mes_pasado": 0.0,
+        "roas_actual": 0.0,
+        "cpl_actual": 1.25
       },
       {
         "brand": "Urgentito Soluciona",
@@ -35896,45 +35924,17 @@
         "cpl_actual": 0.53
       },
       {
-        "brand": "Urgentito Manta",
-        "plataforma": "Meta",
-        "linea": "Crédito",
-        "campaign_name": "URG | DIC26 | CREDITO | LEADS",
-        "status": "ACTIVE",
-        "daily_budget": 0.0,
-        "gasto_actual": 469.0,
-        "gasto_mes_pasado": 0.0,
-        "var_gasto": {
-          "abs": 469.0,
-          "pct": null
-        },
-        "leads_actual": 374,
-        "leads_mes_pasado": 0,
-        "var_leads": {
-          "abs": 374,
-          "pct": null
-        },
-        "citas_actual": 0,
-        "citas_mes_pasado": 0,
-        "compras_actual": 0,
-        "compras_mes_pasado": 0,
-        "valor_actual": 0.0,
-        "valor_mes_pasado": 0.0,
-        "roas_actual": 0.0,
-        "cpl_actual": 1.25
-      },
-      {
         "brand": "Urgentito Tumbaco",
         "plataforma": "Meta",
         "linea": "Otros",
         "campaign_name": "[Leads][Intermediació][videos asesores][Sept]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 416.43,
+        "gasto_actual": 418.1,
         "gasto_mes_pasado": 409.38,
         "var_gasto": {
-          "abs": 7.05,
-          "pct": 1.7
+          "abs": 8.72,
+          "pct": 2.1
         },
         "leads_actual": 82,
         "leads_mes_pasado": 73,
@@ -35949,7 +35949,7 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 5.08
+        "cpl_actual": 5.1
       },
       {
         "brand": "Urgentito Talleres",
@@ -35958,26 +35958,26 @@
         "campaign_name": "[SMS][TAPICERIA][DIC 26]",
         "status": "ACTIVE",
         "daily_budget": 18.0,
-        "gasto_actual": 412.97,
+        "gasto_actual": 415.56,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 412.97,
+          "abs": 415.56,
           "pct": null
         },
-        "leads_actual": 286,
+        "leads_actual": 287,
         "leads_mes_pasado": 0,
         "var_leads": {
-          "abs": 286,
+          "abs": 287,
           "pct": null
         },
-        "citas_actual": 16,
+        "citas_actual": 17,
         "citas_mes_pasado": 0,
         "compras_actual": 0,
         "compras_mes_pasado": 0,
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 1.44
+        "cpl_actual": 1.45
       },
       {
         "brand": "Urgentito Talleres",
@@ -35986,11 +35986,11 @@
         "campaign_name": "[SMS][Pintura][REMARKETING][AUTOCOLORFEST]",
         "status": "ACTIVE",
         "daily_budget": 15.0,
-        "gasto_actual": 410.14,
+        "gasto_actual": 412.47,
         "gasto_mes_pasado": 75.0,
         "var_gasto": {
-          "abs": 335.14,
-          "pct": 446.9
+          "abs": 337.47,
+          "pct": 450.0
         },
         "leads_actual": 217,
         "leads_mes_pasado": 30,
@@ -35998,14 +35998,14 @@
           "abs": 187,
           "pct": 623.3
         },
-        "citas_actual": 39,
+        "citas_actual": 40,
         "citas_mes_pasado": 0,
         "compras_actual": 2,
         "compras_mes_pasado": 0,
         "valor_actual": 1097.41,
         "valor_mes_pasado": 0.0,
         "roas_actual": 45.4,
-        "cpl_actual": 1.89
+        "cpl_actual": 1.9
       },
       {
         "brand": "Urgentito Tumbaco",
@@ -36014,17 +36014,17 @@
         "campaign_name": "[WHATSAPP][VENTAS][ASESORES][NOV]",
         "status": "ACTIVE",
         "daily_budget": 20.0,
-        "gasto_actual": 395.11,
+        "gasto_actual": 401.98,
         "gasto_mes_pasado": 223.63,
         "var_gasto": {
-          "abs": 171.48,
-          "pct": 76.7
+          "abs": 178.35,
+          "pct": 79.8
         },
-        "leads_actual": 1270,
+        "leads_actual": 1283,
         "leads_mes_pasado": 539,
         "var_leads": {
-          "abs": 731,
-          "pct": 135.6
+          "abs": 744,
+          "pct": 138.0
         },
         "citas_actual": 0,
         "citas_mes_pasado": 0,
@@ -36070,11 +36070,11 @@
         "campaign_name": "[SMS][Intermediación][Ur Tumbaco][Oct]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 365.25,
+        "gasto_actual": 367.37,
         "gasto_mes_pasado": 352.62,
         "var_gasto": {
-          "abs": 12.63,
-          "pct": 3.6
+          "abs": 14.75,
+          "pct": 4.2
         },
         "leads_actual": 170,
         "leads_mes_pasado": 102,
@@ -36089,7 +36089,7 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 2.15
+        "cpl_actual": 2.16
       },
       {
         "brand": "Urgentito Manta",
@@ -36098,16 +36098,16 @@
         "campaign_name": "URG | DIC26 | VENTA FORM | LEADS",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 356.55,
+        "gasto_actual": 357.7,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 356.55,
+          "abs": 357.7,
           "pct": null
         },
-        "leads_actual": 217,
+        "leads_actual": 219,
         "leads_mes_pasado": 0,
         "var_leads": {
-          "abs": 217,
+          "abs": 219,
           "pct": null
         },
         "citas_actual": 0,
@@ -36117,7 +36117,7 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 1.64
+        "cpl_actual": 1.63
       },
       {
         "brand": "Urgentito Ambato",
@@ -36182,10 +36182,10 @@
         "campaign_name": "[EMB][INTERMEDIACION][UR IBARRA][DIC26]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 283.58,
+        "gasto_actual": 284.46,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 283.58,
+          "abs": 284.46,
           "pct": null
         },
         "leads_actual": 50,
@@ -36201,7 +36201,7 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 5.67
+        "cpl_actual": 5.69
       },
       {
         "brand": "Urgentito Talleres",
@@ -36238,17 +36238,17 @@
         "campaign_name": "[SMS][VENTAS][AMBATO][NOV]",
         "status": "ACTIVE",
         "daily_budget": 7.0,
-        "gasto_actual": 247.71,
+        "gasto_actual": 249.76,
         "gasto_mes_pasado": 80.91,
         "var_gasto": {
-          "abs": 166.8,
-          "pct": 206.2
+          "abs": 168.85,
+          "pct": 208.7
         },
-        "leads_actual": 592,
+        "leads_actual": 594,
         "leads_mes_pasado": 310,
         "var_leads": {
-          "abs": 282,
-          "pct": 91.0
+          "abs": 284,
+          "pct": 91.6
         },
         "citas_actual": 7,
         "citas_mes_pasado": 0,
@@ -36266,17 +36266,17 @@
         "campaign_name": "[LEADS][VENTAS][CREDITO][URG AMBATO][NOV]",
         "status": "ACTIVE",
         "daily_budget": 4.5,
-        "gasto_actual": 235.19,
+        "gasto_actual": 235.6,
         "gasto_mes_pasado": 205.76,
         "var_gasto": {
-          "abs": 29.43,
-          "pct": 14.3
+          "abs": 29.84,
+          "pct": 14.5
         },
-        "leads_actual": 287,
+        "leads_actual": 288,
         "leads_mes_pasado": 116,
         "var_leads": {
-          "abs": 171,
-          "pct": 147.4
+          "abs": 172,
+          "pct": 148.3
         },
         "citas_actual": 9,
         "citas_mes_pasado": 0,
@@ -36322,16 +36322,16 @@
         "campaign_name": "[Formulario][Reclutamiento Asesores][Dic]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 213.1,
+        "gasto_actual": 216.55,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 213.1,
+          "abs": 216.55,
           "pct": null
         },
-        "leads_actual": 776,
+        "leads_actual": 789,
         "leads_mes_pasado": 0,
         "var_leads": {
-          "abs": 776,
+          "abs": 789,
           "pct": null
         },
         "citas_actual": 0,
@@ -36378,10 +36378,10 @@
         "campaign_name": "[SMS][Autos Navidad]",
         "status": "ACTIVE",
         "daily_budget": 10.0,
-        "gasto_actual": 181.16,
+        "gasto_actual": 183.41,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 181.16,
+          "abs": 183.41,
           "pct": null
         },
         "leads_actual": 324,
@@ -36397,7 +36397,7 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 0.56
+        "cpl_actual": 0.57
       },
       {
         "brand": "Urgentito Ibarra",
@@ -36462,16 +36462,16 @@
         "campaign_name": "[SMS][Pintura][Captación][DIC II]",
         "status": "ACTIVE",
         "daily_budget": 25.0,
-        "gasto_actual": 155.82,
+        "gasto_actual": 159.3,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 155.82,
+          "abs": 159.3,
           "pct": null
         },
-        "leads_actual": 79,
+        "leads_actual": 80,
         "leads_mes_pasado": 0,
         "var_leads": {
-          "abs": 79,
+          "abs": 80,
           "pct": null
         },
         "citas_actual": 10,
@@ -36481,7 +36481,35 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 1.97
+        "cpl_actual": 1.99
+      },
+      {
+        "brand": "Urgentito Tumbaco",
+        "plataforma": "Meta",
+        "linea": "Crédito",
+        "campaign_name": "[Leads][Crédito][Dic]",
+        "status": "ACTIVE",
+        "daily_budget": 5.0,
+        "gasto_actual": 138.63,
+        "gasto_mes_pasado": 0.0,
+        "var_gasto": {
+          "abs": 138.63,
+          "pct": null
+        },
+        "leads_actual": 415,
+        "leads_mes_pasado": 0,
+        "var_leads": {
+          "abs": 415,
+          "pct": null
+        },
+        "citas_actual": 0,
+        "citas_mes_pasado": 0,
+        "compras_actual": 0,
+        "compras_mes_pasado": 0,
+        "valor_actual": 0.0,
+        "valor_mes_pasado": 0.0,
+        "roas_actual": 0.0,
+        "cpl_actual": 0.33
       },
       {
         "brand": "Urgentito Ibarra",
@@ -36510,34 +36538,6 @@
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
         "cpl_actual": 0.7
-      },
-      {
-        "brand": "Urgentito Tumbaco",
-        "plataforma": "Meta",
-        "linea": "Crédito",
-        "campaign_name": "[Leads][Crédito][Dic]",
-        "status": "ACTIVE",
-        "daily_budget": 5.0,
-        "gasto_actual": 138.19,
-        "gasto_mes_pasado": 0.0,
-        "var_gasto": {
-          "abs": 138.19,
-          "pct": null
-        },
-        "leads_actual": 413,
-        "leads_mes_pasado": 0,
-        "var_leads": {
-          "abs": 413,
-          "pct": null
-        },
-        "citas_actual": 0,
-        "citas_mes_pasado": 0,
-        "compras_actual": 0,
-        "compras_mes_pasado": 0,
-        "valor_actual": 0.0,
-        "valor_mes_pasado": 0.0,
-        "roas_actual": 0.0,
-        "cpl_actual": 0.33
       },
       {
         "brand": "Urgentito Talleres",
@@ -36574,16 +36574,16 @@
         "campaign_name": "[EMB][CREDITO-FORM][UR IBARRA][DIC26]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 120.86,
+        "gasto_actual": 121.47,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 120.86,
+          "abs": 121.47,
           "pct": null
         },
-        "leads_actual": 291,
+        "leads_actual": 294,
         "leads_mes_pasado": 0,
         "var_leads": {
-          "abs": 291,
+          "abs": 294,
           "pct": null
         },
         "citas_actual": 0,
@@ -36593,7 +36593,7 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 0.42
+        "cpl_actual": 0.41
       },
       {
         "brand": "Urgentito Manta",
@@ -36602,16 +36602,16 @@
         "campaign_name": "URG | DIC26 | VENTA WS | LEADS",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 106.72,
+        "gasto_actual": 107.55,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 106.72,
+          "abs": 107.55,
           "pct": null
         },
-        "leads_actual": 73,
+        "leads_actual": 75,
         "leads_mes_pasado": 0,
         "var_leads": {
-          "abs": 73,
+          "abs": 75,
           "pct": null
         },
         "citas_actual": 0,
@@ -36621,7 +36621,7 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 1.46
+        "cpl_actual": 1.43
       },
       {
         "brand": "Urgentito Manta",
@@ -36658,16 +36658,16 @@
         "campaign_name": "URG | DIC26 | COMPRA-INTER | LEADS OK | NUM STEF|",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 90.79,
+        "gasto_actual": 91.98,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 90.79,
+          "abs": 91.98,
           "pct": null
         },
-        "leads_actual": 55,
+        "leads_actual": 56,
         "leads_mes_pasado": 0,
         "var_leads": {
-          "abs": 55,
+          "abs": 56,
           "pct": null
         },
         "citas_actual": 0,
@@ -36677,7 +36677,7 @@
         "valor_actual": 0.0,
         "valor_mes_pasado": 0.0,
         "roas_actual": 0.0,
-        "cpl_actual": 1.65
+        "cpl_actual": 1.64
       },
       {
         "brand": "Urgentito Tumbaco",
@@ -36714,10 +36714,10 @@
         "campaign_name": "[EMB][VENTAS-WA][UR IBARRA][DIC26]",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 64.25,
+        "gasto_actual": 64.54,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 64.25,
+          "abs": 64.54,
           "pct": null
         },
         "leads_actual": 140,
@@ -36798,16 +36798,16 @@
         "campaign_name": "URG | DIC26 | RECLUTAMIENTO | LEADS",
         "status": "ACTIVE",
         "daily_budget": 0.0,
-        "gasto_actual": 19.27,
+        "gasto_actual": 19.78,
         "gasto_mes_pasado": 0.0,
         "var_gasto": {
-          "abs": 19.27,
+          "abs": 19.78,
           "pct": null
         },
-        "leads_actual": 32,
+        "leads_actual": 33,
         "leads_mes_pasado": 0,
         "var_leads": {
-          "abs": 32,
+          "abs": 33,
           "pct": null
         },
         "citas_actual": 0,
@@ -49461,7 +49461,7 @@
       "campaign_name": "[Formulario][Tapiceria][Sept]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 32.89,
+      "spend": 32.9,
       "leads": 16,
       "citas": 0,
       "compras": 0,
@@ -49495,7 +49495,7 @@
       "campaign_name": "[SMS][Pintura][REMARKETING][AUTOCOLORFEST]",
       "status": "ACTIVE",
       "daily_budget": 15.0,
-      "spend": 16.52,
+      "spend": 16.53,
       "leads": 10,
       "citas": 2,
       "compras": 0,
@@ -49529,7 +49529,7 @@
       "campaign_name": "[SMS][Pintura][Captación][DIC II]",
       "status": "ACTIVE",
       "daily_budget": 25.0,
-      "spend": 30.23,
+      "spend": 30.25,
       "leads": 20,
       "citas": 2,
       "compras": 0,
@@ -49546,8 +49546,8 @@
       "campaign_name": "[SMS Venta][Pintura completa][Call][Sept]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 25.51,
-      "leads": 25,
+      "spend": 32.5,
+      "leads": 32,
       "citas": 10,
       "compras": 0,
       "valor": 0.0,
@@ -49563,7 +49563,7 @@
       "campaign_name": "[Formulario][Tapiceria][Sept]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 16.12,
+      "spend": 17.82,
       "leads": 9,
       "citas": 4,
       "compras": 0,
@@ -49580,9 +49580,9 @@
       "campaign_name": "[Formulario][Pintura][18-11-2026]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 13.39,
+      "spend": 14.84,
       "leads": 4,
-      "citas": 2,
+      "citas": 4,
       "compras": 0,
       "valor": 0.0,
       "roas": 0.0
@@ -49597,9 +49597,9 @@
       "campaign_name": "[SMS][Pintura][REMARKETING][AUTOCOLORFEST]",
       "status": "ACTIVE",
       "daily_budget": 15.0,
-      "spend": 8.73,
+      "spend": 11.05,
       "leads": 2,
-      "citas": 0,
+      "citas": 1,
       "compras": 0,
       "valor": 0.0,
       "roas": 0.0
@@ -49614,9 +49614,9 @@
       "campaign_name": "[SMS][TAPICERIA][DIC 26]",
       "status": "ACTIVE",
       "daily_budget": 18.0,
-      "spend": 11.52,
-      "leads": 10,
-      "citas": 2,
+      "spend": 14.11,
+      "leads": 11,
+      "citas": 3,
       "compras": 0,
       "valor": 0.0,
       "roas": 0.0
@@ -49631,8 +49631,8 @@
       "campaign_name": "[SMS][Pintura][Captación][DIC II]",
       "status": "ACTIVE",
       "daily_budget": 25.0,
-      "spend": 12.47,
-      "leads": 12,
+      "spend": 15.93,
+      "leads": 13,
       "citas": 2,
       "compras": 0,
       "valor": 0.0,
@@ -56652,7 +56652,7 @@
       "campaign_name": "[LEADS][VENTAS][CREDITO][URG AMBATO][NOV]",
       "status": "ACTIVE",
       "daily_budget": 4.5,
-      "spend": 5.53,
+      "spend": 5.54,
       "leads": 10,
       "citas": 0,
       "compras": 0,
@@ -56686,7 +56686,7 @@
       "campaign_name": "🟢 [INTERMEDIACION][FORMULARIO][NOV]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 6.47,
+      "spend": 8.68,
       "leads": 0,
       "citas": 3,
       "compras": 0,
@@ -56703,8 +56703,8 @@
       "campaign_name": "[LEADS][VENTAS][CREDITO][URG AMBATO][NOV]",
       "status": "ACTIVE",
       "daily_budget": 4.5,
-      "spend": 1.98,
-      "leads": 4,
+      "spend": 2.38,
+      "leads": 5,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -56720,8 +56720,8 @@
       "campaign_name": "[SMS][VENTAS][AMBATO][NOV]",
       "status": "ACTIVE",
       "daily_budget": 7.0,
-      "spend": 2.57,
-      "leads": 2,
+      "spend": 4.62,
+      "leads": 4,
       "citas": 1,
       "compras": 0,
       "valor": 0.0,
@@ -62330,7 +62330,7 @@
       "campaign_name": "[EMB][CREDITO-FORM][UR IBARRA][DIC26]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 6.48,
+      "spend": 6.49,
       "leads": 19,
       "citas": 0,
       "compras": 0,
@@ -62364,7 +62364,7 @@
       "campaign_name": "[EMB][INTERMEDIACION][UR IBARRA][DIC26]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 7.93,
+      "spend": 7.95,
       "leads": 5,
       "citas": 0,
       "compras": 0,
@@ -62415,7 +62415,7 @@
       "campaign_name": "[EMB][INTERMEDIACION][UR IBARRA][DIC26]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 4.57,
+      "spend": 5.43,
       "leads": 1,
       "citas": 0,
       "compras": 0,
@@ -62432,8 +62432,8 @@
       "campaign_name": "[EMB][CREDITO-FORM][UR IBARRA][DIC26]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 1.59,
-      "leads": 3,
+      "spend": 2.19,
+      "leads": 6,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -62449,7 +62449,7 @@
       "campaign_name": "[EMB][VENTAS-WA][UR IBARRA][DIC26]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 1.18,
+      "spend": 1.47,
       "leads": 5,
       "citas": 0,
       "compras": 0,
@@ -74417,7 +74417,7 @@
       "campaign_name": "[Intermediación][SMS][Calls][Agosto]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 50.41,
+      "spend": 50.42,
       "leads": 41,
       "citas": 0,
       "compras": 0,
@@ -74434,7 +74434,7 @@
       "campaign_name": "[Leads][Intermediación][UR Norte][Agosto]",
       "status": "ACTIVE",
       "daily_budget": 54.0,
-      "spend": 61.19,
+      "spend": 61.21,
       "leads": 14,
       "citas": 3,
       "compras": 0,
@@ -74451,7 +74451,7 @@
       "campaign_name": "[Leads][UR Norte][Crédito][Octubre]",
       "status": "ACTIVE",
       "daily_budget": 35.0,
-      "spend": 39.41,
+      "spend": 39.47,
       "leads": 79,
       "citas": 0,
       "compras": 0,
@@ -74502,9 +74502,9 @@
       "campaign_name": "[Intermediación][SMS][Calls][Agosto]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 32.75,
+      "spend": 36.51,
       "leads": 19,
-      "citas": 1,
+      "citas": 2,
       "compras": 0,
       "valor": 0.0,
       "roas": 0.0
@@ -74519,9 +74519,9 @@
       "campaign_name": "[Leads][Intermediación][UR Norte][Agosto]",
       "status": "ACTIVE",
       "daily_budget": 54.0,
-      "spend": 32.23,
-      "leads": 11,
-      "citas": 4,
+      "spend": 38.23,
+      "leads": 13,
+      "citas": 8,
       "compras": 0,
       "valor": 0.0,
       "roas": 0.0
@@ -74536,8 +74536,8 @@
       "campaign_name": "[Leads][UR Norte][Crédito][Octubre]",
       "status": "ACTIVE",
       "daily_budget": 35.0,
-      "spend": 18.6,
-      "leads": 38,
+      "spend": 21.91,
+      "leads": 43,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -74553,8 +74553,8 @@
       "campaign_name": "[ASESORES] [VENTAS][OCTUBRE]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 18.28,
-      "leads": 27,
+      "spend": 21.63,
+      "leads": 34,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -80826,8 +80826,8 @@
       "campaign_name": "[Leads][Intermediaci tu auto][Oct]",
       "status": "ACTIVE",
       "daily_budget": 20.0,
-      "spend": 11.37,
-      "leads": 3,
+      "spend": 13.93,
+      "leads": 5,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -80843,7 +80843,7 @@
       "campaign_name": "[SMS][INTERMEDIACION][DIC]",
       "status": "ACTIVE",
       "daily_budget": 30.0,
-      "spend": 25.2,
+      "spend": 29.47,
       "leads": 12,
       "citas": 0,
       "compras": 0,
@@ -80860,7 +80860,7 @@
       "campaign_name": "[SMS][Autos Navidad]",
       "status": "ACTIVE",
       "daily_budget": 10.0,
-      "spend": 6.24,
+      "spend": 8.49,
       "leads": 4,
       "citas": 0,
       "compras": 0,
@@ -92658,8 +92658,8 @@
       "campaign_name": "URG | DIC26 | VENTA FORM | LEADS",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 6.91,
-      "leads": 6,
+      "spend": 8.06,
+      "leads": 8,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -92675,8 +92675,8 @@
       "campaign_name": "URG | DIC26 | CREDITO | LEADS",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 11.24,
-      "leads": 11,
+      "spend": 14.66,
+      "leads": 16,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -92692,8 +92692,8 @@
       "campaign_name": "URG | DIC26 | VENTA WS | LEADS",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 3.86,
-      "leads": 2,
+      "spend": 4.69,
+      "leads": 4,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -92709,8 +92709,8 @@
       "campaign_name": "URG | DIC26 | COMPRA-INTER | LEADS OK | NUM STEF|",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 5.52,
-      "leads": 4,
+      "spend": 6.71,
+      "leads": 5,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -92726,8 +92726,8 @@
       "campaign_name": "URG | DIC26 | RECLUTAMIENTO | LEADS",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 4.28,
-      "leads": 1,
+      "spend": 4.79,
+      "leads": 2,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -104745,7 +104745,7 @@
       "campaign_name": "[Leads][Intermediació][videos asesores][Sept]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 7.99,
+      "spend": 9.66,
       "leads": 1,
       "citas": 0,
       "compras": 0,
@@ -104762,7 +104762,7 @@
       "campaign_name": "[SMS][Intermediación][Ur Tumbaco][Oct]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 8.51,
+      "spend": 10.63,
       "leads": 2,
       "citas": 0,
       "compras": 0,
@@ -104779,8 +104779,8 @@
       "campaign_name": "[WHATSAPP][VENTAS][ASESORES][NOV]",
       "status": "ACTIVE",
       "daily_budget": 20.0,
-      "spend": 6.01,
-      "leads": 12,
+      "spend": 12.88,
+      "leads": 25,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -104796,8 +104796,8 @@
       "campaign_name": "[Leads][Crédito][Dic]",
       "status": "ACTIVE",
       "daily_budget": 5.0,
-      "spend": 2.9,
-      "leads": 13,
+      "spend": 3.34,
+      "leads": 15,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -104813,8 +104813,8 @@
       "campaign_name": "[Formulario][Reclutamiento Asesores][Dic]",
       "status": "ACTIVE",
       "daily_budget": 0.0,
-      "spend": 14.02,
-      "leads": 45,
+      "spend": 17.47,
+      "leads": 58,
       "citas": 0,
       "compras": 0,
       "valor": 0.0,
@@ -135291,7 +135291,7 @@
       "telefono": "",
       "asesora": "Gabriela",
       "compartido": true,
-      "spend": 10.59,
+      "spend": 10.6,
       "leads": 5
     },
     {
@@ -135339,7 +135339,7 @@
       "telefono": "988389358",
       "asesora": "Vanesa",
       "compartido": false,
-      "spend": 16.52,
+      "spend": 16.53,
       "leads": 10
     },
     {
@@ -135387,7 +135387,7 @@
       "telefono": "999658777",
       "asesora": "Gabriela",
       "compartido": false,
-      "spend": 30.23,
+      "spend": 30.25,
       "leads": 20
     },
     {
@@ -135423,8 +135423,8 @@
       "telefono": "988389358",
       "asesora": "Vanesa",
       "compartido": false,
-      "spend": 6.14,
-      "leads": 4
+      "spend": 7.5,
+      "leads": 7
     },
     {
       "fecha": "2026-12-28",
@@ -135435,8 +135435,8 @@
       "telefono": "988389358",
       "asesora": "Vanesa",
       "compartido": false,
-      "spend": 3.66,
-      "leads": 4
+      "spend": 4.77,
+      "leads": 5
     },
     {
       "fecha": "2026-12-28",
@@ -135447,7 +135447,7 @@
       "telefono": "",
       "asesora": "Gabriela",
       "compartido": true,
-      "spend": 5.41,
+      "spend": 5.92,
       "leads": 3
     },
     {
@@ -135459,7 +135459,7 @@
       "telefono": "",
       "asesora": "Vanesa",
       "compartido": true,
-      "spend": 5.4,
+      "spend": 5.93,
       "leads": 4
     },
     {
@@ -135471,7 +135471,7 @@
       "telefono": "",
       "asesora": "Gabriela",
       "compartido": true,
-      "spend": 2.65,
+      "spend": 2.98,
       "leads": 1
     },
     {
@@ -135483,7 +135483,7 @@
       "telefono": "",
       "asesora": "Vanesa",
       "compartido": true,
-      "spend": 2.66,
+      "spend": 2.99,
       "leads": 1
     },
     {
@@ -135495,7 +135495,7 @@
       "telefono": "988389358",
       "asesora": "Vanesa",
       "compartido": false,
-      "spend": 8.73,
+      "spend": 11.05,
       "leads": 2
     },
     {
@@ -135507,7 +135507,7 @@
       "telefono": "",
       "asesora": "Gabriela",
       "compartido": true,
-      "spend": 6.7,
+      "spend": 7.42,
       "leads": 2
     },
     {
@@ -135519,7 +135519,7 @@
       "telefono": "",
       "asesora": "Vanesa",
       "compartido": true,
-      "spend": 6.69,
+      "spend": 7.42,
       "leads": 2
     },
     {
@@ -135531,8 +135531,8 @@
       "telefono": "988389358",
       "asesora": "Vanesa",
       "compartido": false,
-      "spend": 11.52,
-      "leads": 10
+      "spend": 14.11,
+      "leads": 11
     },
     {
       "fecha": "2026-12-28",
@@ -135543,8 +135543,8 @@
       "telefono": "999658777",
       "asesora": "Gabriela",
       "compartido": false,
-      "spend": 12.47,
-      "leads": 12
+      "spend": 15.93,
+      "leads": 13
     },
     {
       "fecha": "2026-12-28",
@@ -135555,8 +135555,8 @@
       "telefono": "999658777",
       "asesora": "Gabriela",
       "compartido": false,
-      "spend": 6.13,
-      "leads": 8
+      "spend": 8.24,
+      "leads": 11
     },
     {
       "fecha": "2026-12-28",
@@ -135567,8 +135567,2755 @@
       "telefono": "999658777",
       "asesora": "Gabriela",
       "compartido": false,
-      "spend": 9.58,
+      "spend": 11.99,
       "leads": 9
+    }
+  ],
+  "crm_talleres": [
+    {
+      "fecha": "2026-09-28",
+      "ym": "2026-09",
+      "day": 28,
+      "canal": "Meta Ads",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-09-29",
+      "ym": "2026-09",
+      "day": 29,
+      "canal": "Meta Ads",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-09-29",
+      "ym": "2026-09",
+      "day": 29,
+      "canal": "WhatsApp directo",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-09-30",
+      "ym": "2026-09",
+      "day": 30,
+      "canal": "Meta Ads",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-09-30",
+      "ym": "2026-09",
+      "day": 30,
+      "canal": "WhatsApp directo",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-01",
+      "ym": "2026-10",
+      "day": 1,
+      "canal": "Meta Ads",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-01",
+      "ym": "2026-10",
+      "day": 1,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-01",
+      "ym": "2026-10",
+      "day": 1,
+      "canal": "WhatsApp directo",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-02",
+      "ym": "2026-10",
+      "day": 2,
+      "canal": "Meta Ads",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-02",
+      "ym": "2026-10",
+      "day": 2,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-02",
+      "ym": "2026-10",
+      "day": 2,
+      "canal": "WhatsApp directo",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-03",
+      "ym": "2026-10",
+      "day": 3,
+      "canal": "Meta Ads",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-03",
+      "ym": "2026-10",
+      "day": 3,
+      "canal": "WhatsApp directo",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-04",
+      "ym": "2026-10",
+      "day": 4,
+      "canal": "Meta Ads",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-04",
+      "ym": "2026-10",
+      "day": 4,
+      "canal": "WhatsApp directo",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-05",
+      "ym": "2026-10",
+      "day": 5,
+      "canal": "Meta Ads",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-05",
+      "ym": "2026-10",
+      "day": 5,
+      "canal": "WhatsApp directo",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-06",
+      "ym": "2026-10",
+      "day": 6,
+      "canal": "Meta Ads",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-06",
+      "ym": "2026-10",
+      "day": 6,
+      "canal": "WhatsApp directo",
+      "leads": 8,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-07",
+      "ym": "2026-10",
+      "day": 7,
+      "canal": "Meta Ads",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-07",
+      "ym": "2026-10",
+      "day": 7,
+      "canal": "Sin origen",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-07",
+      "ym": "2026-10",
+      "day": 7,
+      "canal": "WhatsApp directo",
+      "leads": 6,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-08",
+      "ym": "2026-10",
+      "day": 8,
+      "canal": "Meta Ads",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-08",
+      "ym": "2026-10",
+      "day": 8,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-08",
+      "ym": "2026-10",
+      "day": 8,
+      "canal": "WhatsApp directo",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-09",
+      "ym": "2026-10",
+      "day": 9,
+      "canal": "Meta Ads",
+      "leads": 9,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-09",
+      "ym": "2026-10",
+      "day": 9,
+      "canal": "WhatsApp directo",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-10",
+      "ym": "2026-10",
+      "day": 10,
+      "canal": "Meta Ads",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-10",
+      "ym": "2026-10",
+      "day": 10,
+      "canal": "WhatsApp directo",
+      "leads": 6,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-11",
+      "ym": "2026-10",
+      "day": 11,
+      "canal": "Meta Ads",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-11",
+      "ym": "2026-10",
+      "day": 11,
+      "canal": "Sin origen",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-11",
+      "ym": "2026-10",
+      "day": 11,
+      "canal": "TikTok",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-11",
+      "ym": "2026-10",
+      "day": 11,
+      "canal": "WhatsApp directo",
+      "leads": 6,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-12",
+      "ym": "2026-10",
+      "day": 12,
+      "canal": "Meta Ads",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-12",
+      "ym": "2026-10",
+      "day": 12,
+      "canal": "WhatsApp directo",
+      "leads": 6,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-13",
+      "ym": "2026-10",
+      "day": 13,
+      "canal": "Meta Ads",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-13",
+      "ym": "2026-10",
+      "day": 13,
+      "canal": "WhatsApp directo",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-14",
+      "ym": "2026-10",
+      "day": 14,
+      "canal": "Meta Ads",
+      "leads": 6,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-14",
+      "ym": "2026-10",
+      "day": 14,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-14",
+      "ym": "2026-10",
+      "day": 14,
+      "canal": "TikTok",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-14",
+      "ym": "2026-10",
+      "day": 14,
+      "canal": "WhatsApp directo",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-15",
+      "ym": "2026-10",
+      "day": 15,
+      "canal": "Meta Ads",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-15",
+      "ym": "2026-10",
+      "day": 15,
+      "canal": "WhatsApp directo",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-16",
+      "ym": "2026-10",
+      "day": 16,
+      "canal": "Meta Ads",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-16",
+      "ym": "2026-10",
+      "day": 16,
+      "canal": "WhatsApp directo",
+      "leads": 6,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-17",
+      "ym": "2026-10",
+      "day": 17,
+      "canal": "Meta Ads",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-17",
+      "ym": "2026-10",
+      "day": 17,
+      "canal": "WhatsApp directo",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-18",
+      "ym": "2026-10",
+      "day": 18,
+      "canal": "Meta Ads",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-18",
+      "ym": "2026-10",
+      "day": 18,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-18",
+      "ym": "2026-10",
+      "day": 18,
+      "canal": "WhatsApp directo",
+      "leads": 8,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-19",
+      "ym": "2026-10",
+      "day": 19,
+      "canal": "Meta Ads",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-19",
+      "ym": "2026-10",
+      "day": 19,
+      "canal": "WhatsApp directo",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-20",
+      "ym": "2026-10",
+      "day": 20,
+      "canal": "Meta Ads",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-20",
+      "ym": "2026-10",
+      "day": 20,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-20",
+      "ym": "2026-10",
+      "day": 20,
+      "canal": "WhatsApp directo",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-21",
+      "ym": "2026-10",
+      "day": 21,
+      "canal": "Meta Ads",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-21",
+      "ym": "2026-10",
+      "day": 21,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-21",
+      "ym": "2026-10",
+      "day": 21,
+      "canal": "WhatsApp directo",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-22",
+      "ym": "2026-10",
+      "day": 22,
+      "canal": "Meta Ads",
+      "leads": 6,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-22",
+      "ym": "2026-10",
+      "day": 22,
+      "canal": "Sin origen",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-22",
+      "ym": "2026-10",
+      "day": 22,
+      "canal": "WhatsApp directo",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-23",
+      "ym": "2026-10",
+      "day": 23,
+      "canal": "Meta Ads",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-23",
+      "ym": "2026-10",
+      "day": 23,
+      "canal": "Sin origen",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-24",
+      "ym": "2026-10",
+      "day": 24,
+      "canal": "Meta Ads",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-24",
+      "ym": "2026-10",
+      "day": 24,
+      "canal": "WhatsApp directo",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-25",
+      "ym": "2026-10",
+      "day": 25,
+      "canal": "WhatsApp directo",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-26",
+      "ym": "2026-10",
+      "day": 26,
+      "canal": "Meta Ads",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-26",
+      "ym": "2026-10",
+      "day": 26,
+      "canal": "Sin origen",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-26",
+      "ym": "2026-10",
+      "day": 26,
+      "canal": "WhatsApp directo",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-27",
+      "ym": "2026-10",
+      "day": 27,
+      "canal": "Meta Ads",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-27",
+      "ym": "2026-10",
+      "day": 27,
+      "canal": "WhatsApp directo",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-28",
+      "ym": "2026-10",
+      "day": 28,
+      "canal": "Meta Ads",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-28",
+      "ym": "2026-10",
+      "day": 28,
+      "canal": "TikTok",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-28",
+      "ym": "2026-10",
+      "day": 28,
+      "canal": "WhatsApp directo",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-29",
+      "ym": "2026-10",
+      "day": 29,
+      "canal": "Meta Ads",
+      "leads": 6,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-29",
+      "ym": "2026-10",
+      "day": 29,
+      "canal": "WhatsApp directo",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-30",
+      "ym": "2026-10",
+      "day": 30,
+      "canal": "Meta Ads",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-30",
+      "ym": "2026-10",
+      "day": 30,
+      "canal": "WhatsApp directo",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-31",
+      "ym": "2026-10",
+      "day": 31,
+      "canal": "Meta Ads",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-31",
+      "ym": "2026-10",
+      "day": 31,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-10-31",
+      "ym": "2026-10",
+      "day": 31,
+      "canal": "WhatsApp directo",
+      "leads": 6,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-01",
+      "ym": "2026-11",
+      "day": 1,
+      "canal": "Meta Ads",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-01",
+      "ym": "2026-11",
+      "day": 1,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-01",
+      "ym": "2026-11",
+      "day": 1,
+      "canal": "WhatsApp directo",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-02",
+      "ym": "2026-11",
+      "day": 2,
+      "canal": "Meta Ads",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-02",
+      "ym": "2026-11",
+      "day": 2,
+      "canal": "WhatsApp directo",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-03",
+      "ym": "2026-11",
+      "day": 3,
+      "canal": "Meta Ads",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-03",
+      "ym": "2026-11",
+      "day": 3,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-03",
+      "ym": "2026-11",
+      "day": 3,
+      "canal": "WhatsApp directo",
+      "leads": 7,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-04",
+      "ym": "2026-11",
+      "day": 4,
+      "canal": "Meta Ads",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-04",
+      "ym": "2026-11",
+      "day": 4,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-04",
+      "ym": "2026-11",
+      "day": 4,
+      "canal": "WhatsApp directo",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-05",
+      "ym": "2026-11",
+      "day": 5,
+      "canal": "Meta Ads",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-05",
+      "ym": "2026-11",
+      "day": 5,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-05",
+      "ym": "2026-11",
+      "day": 5,
+      "canal": "WhatsApp directo",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-06",
+      "ym": "2026-11",
+      "day": 6,
+      "canal": "Meta Ads",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-06",
+      "ym": "2026-11",
+      "day": 6,
+      "canal": "TikTok",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-06",
+      "ym": "2026-11",
+      "day": 6,
+      "canal": "WhatsApp directo",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-07",
+      "ym": "2026-11",
+      "day": 7,
+      "canal": "Meta Ads",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-07",
+      "ym": "2026-11",
+      "day": 7,
+      "canal": "WhatsApp directo",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-08",
+      "ym": "2026-11",
+      "day": 8,
+      "canal": "Meta Ads",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-08",
+      "ym": "2026-11",
+      "day": 8,
+      "canal": "TikTok",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-08",
+      "ym": "2026-11",
+      "day": 8,
+      "canal": "WhatsApp directo",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-09",
+      "ym": "2026-11",
+      "day": 9,
+      "canal": "Meta Ads",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-09",
+      "ym": "2026-11",
+      "day": 9,
+      "canal": "TikTok",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-09",
+      "ym": "2026-11",
+      "day": 9,
+      "canal": "WhatsApp directo",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-10",
+      "ym": "2026-11",
+      "day": 10,
+      "canal": "Meta Ads",
+      "leads": 3087,
+      "ventas": 1,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-10",
+      "ym": "2026-11",
+      "day": 10,
+      "canal": "Orgánico",
+      "leads": 27,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-10",
+      "ym": "2026-11",
+      "day": 10,
+      "canal": "Sin origen",
+      "leads": 1812,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-10",
+      "ym": "2026-11",
+      "day": 10,
+      "canal": "TikTok",
+      "leads": 1298,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-10",
+      "ym": "2026-11",
+      "day": 10,
+      "canal": "WhatsApp directo",
+      "leads": 180,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-11",
+      "ym": "2026-11",
+      "day": 11,
+      "canal": "Meta Ads",
+      "leads": 8,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-11",
+      "ym": "2026-11",
+      "day": 11,
+      "canal": "Orgánico",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-11",
+      "ym": "2026-11",
+      "day": 11,
+      "canal": "Sin origen",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-11",
+      "ym": "2026-11",
+      "day": 11,
+      "canal": "TikTok",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-11",
+      "ym": "2026-11",
+      "day": 11,
+      "canal": "WhatsApp directo",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-12",
+      "ym": "2026-11",
+      "day": 12,
+      "canal": "Meta Ads",
+      "leads": 436,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-12",
+      "ym": "2026-11",
+      "day": 12,
+      "canal": "Orgánico",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-12",
+      "ym": "2026-11",
+      "day": 12,
+      "canal": "Sin origen",
+      "leads": 197,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-12",
+      "ym": "2026-11",
+      "day": 12,
+      "canal": "TikTok",
+      "leads": 67,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-12",
+      "ym": "2026-11",
+      "day": 12,
+      "canal": "WhatsApp directo",
+      "leads": 190,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-13",
+      "ym": "2026-11",
+      "day": 13,
+      "canal": "Meta Ads",
+      "leads": 18,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-13",
+      "ym": "2026-11",
+      "day": 13,
+      "canal": "Orgánico",
+      "leads": 10,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-13",
+      "ym": "2026-11",
+      "day": 13,
+      "canal": "TikTok",
+      "leads": 13,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-13",
+      "ym": "2026-11",
+      "day": 13,
+      "canal": "WhatsApp directo",
+      "leads": 9,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-14",
+      "ym": "2026-11",
+      "day": 14,
+      "canal": "Meta Ads",
+      "leads": 141,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-14",
+      "ym": "2026-11",
+      "day": 14,
+      "canal": "Orgánico",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-14",
+      "ym": "2026-11",
+      "day": 14,
+      "canal": "TikTok",
+      "leads": 20,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-14",
+      "ym": "2026-11",
+      "day": 14,
+      "canal": "WhatsApp directo",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-15",
+      "ym": "2026-11",
+      "day": 15,
+      "canal": "Meta Ads",
+      "leads": 21,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-15",
+      "ym": "2026-11",
+      "day": 15,
+      "canal": "TikTok",
+      "leads": 15,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-16",
+      "ym": "2026-11",
+      "day": 16,
+      "canal": "Meta Ads",
+      "leads": 9,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-16",
+      "ym": "2026-11",
+      "day": 16,
+      "canal": "Orgánico",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-16",
+      "ym": "2026-11",
+      "day": 16,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-16",
+      "ym": "2026-11",
+      "day": 16,
+      "canal": "TikTok",
+      "leads": 24,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-16",
+      "ym": "2026-11",
+      "day": 16,
+      "canal": "WhatsApp directo",
+      "leads": 11,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-17",
+      "ym": "2026-11",
+      "day": 17,
+      "canal": "Meta Ads",
+      "leads": 22,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-17",
+      "ym": "2026-11",
+      "day": 17,
+      "canal": "TikTok",
+      "leads": 15,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-17",
+      "ym": "2026-11",
+      "day": 17,
+      "canal": "WhatsApp directo",
+      "leads": 25,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-18",
+      "ym": "2026-11",
+      "day": 18,
+      "canal": "Meta Ads",
+      "leads": 14,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-18",
+      "ym": "2026-11",
+      "day": 18,
+      "canal": "Sin origen",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-18",
+      "ym": "2026-11",
+      "day": 18,
+      "canal": "TikTok",
+      "leads": 14,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-18",
+      "ym": "2026-11",
+      "day": 18,
+      "canal": "WhatsApp directo",
+      "leads": 18,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-19",
+      "ym": "2026-11",
+      "day": 19,
+      "canal": "Meta Ads",
+      "leads": 43,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-19",
+      "ym": "2026-11",
+      "day": 19,
+      "canal": "Sin origen",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-19",
+      "ym": "2026-11",
+      "day": 19,
+      "canal": "TikTok",
+      "leads": 16,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-19",
+      "ym": "2026-11",
+      "day": 19,
+      "canal": "WhatsApp directo",
+      "leads": 18,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-20",
+      "ym": "2026-11",
+      "day": 20,
+      "canal": "Meta Ads",
+      "leads": 58,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-20",
+      "ym": "2026-11",
+      "day": 20,
+      "canal": "Orgánico",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-20",
+      "ym": "2026-11",
+      "day": 20,
+      "canal": "Sin origen",
+      "leads": 27,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-20",
+      "ym": "2026-11",
+      "day": 20,
+      "canal": "TikTok",
+      "leads": 44,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-20",
+      "ym": "2026-11",
+      "day": 20,
+      "canal": "WhatsApp directo",
+      "leads": 18,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-21",
+      "ym": "2026-11",
+      "day": 21,
+      "canal": "Meta Ads",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-21",
+      "ym": "2026-11",
+      "day": 21,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-21",
+      "ym": "2026-11",
+      "day": 21,
+      "canal": "TikTok",
+      "leads": 9,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-21",
+      "ym": "2026-11",
+      "day": 21,
+      "canal": "WhatsApp directo",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-22",
+      "ym": "2026-11",
+      "day": 22,
+      "canal": "Meta Ads",
+      "leads": 16,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-22",
+      "ym": "2026-11",
+      "day": 22,
+      "canal": "TikTok",
+      "leads": 27,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-22",
+      "ym": "2026-11",
+      "day": 22,
+      "canal": "WhatsApp directo",
+      "leads": 22,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-23",
+      "ym": "2026-11",
+      "day": 23,
+      "canal": "Meta Ads",
+      "leads": 8,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-23",
+      "ym": "2026-11",
+      "day": 23,
+      "canal": "Sin origen",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-23",
+      "ym": "2026-11",
+      "day": 23,
+      "canal": "TikTok",
+      "leads": 19,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-23",
+      "ym": "2026-11",
+      "day": 23,
+      "canal": "WhatsApp directo",
+      "leads": 18,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-24",
+      "ym": "2026-11",
+      "day": 24,
+      "canal": "Meta Ads",
+      "leads": 11,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-24",
+      "ym": "2026-11",
+      "day": 24,
+      "canal": "Sin origen",
+      "leads": 12,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-24",
+      "ym": "2026-11",
+      "day": 24,
+      "canal": "TikTok",
+      "leads": 23,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-24",
+      "ym": "2026-11",
+      "day": 24,
+      "canal": "WhatsApp directo",
+      "leads": 27,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-25",
+      "ym": "2026-11",
+      "day": 25,
+      "canal": "Meta Ads",
+      "leads": 8,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-25",
+      "ym": "2026-11",
+      "day": 25,
+      "canal": "Sin origen",
+      "leads": 8,
+      "ventas": 1,
+      "monto": 218.95
+    },
+    {
+      "fecha": "2026-11-25",
+      "ym": "2026-11",
+      "day": 25,
+      "canal": "TikTok",
+      "leads": 9,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-25",
+      "ym": "2026-11",
+      "day": 25,
+      "canal": "WhatsApp directo",
+      "leads": 27,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-26",
+      "ym": "2026-11",
+      "day": 26,
+      "canal": "Meta Ads",
+      "leads": 7,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-26",
+      "ym": "2026-11",
+      "day": 26,
+      "canal": "Sin origen",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-26",
+      "ym": "2026-11",
+      "day": 26,
+      "canal": "TikTok",
+      "leads": 20,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-26",
+      "ym": "2026-11",
+      "day": 26,
+      "canal": "WhatsApp directo",
+      "leads": 23,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-27",
+      "ym": "2026-11",
+      "day": 27,
+      "canal": "Meta Ads",
+      "leads": 14,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-27",
+      "ym": "2026-11",
+      "day": 27,
+      "canal": "Sin origen",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-27",
+      "ym": "2026-11",
+      "day": 27,
+      "canal": "TikTok",
+      "leads": 22,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-27",
+      "ym": "2026-11",
+      "day": 27,
+      "canal": "WhatsApp directo",
+      "leads": 26,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-28",
+      "ym": "2026-11",
+      "day": 28,
+      "canal": "Meta Ads",
+      "leads": 8,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-28",
+      "ym": "2026-11",
+      "day": 28,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-28",
+      "ym": "2026-11",
+      "day": 28,
+      "canal": "TikTok",
+      "leads": 7,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-28",
+      "ym": "2026-11",
+      "day": 28,
+      "canal": "WhatsApp directo",
+      "leads": 11,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-29",
+      "ym": "2026-11",
+      "day": 29,
+      "canal": "Meta Ads",
+      "leads": 16,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-29",
+      "ym": "2026-11",
+      "day": 29,
+      "canal": "TikTok",
+      "leads": 15,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-29",
+      "ym": "2026-11",
+      "day": 29,
+      "canal": "WhatsApp directo",
+      "leads": 13,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-30",
+      "ym": "2026-11",
+      "day": 30,
+      "canal": "Meta Ads",
+      "leads": 18,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-30",
+      "ym": "2026-11",
+      "day": 30,
+      "canal": "Sin origen",
+      "leads": 9,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-11-30",
+      "ym": "2026-11",
+      "day": 30,
+      "canal": "TikTok",
+      "leads": 22,
+      "ventas": 1,
+      "monto": 396.66
+    },
+    {
+      "fecha": "2026-11-30",
+      "ym": "2026-11",
+      "day": 30,
+      "canal": "WhatsApp directo",
+      "leads": 25,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-01",
+      "ym": "2026-12",
+      "day": 1,
+      "canal": "Meta Ads",
+      "leads": 30,
+      "ventas": 1,
+      "monto": 1537.29
+    },
+    {
+      "fecha": "2026-12-01",
+      "ym": "2026-12",
+      "day": 1,
+      "canal": "Sin origen",
+      "leads": 7,
+      "ventas": 4,
+      "monto": 5649.33
+    },
+    {
+      "fecha": "2026-12-01",
+      "ym": "2026-12",
+      "day": 1,
+      "canal": "TikTok",
+      "leads": 15,
+      "ventas": 1,
+      "monto": 389.94
+    },
+    {
+      "fecha": "2026-12-01",
+      "ym": "2026-12",
+      "day": 1,
+      "canal": "WhatsApp directo",
+      "leads": 34,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-02",
+      "ym": "2026-12",
+      "day": 2,
+      "canal": "Meta Ads",
+      "leads": 24,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-02",
+      "ym": "2026-12",
+      "day": 2,
+      "canal": "Sin origen",
+      "leads": 4,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-02",
+      "ym": "2026-12",
+      "day": 2,
+      "canal": "TikTok",
+      "leads": 19,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-02",
+      "ym": "2026-12",
+      "day": 2,
+      "canal": "WhatsApp directo",
+      "leads": 27,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-03",
+      "ym": "2026-12",
+      "day": 3,
+      "canal": "Meta Ads",
+      "leads": 37,
+      "ventas": 2,
+      "monto": 2299.23
+    },
+    {
+      "fecha": "2026-12-03",
+      "ym": "2026-12",
+      "day": 3,
+      "canal": "Sin origen",
+      "leads": 10,
+      "ventas": 3,
+      "monto": 2491.71
+    },
+    {
+      "fecha": "2026-12-03",
+      "ym": "2026-12",
+      "day": 3,
+      "canal": "TikTok",
+      "leads": 26,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-03",
+      "ym": "2026-12",
+      "day": 3,
+      "canal": "WhatsApp directo",
+      "leads": 25,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-04",
+      "ym": "2026-12",
+      "day": 4,
+      "canal": "Meta Ads",
+      "leads": 38,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-04",
+      "ym": "2026-12",
+      "day": 4,
+      "canal": "Sin origen",
+      "leads": 8,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-04",
+      "ym": "2026-12",
+      "day": 4,
+      "canal": "TikTok",
+      "leads": 14,
+      "ventas": 3,
+      "monto": 1335.09
+    },
+    {
+      "fecha": "2026-12-04",
+      "ym": "2026-12",
+      "day": 4,
+      "canal": "WhatsApp directo",
+      "leads": 19,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-05",
+      "ym": "2026-12",
+      "day": 5,
+      "canal": "Meta Ads",
+      "leads": 39,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-05",
+      "ym": "2026-12",
+      "day": 5,
+      "canal": "Sin origen",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-05",
+      "ym": "2026-12",
+      "day": 5,
+      "canal": "TikTok",
+      "leads": 11,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-05",
+      "ym": "2026-12",
+      "day": 5,
+      "canal": "WhatsApp directo",
+      "leads": 36,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-06",
+      "ym": "2026-12",
+      "day": 6,
+      "canal": "Meta Ads",
+      "leads": 46,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-06",
+      "ym": "2026-12",
+      "day": 6,
+      "canal": "Sin origen",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-06",
+      "ym": "2026-12",
+      "day": 6,
+      "canal": "TikTok",
+      "leads": 20,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-06",
+      "ym": "2026-12",
+      "day": 6,
+      "canal": "WhatsApp directo",
+      "leads": 42,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-07",
+      "ym": "2026-12",
+      "day": 7,
+      "canal": "Meta Ads",
+      "leads": 45,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-07",
+      "ym": "2026-12",
+      "day": 7,
+      "canal": "TikTok",
+      "leads": 14,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-07",
+      "ym": "2026-12",
+      "day": 7,
+      "canal": "WhatsApp directo",
+      "leads": 31,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-08",
+      "ym": "2026-12",
+      "day": 8,
+      "canal": "Meta Ads",
+      "leads": 35,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-08",
+      "ym": "2026-12",
+      "day": 8,
+      "canal": "Sin origen",
+      "leads": 5,
+      "ventas": 1,
+      "monto": 870.87
+    },
+    {
+      "fecha": "2026-12-08",
+      "ym": "2026-12",
+      "day": 8,
+      "canal": "TikTok",
+      "leads": 17,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-08",
+      "ym": "2026-12",
+      "day": 8,
+      "canal": "WhatsApp directo",
+      "leads": 27,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-09",
+      "ym": "2026-12",
+      "day": 9,
+      "canal": "Meta Ads",
+      "leads": 36,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-09",
+      "ym": "2026-12",
+      "day": 9,
+      "canal": "Orgánico",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-09",
+      "ym": "2026-12",
+      "day": 9,
+      "canal": "Sin origen",
+      "leads": 7,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-09",
+      "ym": "2026-12",
+      "day": 9,
+      "canal": "TikTok",
+      "leads": 14,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-09",
+      "ym": "2026-12",
+      "day": 9,
+      "canal": "WhatsApp directo",
+      "leads": 25,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-10",
+      "ym": "2026-12",
+      "day": 10,
+      "canal": "Meta Ads",
+      "leads": 33,
+      "ventas": 1,
+      "monto": 794.34
+    },
+    {
+      "fecha": "2026-12-10",
+      "ym": "2026-12",
+      "day": 10,
+      "canal": "Sin origen",
+      "leads": 6,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-10",
+      "ym": "2026-12",
+      "day": 10,
+      "canal": "TikTok",
+      "leads": 15,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-10",
+      "ym": "2026-12",
+      "day": 10,
+      "canal": "WhatsApp directo",
+      "leads": 36,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-11",
+      "ym": "2026-12",
+      "day": 11,
+      "canal": "Meta Ads",
+      "leads": 35,
+      "ventas": 1,
+      "monto": 224.72
+    },
+    {
+      "fecha": "2026-12-11",
+      "ym": "2026-12",
+      "day": 11,
+      "canal": "Sin origen",
+      "leads": 5,
+      "ventas": 1,
+      "monto": 1035.0
+    },
+    {
+      "fecha": "2026-12-11",
+      "ym": "2026-12",
+      "day": 11,
+      "canal": "TikTok",
+      "leads": 11,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-11",
+      "ym": "2026-12",
+      "day": 11,
+      "canal": "WhatsApp directo",
+      "leads": 36,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-12",
+      "ym": "2026-12",
+      "day": 12,
+      "canal": "Meta Ads",
+      "leads": 26,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-12",
+      "ym": "2026-12",
+      "day": 12,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-12",
+      "ym": "2026-12",
+      "day": 12,
+      "canal": "TikTok",
+      "leads": 13,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-12",
+      "ym": "2026-12",
+      "day": 12,
+      "canal": "WhatsApp directo",
+      "leads": 38,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-13",
+      "ym": "2026-12",
+      "day": 13,
+      "canal": "Meta Ads",
+      "leads": 31,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-13",
+      "ym": "2026-12",
+      "day": 13,
+      "canal": "Sin origen",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-13",
+      "ym": "2026-12",
+      "day": 13,
+      "canal": "TikTok",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-13",
+      "ym": "2026-12",
+      "day": 13,
+      "canal": "WhatsApp directo",
+      "leads": 42,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-14",
+      "ym": "2026-12",
+      "day": 14,
+      "canal": "Meta Ads",
+      "leads": 19,
+      "ventas": 1,
+      "monto": 670.02
+    },
+    {
+      "fecha": "2026-12-14",
+      "ym": "2026-12",
+      "day": 14,
+      "canal": "Sin origen",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-14",
+      "ym": "2026-12",
+      "day": 14,
+      "canal": "TikTok",
+      "leads": 15,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-14",
+      "ym": "2026-12",
+      "day": 14,
+      "canal": "WhatsApp directo",
+      "leads": 36,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-15",
+      "ym": "2026-12",
+      "day": 15,
+      "canal": "Meta Ads",
+      "leads": 31,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-15",
+      "ym": "2026-12",
+      "day": 15,
+      "canal": "Sin origen",
+      "leads": 8,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-15",
+      "ym": "2026-12",
+      "day": 15,
+      "canal": "TikTok",
+      "leads": 13,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-15",
+      "ym": "2026-12",
+      "day": 15,
+      "canal": "WhatsApp directo",
+      "leads": 69,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-16",
+      "ym": "2026-12",
+      "day": 16,
+      "canal": "Meta Ads",
+      "leads": 35,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-16",
+      "ym": "2026-12",
+      "day": 16,
+      "canal": "Orgánico",
+      "leads": 1,
+      "ventas": 1,
+      "monto": 305.97
+    },
+    {
+      "fecha": "2026-12-16",
+      "ym": "2026-12",
+      "day": 16,
+      "canal": "Sin origen",
+      "leads": 10,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-16",
+      "ym": "2026-12",
+      "day": 16,
+      "canal": "TikTok",
+      "leads": 14,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-16",
+      "ym": "2026-12",
+      "day": 16,
+      "canal": "WhatsApp directo",
+      "leads": 29,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-17",
+      "ym": "2026-12",
+      "day": 17,
+      "canal": "Meta Ads",
+      "leads": 31,
+      "ventas": 2,
+      "monto": 787.22
+    },
+    {
+      "fecha": "2026-12-17",
+      "ym": "2026-12",
+      "day": 17,
+      "canal": "Orgánico",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-17",
+      "ym": "2026-12",
+      "day": 17,
+      "canal": "Sin origen",
+      "leads": 10,
+      "ventas": 3,
+      "monto": 1482.32
+    },
+    {
+      "fecha": "2026-12-17",
+      "ym": "2026-12",
+      "day": 17,
+      "canal": "TikTok",
+      "leads": 8,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-17",
+      "ym": "2026-12",
+      "day": 17,
+      "canal": "WhatsApp directo",
+      "leads": 33,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-18",
+      "ym": "2026-12",
+      "day": 18,
+      "canal": "Meta Ads",
+      "leads": 34,
+      "ventas": 1,
+      "monto": 285.26
+    },
+    {
+      "fecha": "2026-12-18",
+      "ym": "2026-12",
+      "day": 18,
+      "canal": "Orgánico",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-18",
+      "ym": "2026-12",
+      "day": 18,
+      "canal": "Sin origen",
+      "leads": 6,
+      "ventas": 1,
+      "monto": 212.98
+    },
+    {
+      "fecha": "2026-12-18",
+      "ym": "2026-12",
+      "day": 18,
+      "canal": "TikTok",
+      "leads": 6,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-18",
+      "ym": "2026-12",
+      "day": 18,
+      "canal": "WhatsApp directo",
+      "leads": 13,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-19",
+      "ym": "2026-12",
+      "day": 19,
+      "canal": "Meta Ads",
+      "leads": 42,
+      "ventas": 1,
+      "monto": 690.0
+    },
+    {
+      "fecha": "2026-12-19",
+      "ym": "2026-12",
+      "day": 19,
+      "canal": "Sin origen",
+      "leads": 3,
+      "ventas": 4,
+      "monto": 4800.16
+    },
+    {
+      "fecha": "2026-12-19",
+      "ym": "2026-12",
+      "day": 19,
+      "canal": "TikTok",
+      "leads": 8,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-19",
+      "ym": "2026-12",
+      "day": 19,
+      "canal": "WhatsApp directo",
+      "leads": 9,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-20",
+      "ym": "2026-12",
+      "day": 20,
+      "canal": "Meta Ads",
+      "leads": 43,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-20",
+      "ym": "2026-12",
+      "day": 20,
+      "canal": "TikTok",
+      "leads": 11,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-20",
+      "ym": "2026-12",
+      "day": 20,
+      "canal": "WhatsApp directo",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-21",
+      "ym": "2026-12",
+      "day": 21,
+      "canal": "Meta Ads",
+      "leads": 377,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-21",
+      "ym": "2026-12",
+      "day": 21,
+      "canal": "Orgánico",
+      "leads": 3,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-21",
+      "ym": "2026-12",
+      "day": 21,
+      "canal": "Sin origen",
+      "leads": 2,
+      "ventas": 1,
+      "monto": 115.0
+    },
+    {
+      "fecha": "2026-12-21",
+      "ym": "2026-12",
+      "day": 21,
+      "canal": "TikTok",
+      "leads": 9,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-21",
+      "ym": "2026-12",
+      "day": 21,
+      "canal": "WhatsApp directo",
+      "leads": 15,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-22",
+      "ym": "2026-12",
+      "day": 22,
+      "canal": "Meta Ads",
+      "leads": 37,
+      "ventas": 1,
+      "monto": 515.01
+    },
+    {
+      "fecha": "2026-12-22",
+      "ym": "2026-12",
+      "day": 22,
+      "canal": "Orgánico",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-22",
+      "ym": "2026-12",
+      "day": 22,
+      "canal": "TikTok",
+      "leads": 6,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-22",
+      "ym": "2026-12",
+      "day": 22,
+      "canal": "WhatsApp directo",
+      "leads": 9,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-23",
+      "ym": "2026-12",
+      "day": 23,
+      "canal": "Meta Ads",
+      "leads": 51,
+      "ventas": 1,
+      "monto": 23.0
+    },
+    {
+      "fecha": "2026-12-23",
+      "ym": "2026-12",
+      "day": 23,
+      "canal": "TikTok",
+      "leads": 12,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-23",
+      "ym": "2026-12",
+      "day": 23,
+      "canal": "WhatsApp directo",
+      "leads": 10,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-24",
+      "ym": "2026-12",
+      "day": 24,
+      "canal": "Meta Ads",
+      "leads": 45,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-24",
+      "ym": "2026-12",
+      "day": 24,
+      "canal": "Orgánico",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-24",
+      "ym": "2026-12",
+      "day": 24,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-24",
+      "ym": "2026-12",
+      "day": 24,
+      "canal": "TikTok",
+      "leads": 5,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-24",
+      "ym": "2026-12",
+      "day": 24,
+      "canal": "WhatsApp directo",
+      "leads": 10,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-25",
+      "ym": "2026-12",
+      "day": 25,
+      "canal": "Meta Ads",
+      "leads": 48,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-25",
+      "ym": "2026-12",
+      "day": 25,
+      "canal": "TikTok",
+      "leads": 8,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-25",
+      "ym": "2026-12",
+      "day": 25,
+      "canal": "WhatsApp directo",
+      "leads": 14,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-26",
+      "ym": "2026-12",
+      "day": 26,
+      "canal": "Meta Ads",
+      "leads": 53,
+      "ventas": 1,
+      "monto": 264.5
+    },
+    {
+      "fecha": "2026-12-26",
+      "ym": "2026-12",
+      "day": 26,
+      "canal": "Orgánico",
+      "leads": 2,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-26",
+      "ym": "2026-12",
+      "day": 26,
+      "canal": "Sin origen",
+      "leads": 1,
+      "ventas": 1,
+      "monto": 621.0
+    },
+    {
+      "fecha": "2026-12-26",
+      "ym": "2026-12",
+      "day": 26,
+      "canal": "TikTok",
+      "leads": 11,
+      "ventas": 1,
+      "monto": 93.58
+    },
+    {
+      "fecha": "2026-12-26",
+      "ym": "2026-12",
+      "day": 26,
+      "canal": "WhatsApp directo",
+      "leads": 14,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-27",
+      "ym": "2026-12",
+      "day": 27,
+      "canal": "Meta Ads",
+      "leads": 61,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-27",
+      "ym": "2026-12",
+      "day": 27,
+      "canal": "TikTok",
+      "leads": 13,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-27",
+      "ym": "2026-12",
+      "day": 27,
+      "canal": "WhatsApp directo",
+      "leads": 13,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-28",
+      "ym": "2026-12",
+      "day": 28,
+      "canal": "Meta Ads",
+      "leads": 51,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-28",
+      "ym": "2026-12",
+      "day": 28,
+      "canal": "Orgánico",
+      "leads": 1,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-28",
+      "ym": "2026-12",
+      "day": 28,
+      "canal": "Sin origen",
+      "leads": 2,
+      "ventas": 1,
+      "monto": 515.2
+    },
+    {
+      "fecha": "2026-12-28",
+      "ym": "2026-12",
+      "day": 28,
+      "canal": "TikTok",
+      "leads": 8,
+      "ventas": 0,
+      "monto": 0.0
+    },
+    {
+      "fecha": "2026-12-28",
+      "ym": "2026-12",
+      "day": 28,
+      "canal": "WhatsApp directo",
+      "leads": 16,
+      "ventas": 0,
+      "monto": 0.0
     }
   ]
 }
