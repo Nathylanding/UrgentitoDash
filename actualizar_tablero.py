@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import csv
 import os
+import re
 import time
 import unicodedata
 import pandas as pd
@@ -255,6 +256,91 @@ def fetch_daily_insights(act_id: str, token: str, since_str: str, until_str: str
 
 
 # ---------------------------------------------------------------------------
+# Asesoras de Urgentito Talleres (por conjunto de anuncios)
+# ---------------------------------------------------------------------------
+ASESORA_GABRIELA_CONJUNTOS = [
+    "[SMS][Gabriela][Pintura][Top Creativos][DIC] II - 099 965 8777",
+    "[CAMPAÑA PUBLICOS SIMILARES] II - 099 965 8777",
+    "[SMS][SUV][NAVIDAD] III - 099 965 8777",
+    "[SMS][SUV][NAVIDAD]",
+    "[SMS][Gabriela][Pintura][Top Creativos][DIC]",
+    "[CAMPAÑA PUBLICOS SIMILARES]",
+    "[SMS][SUV][NAVIDAD II]",
+    "[SMS][Gabriela][Pintura]",
+    "[SMS][Pintura][Captación][DIC II]",
+]
+# Formularios que se reparten mitad y mitad entre Gabriela y Vanesa
+ASESORA_FORMULARIOS_COMPARTIDOS = [
+    "[Formulario][Tapiceria][Sept]",
+    "[Formulario][Pintura][18-11-2026]",
+]
+
+
+def _norm_conjunto(txt: str) -> str:
+    return re.sub(r"\s+", " ", normalize_text(txt or "")).strip()
+
+
+_GABRIELA_SET = {_norm_conjunto(x) for x in ASESORA_GABRIELA_CONJUNTOS}
+_COMPARTIDOS = [_norm_conjunto(x) for x in ASESORA_FORMULARIOS_COMPARTIDOS]
+
+
+def asignar_asesora(adset_name: str, campaign_name: str) -> str:
+    """Gabriela = sus conjuntos; Compartido = formularios que se dividen; el resto = Vanesa."""
+    a = _norm_conjunto(adset_name)
+    c = _norm_conjunto(campaign_name)
+    if a in _GABRIELA_SET:
+        return "Gabriela"
+    if any(f in a or f in c for f in _COMPARTIDOS):
+        return "Compartido"
+    return "Vanesa"
+
+
+def fetch_adset_daily(act_id: str, token: str, since_str: str, until_str: str) -> list:
+    url = f"{BASE_URL}/act_{act_id}/insights"
+    params = {
+        "level": "adset",
+        "time_increment": 1,
+        "time_range": json.dumps({"since": since_str, "until": until_str}),
+        "fields": "campaign_id,campaign_name,adset_id,adset_name,date_start,spend,actions",
+        "limit": 500,
+        "access_token": token,
+    }
+    rows = []
+    while url:
+        r = requests.get(url, params=params, timeout=60)
+        if r.status_code >= 400:
+            raise RuntimeError(f"Error /insights adset act_{act_id} ({r.status_code}): {r.text}")
+        data = r.json()
+        rows.extend(data.get("data", []))
+        url = data.get("paging", {}).get("next")
+        params = None
+    return rows
+
+
+def build_asesoras_talleres(act_id: str, token: str, since_str: str, until_str: str) -> list:
+    out = []
+    for row in fetch_adset_daily(act_id, token, since_str, until_str):
+        fecha = str(row.get("date_start", ""))
+        cname = row.get("campaign_name", "")
+        aname = row.get("adset_name", "")
+        spend = round(float(row.get("spend", 0) or 0), 2)
+        leads = extract_leads(row.get("actions"), f"{cname} {aname}")
+        if spend <= 0 and leads <= 0:
+            continue
+        base = {"fecha": fecha, "ym": fecha[:7], "day": int((fecha or "0000-00-01")[8:10]),
+                "campaign_name": cname, "adset_name": aname}
+        quien = asignar_asesora(aname, cname)
+        if quien == "Compartido":
+            # mitad y mitad; el lead impar se alterna por día para no cargarlo siempre a la misma
+            g = leads // 2 + (leads % 2 if base["day"] % 2 == 1 else 0)
+            out.append({**base, "asesora": "Gabriela", "compartido": True, "spend": round(spend / 2, 2), "leads": g})
+            out.append({**base, "asesora": "Vanesa", "compartido": True, "spend": round(spend - round(spend / 2, 2), 2), "leads": leads - g})
+        else:
+            out.append({**base, "asesora": quien, "compartido": False, "spend": spend, "leads": leads})
+    return out
+
+
+# ---------------------------------------------------------------------------
 # TikTok Ads (Marketing API v1.3)
 # ---------------------------------------------------------------------------
 TIKTOK_BASE_URL = "https://business-api.tiktok.com/open_api/v1.3"
@@ -441,6 +527,7 @@ def main():
     accounts_failed = []
     raw_records = []
     debug_talleres_dic_printed = 0
+    asesoras_talleres = []
 
     for acc in ACCOUNTS:
         brand = acc["brand"]
@@ -500,6 +587,12 @@ def main():
                         "clicks": int(row.get("clicks", 0) or 0),
                     }
                 )
+            if brand == "Urgentito Talleres":
+                try:
+                    asesoras_talleres = build_asesoras_talleres(acc_id, token, since_str, until_str)
+                    print(f"Asesoras Talleres: {len(asesoras_talleres)} filas por conjunto")
+                except Exception as as_exc:
+                    print(f"Aviso: no se pudo armar el reparto por asesora: {as_exc}")
         except Exception as exc:
             print(f"Error en {brand} ({acc_id}): {exc}")
             accounts_failed.append({"brand": brand, "account_id": acc_id, "error": str(exc)})
@@ -793,6 +886,7 @@ def main():
         "serie_diaria_leads": serie_diaria_leads,
         "campanas_por_mes": campanas_por_mes,
         "detalle_diario": detalle_diario,
+        "asesoras_talleres": asesoras_talleres,
     }
 
     with open("tablero_leads_urgentito.json", "w", encoding="utf-8") as f:
