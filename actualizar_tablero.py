@@ -145,7 +145,39 @@ def extract_leads(actions, campaign_name: str = "") -> int:
     return 0
 
 
-def extract_appointments(actions) -> int:
+PURCHASE_TYPES = (
+    "omni_purchase",
+    "purchase",
+    "offsite_conversion.fb_pixel_purchase",
+    "onsite_web_purchase",
+    "offline_conversion.purchase",
+    "onsite_conversion.purchase",
+)
+
+
+def _first_type(by_type: dict, types) -> float:
+    for t in types:
+        if by_type.get(t, 0) > 0:
+            return by_type[t]
+    return 0.0
+
+
+def extract_purchases(actions, conversions=None) -> int:
+    v = _first_type(actions_to_map(actions), PURCHASE_TYPES) or _first_type(actions_to_map(conversions), PURCHASE_TYPES)
+    return int(round(v))
+
+
+def extract_purchase_value(action_values, conversion_values=None) -> float:
+    v = _first_type(actions_to_map(action_values), PURCHASE_TYPES) or _first_type(actions_to_map(conversion_values), PURCHASE_TYPES)
+    return round(float(v), 2)
+
+
+def extract_appointments(actions, conversions=None) -> int:
+    # Meta entrega "Citas programadas" (Schedule) en el campo "conversions", no en "actions"
+    conv = actions_to_map(conversions)
+    for atype in APPOINTMENT_TYPES:
+        if conv.get(atype, 0) > 0:
+            return int(round(conv[atype]))
     by_type = actions_to_map(actions)
     if not by_type:
         return 0
@@ -239,7 +271,7 @@ def fetch_daily_insights(act_id: str, token: str, since_str: str, until_str: str
         "level": "campaign",
         "time_increment": 1,
         "time_range": json.dumps({"since": since_str, "until": until_str}),
-        "fields": "campaign_id,campaign_name,date_start,spend,impressions,clicks,actions,purchase_roas",
+        "fields": "campaign_id,campaign_name,date_start,spend,impressions,clicks,actions,action_values,conversions,conversion_values,purchase_roas",
         "limit": 500,
         "access_token": token,
     }
@@ -269,6 +301,10 @@ ASESORA_GABRIELA_CONJUNTOS = [
     "[SMS][Gabriela][Pintura]",
     "[SMS][Pintura][Captación][DIC II]",
 ]
+# Número de WhatsApp de Gabriela (solo dígitos, sin 0 ni 593 al inicio).
+# Cualquier conjunto que lleve mensajes a este número es de Gabriela; a otro número, de Vanesa.
+ASESORA_GABRIELA_TELEFONOS = ["999658777"]
+
 # Formularios que se reparten mitad y mitad entre Gabriela y Vanesa
 ASESORA_FORMULARIOS_COMPARTIDOS = [
     "[Formulario][Tapiceria][Sept]",
@@ -296,6 +332,42 @@ def asignar_asesora(adset_name: str, campaign_name: str) -> str:
     return "Vanesa"
 
 
+def _tel_core(raw: str) -> str:
+    d = re.sub(r"\D", "", str(raw or ""))
+    if d.startswith("593"):
+        d = d[3:]
+    return d.lstrip("0")
+
+
+_GABRIELA_TELS = {_tel_core(t) for t in ASESORA_GABRIELA_TELEFONOS}
+
+
+def fetch_adset_phones(act_id: str, token: str) -> dict:
+    """adset_id -> número de WhatsApp al que llevan sus anuncios (si Meta lo informa)."""
+    url = f"{BASE_URL}/act_{act_id}/adsets"
+    params = {
+        "fields": "id,name,promoted_object,destination_type",
+        "limit": 500,
+        "filtering": json.dumps([{"field": "effective_status", "operator": "IN",
+                                  "value": ["ACTIVE", "PAUSED", "ARCHIVED", "CAMPAIGN_PAUSED", "ADSET_PAUSED", "IN_PROCESS", "WITH_ISSUES"]}]),
+        "access_token": token,
+    }
+    out = {}
+    while url:
+        r = requests.get(url, params=params, timeout=60)
+        if r.status_code >= 400:
+            raise RuntimeError(f"Error /adsets act_{act_id} ({r.status_code}): {r.text}")
+        data = r.json()
+        for a in data.get("data", []):
+            po = a.get("promoted_object") or {}
+            tel = po.get("whatsapp_phone_number") or po.get("whats_app_business_phone_number") or ""
+            if tel:
+                out[a.get("id")] = _tel_core(tel)
+        url = data.get("paging", {}).get("next")
+        params = None
+    return out
+
+
 def fetch_adset_daily(act_id: str, token: str, since_str: str, until_str: str) -> list:
     url = f"{BASE_URL}/act_{act_id}/insights"
     params = {
@@ -320,6 +392,16 @@ def fetch_adset_daily(act_id: str, token: str, since_str: str, until_str: str) -
 
 def build_asesoras_talleres(act_id: str, token: str, since_str: str, until_str: str) -> list:
     out = []
+    try:
+        phones = fetch_adset_phones(act_id, token)
+    except Exception as exc:
+        print(f"Aviso: no se pudieron leer los números de WhatsApp de los conjuntos: {exc}")
+        phones = {}
+    resumen = {}
+    for tel in phones.values():
+        resumen[tel] = resumen.get(tel, 0) + 1
+    print(f"Asesoras: {len(phones)} conjuntos con número de WhatsApp -> "
+          + ", ".join(f"...{t[-4:]}: {n}" for t, n in resumen.items()))
     for row in fetch_adset_daily(act_id, token, since_str, until_str):
         fecha = str(row.get("date_start", ""))
         cname = row.get("campaign_name", "")
@@ -331,6 +413,11 @@ def build_asesoras_talleres(act_id: str, token: str, since_str: str, until_str: 
         base = {"fecha": fecha, "ym": fecha[:7], "day": int((fecha or "0000-00-01")[8:10]),
                 "campaign_name": cname, "adset_name": aname}
         quien = asignar_asesora(aname, cname)
+        tel = phones.get(row.get("adset_id"))
+        if tel and quien != "Compartido":
+            # El número de WhatsApp manda sobre el nombre
+            quien = "Gabriela" if tel in _GABRIELA_TELS else "Vanesa"
+        base["telefono"] = tel or ""
         if quien == "Compartido":
             # mitad y mitad; el lead impar se alterna por día para no cargarlo siempre a la misma
             g = leads // 2 + (leads % 2 if base["day"] % 2 == 1 else 0)
@@ -506,6 +593,8 @@ def load_tiktok_from_csv(tiktok_accounts, raw_records, accounts_ok, since_str, u
                 "spend": spend_val,
                 "leads": leads_val,
                 "citas": 0,
+                "compras": 0,
+                "valor": 0.0,
                 "roas": 0.0,
                 "impressions": impr,
                 "clicks": int(float(r.get("clicks") or 0)),
@@ -549,7 +638,9 @@ def main():
                 b = budgets.get(cid, {})
                 spend_val = round(float(row.get("spend", 0) or 0), 2)
                 roas_val = extract_roas(row.get("purchase_roas"))
-                citas_val = extract_appointments(row.get("actions"))
+                citas_val = extract_appointments(row.get("actions"), row.get("conversions"))
+                compras_val = extract_purchases(row.get("actions"), row.get("conversions"))
+                valor_val = extract_purchase_value(row.get("action_values"), row.get("conversion_values"))
 
                 if (
                     brand == "Urgentito Talleres"
@@ -583,6 +674,8 @@ def main():
                         "spend": spend_val,
                         "leads": extract_leads(row.get("actions"), cname),
                         "citas": citas_val,
+                        "compras": compras_val,
+                        "valor": valor_val,
                         "roas": roas_val,
                         "impressions": int(row.get("impressions", 0) or 0),
                         "clicks": int(row.get("clicks", 0) or 0),
@@ -646,6 +739,8 @@ def main():
                             "spend": spend_val,
                             "leads": leads_val,
                             "citas": 0,
+                            "compras": 0,
+                            "valor": 0.0,
                             "roas": 0.0,
                             "impressions": impr,
                             "clicks": clicks,
@@ -671,9 +766,13 @@ def main():
     df = pd.DataFrame(raw_records) if raw_records else pd.DataFrame(
         columns=[
             "fecha", "ym", "day", "brand", "plataforma", "linea", "campaign_id", "campaign_name",
-            "status", "daily_budget", "spend", "leads", "citas", "roas", "impressions", "clicks"
+            "status", "daily_budget", "spend", "leads", "citas", "compras", "valor", "roas", "impressions", "clicks"
         ]
     )
+    for col in ("compras", "valor"):
+        if col not in df.columns:
+            df[col] = 0
+        df[col] = df[col].fillna(0)
 
     serie_diaria_leads = []
     lookup_daily = {}
@@ -744,6 +843,10 @@ def main():
             l_ant = int(prev_df["leads"].sum()) if not prev_df.empty else 0
             c_act = int(curr_df["citas"].sum()) if not curr_df.empty else 0
             c_ant = int(prev_df["citas"].sum()) if not prev_df.empty else 0
+            k_act = int(curr_df["compras"].sum()) if not curr_df.empty else 0
+            k_ant = int(prev_df["compras"].sum()) if not prev_df.empty else 0
+            v_act = round(float(curr_df["valor"].sum()), 2) if not curr_df.empty else 0.0
+            v_ant = round(float(prev_df["valor"].sum()), 2) if not prev_df.empty else 0.0
             cpl_act = round(g_act / l_act, 2) if l_act > 0 else 0.0
             cpl_ant = round(g_ant / l_ant, 2) if l_ant > 0 else 0.0
 
@@ -767,6 +870,10 @@ def main():
                 "citas_actual": c_act,
                 "citas_mes_pasado": c_ant,
                 "var_citas": calc_var(c_act, c_ant, decimals=0),
+                "compras_actual": k_act,
+                "compras_mes_pasado": k_ant,
+                "valor_actual": v_act,
+                "valor_mes_pasado": v_ant,
                 "roas_actual": roas_act,
                 "cpl_actual": cpl_act,
                 "cpl_mes_pasado": cpl_ant,
@@ -808,6 +915,10 @@ def main():
                 l_ant = int(p_sub["leads"].sum()) if not p_sub.empty else 0
                 c_act = int(c_sub["citas"].sum()) if not c_sub.empty else 0
                 c_ant = int(p_sub["citas"].sum()) if not p_sub.empty else 0
+                k_act = int(c_sub["compras"].sum()) if not c_sub.empty else 0
+                k_ant = int(p_sub["compras"].sum()) if not p_sub.empty else 0
+                v_act = round(float(c_sub["valor"].sum()), 2) if not c_sub.empty else 0.0
+                v_ant = round(float(p_sub["valor"].sum()), 2) if not p_sub.empty else 0.0
                 cpl_act = round(g_act / l_act, 2) if l_act > 0 else 0.0
 
                 roas_rows = c_sub[(c_sub["roas"] > 0) & (c_sub["spend"] > 0)] if not c_sub.empty else pd.DataFrame()
@@ -844,6 +955,10 @@ def main():
                         "var_leads": calc_var(l_act, l_ant, decimals=0),
                         "citas_actual": c_act,
                         "citas_mes_pasado": c_ant,
+                        "compras_actual": k_act,
+                        "compras_mes_pasado": k_ant,
+                        "valor_actual": v_act,
+                        "valor_mes_pasado": v_ant,
                         "roas_actual": roas_act,
                         "cpl_actual": cpl_act,
                     }
@@ -865,6 +980,8 @@ def main():
             "spend": rec["spend"],
             "leads": rec["leads"],
             "citas": rec["citas"],
+            "compras": rec.get("compras", 0),
+            "valor": rec.get("valor", 0.0),
             "roas": rec["roas"],
         }
         for rec in raw_records
