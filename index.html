@@ -534,7 +534,7 @@
       <div class="panel-head">
         <div>
           <h2 class="panel-title" id="pie-asesora-title">Asesoras: Gabriela vs Vanesa</h2>
-          <span class="panel-sub" id="pie-asesora-sub">Por conjunto de anuncios de Meta</span>
+          <span class="panel-sub" id="pie-asesora-sub">Meta por conjunto de anuncios · TikTok mitad y mitad</span>
         </div>
         <div class="mini-toggle" data-pie-target="asesora">
           <button type="button" class="active" data-metric="leads">Leads</button>
@@ -1260,31 +1260,48 @@
     function drawAsesoraDonut(ym) {
       const panel = document.getElementById("asesora-panel");
       const rows = Array.isArray(RAW.asesoras_talleres) ? RAW.asesoras_talleres : [];
-      const show = currentScope === "Urgentito Talleres" && rows.length > 0 && getPlatSel() !== "TikTok";
+      const platSel = getPlatSel();
+      const show = currentScope === "Urgentito Talleres" && rows.length > 0;
       if (panel) panel.style.display = show ? "" : "none";
       if (!show) return;
 
       const campVal = document.getElementById("campaign-filter")?.value || "ALL";
       const searchVal = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
       const { allowed } = getAllowedDays(ym);
-      const records = rows
-        .filter((r) => r.ym === ym && allowed.has(Number(r.day)))
-        .filter((r) => campVal === "ALL" || r.campaign_name === campVal)
-        .filter((r) => !searchVal || (r.campaign_name || "").toLowerCase().includes(searchVal))
+      const okRow = (r) =>
+        r.ym === ym && allowed.has(Number(r.day)) &&
+        (campVal === "ALL" || r.campaign_name === campVal) &&
+        (!searchVal || (r.campaign_name || "").toLowerCase().includes(searchVal));
+      // Meta: por conjunto de anuncios
+      const records = platSel === "TikTok" ? [] : rows
+        .filter(okRow)
         .map((r) => ({ asesora: r.asesora, compartido: r.compartido, leads: Number(r.leads || 0), spend: Number(r.spend || 0) }));
+      // TikTok: todo se divide mitad y mitad (el lead impar se alterna por día)
+      if (platSel !== "Meta") {
+        (RAW.detalle_diario || [])
+          .filter((r) => r.brand === "Urgentito Talleres" && r.plataforma === "TikTok" && okRow(r))
+          .forEach((r) => {
+            const l = Number(r.leads || 0), sp = Number(r.spend || 0);
+            const g = Math.floor(l / 2) + (Number(r.day) % 2 === 1 ? l % 2 : 0);
+            records.push({ asesora: "Gabriela", compartido: true, tiktok: true, leads: g, spend: sp / 2 });
+            records.push({ asesora: "Vanesa", compartido: true, tiktok: true, leads: l - g, spend: sp / 2 });
+          });
+      }
 
-      const tot = { Gabriela: { s: 0, l: 0, cl: 0 }, Vanesa: { s: 0, l: 0, cl: 0 } };
+      const tot = { Gabriela: { s: 0, l: 0, cl: 0, tl: 0 }, Vanesa: { s: 0, l: 0, cl: 0, tl: 0 } };
       records.forEach((r) => {
         const t = tot[r.asesora] || tot.Vanesa;
         t.s += r.spend; t.l += r.leads;
-        if (r.compartido) t.cl += r.leads;
+        if (r.tiktok) t.tl += r.leads;
+        else if (r.compartido) t.cl += r.leads;
       });
       const cpl = (t) => (t.l > 0 ? fmtMoney(t.s / t.l) : "—");
       const metricWord = pieMetrics.asesora === "spend" ? "Gasto" : "Leads";
       document.getElementById("pie-asesora-title").textContent = `Asesoras (${metricWord}): Gabriela vs Vanesa`;
       document.getElementById("pie-asesora-sub").textContent =
         `CPL Gabriela ${cpl(tot.Gabriela)} · CPL Vanesa ${cpl(tot.Vanesa)} · ` +
-        `formularios compartidos: ${fmtInt(tot.Gabriela.cl)} a Gabriela y ${fmtInt(tot.Vanesa.cl)} a Vanesa`;
+        `formularios compartidos: ${fmtInt(tot.Gabriela.cl)} G / ${fmtInt(tot.Vanesa.cl)} V · ` +
+        `TikTok: ${fmtInt(tot.Gabriela.tl)} G / ${fmtInt(tot.Vanesa.tl)} V`;
 
       drawDonut("asesora", ym, ["Gabriela", "Vanesa"], "ALL", null, {
         records,
