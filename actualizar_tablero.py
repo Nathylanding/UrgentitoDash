@@ -285,10 +285,11 @@ _COMPARTIDOS = [_norm_conjunto(x) for x in ASESORA_FORMULARIOS_COMPARTIDOS]
 
 
 def asignar_asesora(adset_name: str, campaign_name: str) -> str:
-    """Gabriela = sus conjuntos; Compartido = formularios que se dividen; el resto = Vanesa."""
+    """Gabriela = sus conjuntos o campañas; Compartido = formularios que se dividen; el resto = Vanesa."""
     a = _norm_conjunto(adset_name)
     c = _norm_conjunto(campaign_name)
-    if a in _GABRIELA_SET:
+    # Los nombres de la lista pueden ser del conjunto o de la campaña
+    if a in _GABRIELA_SET or c in _GABRIELA_SET:
         return "Gabriela"
     if any(f in a or f in c for f in _COMPARTIDOS):
         return "Compartido"
