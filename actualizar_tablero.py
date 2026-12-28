@@ -287,6 +287,15 @@ def fetch_daily_insights(act_id: str, token: str, since_str: str, until_str: str
     return rows
 
 
+def cargar_crm_talleres() -> list:
+    """Filas por día y canal que deja crm_ventas.py (si se configuró el CRM)."""
+    try:
+        with open("crm_talleres.json", encoding="utf-8") as f:
+            return json.load(f).get("por_dia", [])
+    except Exception:
+        return []
+
+
 # ---------------------------------------------------------------------------
 # Asesoras de Urgentito Talleres (por conjunto de anuncios)
 # ---------------------------------------------------------------------------
@@ -1005,6 +1014,7 @@ def main():
         "campanas_por_mes": campanas_por_mes,
         "detalle_diario": detalle_diario,
         "asesoras_talleres": asesoras_talleres,
+        "crm_talleres": cargar_crm_talleres(),
     }
 
     with open("tablero_leads_urgentito.json", "w", encoding="utf-8") as f:

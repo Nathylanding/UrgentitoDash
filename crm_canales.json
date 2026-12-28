@@ -1,0 +1,9 @@
+{
+  "_instrucciones": "Cada oportunidad del CRM se asigna al PRIMER canal cuya lista de textos aparezca en su origen (fuente, UTM, medio). No distingue mayúsculas ni tildes. Lo que no coincide va a 'Sin origen'.",
+  "reglas": [
+    {"canal": "TikTok", "contiene": ["tiktok", "ttclid", "tik tok"]},
+    {"canal": "Meta Ads", "contiene": ["facebook", "instagram", "fbclid", "meta ads", "paid social", "fb ads", "ctwa"]},
+    {"canal": "WhatsApp directo", "contiene": ["whatsapp", "wa.me"]},
+    {"canal": "Orgánico", "contiene": ["organic", "organico", "direct", "google", "referral", "website"]}
+  ]
+}
